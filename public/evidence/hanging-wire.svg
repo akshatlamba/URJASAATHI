@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" width="480" height="220">
+  <rect width="480" height="220" fill="#F6F4EF"/>
+  <g stroke="#0F1E2E" stroke-opacity="0.05" stroke-width="1">
+    <path d="M0 44H480M0 88H480M0 132H480M0 176H480"/>
+    <path d="M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220M360 0V220M420 0V220"/>
+  </g>
+  <rect x="64" y="28" width="12" height="170" rx="2" fill="#DAD6CC" stroke="#0F1E2E" stroke-width="1.5"/>
+  <rect x="404" y="28" width="12" height="170" rx="2" fill="#DAD6CC" stroke="#0F1E2E" stroke-width="1.5"/>
+  <!-- Sagging low wire over bus shelter -->
+  <path d="M70 48 Q240 164 410 48" fill="none" stroke="#C8372D" stroke-width="2.5"/>
+  <!-- Bus shelter silhouette -->
+  <rect x="176" y="142" width="128" height="56" rx="4" fill="#FFFFFF" stroke="#0F1E2E" stroke-width="1.5"/>
+  <text x="240" y="174" text-anchor="middle" fill="#0F1E2E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600">BUS SHELTER</text>
+  <circle cx="240" cy="106" r="14" fill="#C8372D" fill-opacity="0.16"/>
+  <circle cx="240" cy="106" r="5" fill="#C8372D"/>
+  <rect x="12" y="182" width="214" height="24" rx="4" fill="#FFFFFF" stroke="#DAD6CC" stroke-width="1"/>
+  <text x="22" y="198" fill="#0F1E2E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500">CAM-04 • LOW CLEARANCE 2.1M</text>
+</svg>

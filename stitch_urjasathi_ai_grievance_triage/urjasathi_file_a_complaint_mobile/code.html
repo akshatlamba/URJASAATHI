@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URJASATHI — File a Complaint</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink-navy': '#0F1E2E',
+        'warm-paper': '#F6F4EF',
+        'pure-white': '#FFFFFF',
+        'hairline-border': '#DAD6CC',
+        'electric-amber': '#F2A900',
+        'safety-red': '#C8372D',
+        'normal-green': '#2F7D5B',
+        'light-primary': '#F2A900',
+        'light-on-primary': '#0F1E2E',
+        'light-primary-container': '#FDF3D7',
+        'light-on-primary-container': '#0F1E2E',
+        'light-secondary': '#0F1E2E',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F6F4EF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFECE4',
+        'light-surface-container': '#E8E4DA',
+        'light-on-surface': '#0F1E2E',
+        'light-on-surface-variant': '#4A5562',
+        'light-outline': '#8B867C',
+        'light-outline-variant': '#DAD6CC',
+        'light-error': '#C8372D',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FCEAE8',
+        'light-on-error-container': '#7A1B14',
+        'light-warning': '#D98E04',
+        'light-on-warning': '#0F1E2E',
+        'light-warning-container': '#FDF3D7',
+        'light-on-warning-container': '#5C3D00',
+        'light-success': '#2F7D5B',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#E6F3ED',
+        'light-on-success-container': '#184A34',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans"', 'sans-serif'],
+        'title': ['"IBM Plex Sans"', 'sans-serif'],
+        'body': ['"IBM Plex Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['42px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.9px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { font-family: "IBM Plex Sans", sans-serif; }
+    .font-serif-editorial { font-family: "Newsreader", Georgia, serif; }
+    .bg-grid-paper {
+      background-color: #F6F4EF;
+      background-image:
+        linear-gradient(to right, rgba(15, 30, 46, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 30, 46, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-grid-paper text-light-on-surface font-body antialiased min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Top Header (Only surface with glass/blur) -->
+    <header class="bg-light-surface/85 backdrop-blur-md text-light-on-surface px-gutter-lg py-gutter-md sticky top-0 z-30 border-b border-light-outline-variant">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-light-secondary text-light-primary flex items-center justify-center shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md tracking-wide uppercase text-light-on-surface" data-design-text-token="title-md">URJASATHI</span>
+            <span class="font-mono text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Illustrative data</span>
+          </div>
+        </div>
+
+        <!-- Language Toggle & Help -->
+        <div class="flex items-center gap-gutter-sm">
+          <div role="group" aria-label="Language selection" class="inline-flex items-center rounded bg-light-surface-container-low p-0.5 border border-light-outline-variant">
+            <button type="button" id="lang-en" onclick="setLang(&#39;en&#39;)" aria-pressed="true" class="px-gutter-sm py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">English</span>
+            </button>
+            <button type="button" id="lang-hi" onclick="setLang(&#39;hi&#39;)" aria-pressed="false" class="px-gutter-sm py-1 rounded-sm text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">हिन्दी</span>
+            </button>
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Help and helpline" class="inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Form Content -->
+    <main class="flex-1 px-gutter-lg py-gutter-xl pb-28 flex flex-col gap-gutter-xl">
+
+      <!-- Serif Heading & Subtitle -->
+      <section class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Consumer Grievance Desk</span>
+        <h1 id="page-title" class="font-serif-editorial text-[30px] leading-tight font-medium text-light-on-surface text-balance">Tell us what&#39;s wrong</h1>
+        <p id="page-subtitle" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Share a few details below. Your complaint routes directly to the responsible sub-division office.
+        </p>
+      </section>
+
+      <!-- Consumer Account Number -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+        <label for="account-number" class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Consumer Account Number</label>
+        <input id="account-number" type="text" placeholder="e.g. 4821 7730 15" value="4821 7730 15" class="w-full min-h-12 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+        <div class="flex items-center gap-gutter-xs text-light-on-surface-variant">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+          <span class="font-body text-body-sm" data-design-text-token="body-sm">Found on the top-right of your electricity bill</span>
+        </div>
+      </section>
+
+      <!-- Quick-Select Issue Tiles + Opaque Safety Banner -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Issue Category</h2>
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch" role="radiogroup" aria-label="Complaint category">
+          <button type="button" onclick="selectCategory(this, &#39;no-supply&#39;)" aria-pressed="false" class="category-tile h-full min-h-24 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col items-start justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-light-on-surface" aria-hidden="true">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+            </svg>
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">No supply</span>
+          </button>
+
+          <button type="button" onclick="selectCategory(this, &#39;billing&#39;)" aria-pressed="false" class="category-tile h-full min-h-24 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col items-start justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-light-on-surface" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Billing issue</span>
+          </button>
+
+          <button type="button" onclick="selectCategory(this, &#39;meter&#39;)" aria-pressed="false" class="category-tile h-full min-h-24 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col items-start justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-light-on-surface" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle><path d="M12 12l3-3"></path><path d="M7 16h10"></path>
+            </svg>
+            <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Meter problem</span>
+          </button>
+
+          <!-- Safety Hazard Tile (Opaque Solid Red with Shield Icon) -->
+          <button type="button" id="tile-safety" onclick="selectCategory(this, &#39;safety&#39;)" aria-pressed="true" class="category-tile h-full min-h-24 bg-light-error text-light-on-error border border-light-error rounded p-gutter-md flex flex-col items-start justify-between gap-gutter-sm text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-error transition-colors duration-state-change ease-state-change">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md" data-design-text-token="title-md">Safety hazard</span>
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Spark, fallen or low wire</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Opaque Red Emergency Banner directly under the Safety tile -->
+        <div role="alert" class="bg-light-error text-light-on-error rounded p-gutter-md flex items-center gap-gutter-md">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <p class="font-label text-label-sm text-pretty" data-design-text-token="label-sm">
+            If someone is in immediate danger, call 112 / your local emergency line.
+          </p>
+        </div>
+      </section>
+
+      <!-- Multiline Description + Voice Input Mic Button -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <label for="problem-desc" class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Describe the problem in your own words</label>
+        <textarea id="problem-desc" rows="4" placeholder="Pole near school gate sparking since morning, kids pass here" class="w-full p-gutter-md rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-secondary focus:ring-light-secondary">Pole near school gate sparking since morning, kids pass here</textarea>
+        <div class="flex items-center justify-between gap-gutter-md">
+          <span id="voice-status" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Prefer speaking? Tap the mic.</span>
+          <button type="button" id="mic-btn" onclick="toggleVoice()" class="inline-flex items-center justify-center gap-gutter-xs min-h-10 px-gutter-md py-gutter-xs rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line>
+            </svg>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Voice Input</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Photo Upload (up to 3 images) -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Site Photos (Optional)</h2>
+          <span id="photo-count" class="font-mono text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">0 / 3 images</span>
+        </div>
+        <div class="grid grid-cols-3 gap-gutter-md">
+          <button type="button" onclick="addDemoPhoto(this)" class="min-h-20 rounded border border-dashed border-light-secondary bg-light-surface-container-low flex flex-col items-center justify-center gap-gutter-xs p-gutter-sm text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Add photo</span>
+          </button>
+          <div class="min-h-20 rounded border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-center text-light-on-surface-variant">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </div>
+          <div class="min-h-20 rounded border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-center text-light-on-surface-variant">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Current Location + Mini Map -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Location &amp; Feeder</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Helps crew locate the pole</span>
+        </div>
+        <button type="button" onclick="detectLocation()" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-11 px-gutter-lg py-gutter-sm rounded bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+          </svg>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Use my current location</span>
+        </button>
+        <div class="rounded overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2CWdT_umRDrmm25qgRRSizsYIqJ2LPjCBhhfntcx8y5NVeTYcmrPmgWfJyk1miM_I_XpK2FR03DnbrPIlWGWxqHg5MUXh8AEsKDOQj2K7fD4UOaZiPfY2X8YhuOCBFqkpW6GLFy9ZKejmLz1giHUiO5ALuixbtuZwXJuzqKgI9H5bo-LopSx7772xYYSu4jrr1NJ-zm4SK6xQY7rOWmCfUPRhoE8bhNlJHhf2f5KGjvFb5hsvyke2Z-MaKg" alt="Mini map preview showing pinned neighborhood location" class="w-full h-32 object-cover">
+          <div class="px-gutter-md py-gutter-sm flex items-center gap-gutter-xs bg-light-surface-container-lowest border-t border-light-outline-variant">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-light-error shrink-0" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span id="location-label" class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">Sector 14 Sub-Division • 11 kV Rai Feeder</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Phone Number + OTP Verify -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+        <label for="phone-input" class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Mobile Number for SMS Updates</label>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center min-h-11 px-gutter-md rounded border border-light-outline-variant bg-light-surface-container-low font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">+91</span>
+          <input id="phone-input" type="tel" inputmode="numeric" placeholder="98204 51920" value="98204 51920" class="flex-1 min-w-0 min-h-11 px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-md tabular-nums focus:border-light-secondary focus:ring-light-secondary">
+          <button type="button" id="otp-btn" onclick="verifyOtp()" class="inline-flex items-center justify-center min-h-11 px-gutter-lg py-gutter-sm rounded bg-light-secondary text-light-on-secondary hover:opacity-90 shrink-0 transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Verify OTP</span>
+          </button>
+        </div>
+        <p id="otp-status" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">We will send a 4-digit SMS code to confirm.</p>
+      </section>
+
+      <!-- Submission Confirmation (hidden until submitted) -->
+      <div id="submit-toast" hidden role="status" class="bg-light-success-container border border-light-success rounded p-gutter-lg flex items-center gap-gutter-md">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-light-success shrink-0" aria-hidden="true">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <div>
+          <p class="font-label text-label-lg text-light-on-success-container" data-design-text-token="label-lg">Complaint logged: DEMO-107</p>
+          <p class="font-body text-body-sm text-light-on-success-container" data-design-text-token="body-sm">Sent to Sector 14 Sub-Division Triage Desk for immediate review.</p>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Sticky Bottom Primary Action -->
+    <footer class="sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-lg py-gutter-md">
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="submitComplaint()" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Submit Complaint</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    let voiceActive = false;
+    let photoCounter = 0;
+
+    function setLang(lang) {
+      const enBtn = document.getElementById('lang-en');
+      const hiBtn = document.getElementById('lang-hi');
+      const title = document.getElementById('page-title');
+      const subtitle = document.getElementById('page-subtitle');
+      if (lang === 'hi') {
+        hiBtn.className = 'px-gutter-sm py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change';
+        enBtn.className = 'px-gutter-sm py-1 rounded-sm text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change';
+        hiBtn.setAttribute('aria-pressed', 'true');
+        enBtn.setAttribute('aria-pressed', 'false');
+        title.textContent = 'अपनी समस्या बताएं';
+        subtitle.textContent = 'नीचे कुछ जानकारी दें। आपकी शिकायत तुरंत संबंधित बिजली उप-केंद्र को भेजी जाएगी।';
+      } else {
+        enBtn.className = 'px-gutter-sm py-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change';
+        hiBtn.className = 'px-gutter-sm py-1 rounded-sm text-light-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change';
+        enBtn.setAttribute('aria-pressed', 'true');
+        hiBtn.setAttribute('aria-pressed', 'false');
+        title.textContent = "Tell us what's wrong";
+        subtitle.textContent = "Share a few details below. Your complaint routes directly to the responsible sub-division office.";
+      }
+    }
+
+    function selectCategory(btn, id) {
+      document.querySelectorAll('.category-tile').forEach(el => {
+        el.setAttribute('aria-pressed', 'false');
+        if (el.id === 'tile-safety') {
+          el.className = 'category-tile h-full min-h-24 bg-light-error-container text-light-on-error-container border border-light-error rounded p-gutter-md flex flex-col items-start justify-between gap-gutter-sm text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-error transition-colors duration-state-change ease-state-change';
+        } else {
+          el.className = 'category-tile h-full min-h-24 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-col items-start justify-between gap-gutter-sm text-left hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change';
+        }
+      });
+      btn.setAttribute('aria-pressed', 'true');
+      if (id === 'safety') {
+        btn.className = 'category-tile h-full min-h-24 bg-light-error text-light-on-error border border-light-error rounded p-gutter-md flex flex-col items-start justify-between gap-gutter-sm text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-error transition-colors duration-state-change ease-state-change';
+      } else {
+        btn.className = 'category-tile h-full min-h-24 bg-light-primary-container border border-light-primary rounded p-gutter-md flex flex-col items-start justify-between gap-gutter-sm text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change';
+      }
+    }
+
+    function toggleVoice() {
+      voiceActive = !voiceActive;
+      const status = document.getElementById('voice-status');
+      const desc = document.getElementById('problem-desc');
+      if (voiceActive) {
+        status.textContent = 'Listening... tap again to stop.';
+        desc.value = 'Pole near school gate sparking since morning, kids pass here.';
+      } else {
+        status.textContent = 'Voice note transcribed.';
+      }
+    }
+
+    function addDemoPhoto(btn) {
+      if (photoCounter < 3) photoCounter++;
+      document.getElementById('photo-count').textContent = photoCounter + ' / 3 images';
+      btn.querySelector('span:last-child').textContent = 'Photo added';
+    }
+
+    function detectLocation() {
+      document.getElementById('location-label').textContent = 'Sector 14 Sub-Division • 11 kV Rai Feeder (Pinned)';
+    }
+
+    function verifyOtp() {
+      const status = document.getElementById('otp-status');
+      status.textContent = 'Mobile verified (+91 98204 51920).';
+      status.className = 'font-body text-body-sm text-light-success';
+    }
+
+    function submitComplaint() {
+      const toast = document.getElementById('submit-toast');
+      toast.hidden = false;
+      toast.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  </script>
+
+
+</body></html>

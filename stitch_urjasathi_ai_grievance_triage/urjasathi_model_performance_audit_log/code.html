@@ -1,0 +1,617 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URJASATHI — Model Performance &amp; Audit Log</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink-navy': '#0F1E2E',
+        'warm-paper': '#F6F4EF',
+        'pure-white': '#FFFFFF',
+        'hairline-border': '#DAD6CC',
+        'electric-amber': '#F2A900',
+        'safety-red': '#C8372D',
+        'normal-green': '#2F7D5B',
+        'light-primary': '#F2A900',
+        'light-on-primary': '#0F1E2E',
+        'light-primary-container': '#FDF3D7',
+        'light-on-primary-container': '#0F1E2E',
+        'light-secondary': '#0F1E2E',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F6F4EF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFECE4',
+        'light-surface-container': '#E8E4DA',
+        'light-on-surface': '#0F1E2E',
+        'light-on-surface-variant': '#4A5562',
+        'light-outline': '#8B867C',
+        'light-outline-variant': '#DAD6CC',
+        'light-error': '#C8372D',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FCEAE8',
+        'light-on-error-container': '#7A1B14',
+        'light-warning': '#D98E04',
+        'light-on-warning': '#0F1E2E',
+        'light-warning-container': '#FDF3D7',
+        'light-on-warning-container': '#5C3D00',
+        'light-success': '#2F7D5B',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#E6F3ED',
+        'light-on-success-container': '#184A34',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans"', 'sans-serif'],
+        'title': ['"IBM Plex Sans"', 'sans-serif'],
+        'body': ['"IBM Plex Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['42px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.9px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { font-family: "IBM Plex Sans", sans-serif; }
+    .bg-grid-paper {
+      background-color: #F6F4EF;
+      background-image:
+        linear-gradient(to right, rgba(15, 30, 46, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 30, 46, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-grid-paper text-light-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Thin 56px Ink Navy Icon Sidebar that expands on hover -->
+    <aside aria-label="Sidebar navigation" class="hidden lg:flex w-14 hover:w-56 transition-all duration-surface-enter ease-surface-enter group overflow-hidden shrink-0 bg-light-secondary text-light-on-secondary flex-col justify-between border-r border-light-secondary">
+      <div class="p-2 flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-md px-1.5 py-1">
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col opacity-0 group-hover:opacity-100 transition-opacity duration-state-change whitespace-nowrap">
+            <span class="font-headline text-headline-md tracking-wider uppercase text-light-on-secondary" data-design-text-token="headline-md">URJASATHI</span>
+            <span class="font-mono text-label-sm text-light-outline" data-design-text-token="label-sm">Control Desk</span>
+          </div>
+        </div>
+
+        <nav class="flex flex-col gap-1" aria-label="Main menu">
+          <a href="#dashboard" class="flex items-center gap-gutter-md h-10 px-2.5 rounded text-light-on-secondary hover:bg-white/10 transition-colors duration-state-change">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect>
+            </svg>
+            <span class="font-label text-label-lg opacity-0 group-hover:opacity-100 transition-opacity duration-state-change whitespace-nowrap" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+
+          <a href="#complaint-queue" class="flex items-center justify-between gap-gutter-sm h-10 px-2.5 rounded text-light-on-secondary hover:bg-white/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                <line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line>
+              </svg>
+              <span class="font-label text-label-lg opacity-0 group-hover:opacity-100 transition-opacity duration-state-change whitespace-nowrap" data-design-text-token="label-lg">Complaint Queue</span>
+            </span>
+            <span class="font-mono text-label-sm opacity-0 group-hover:opacity-100 tabular-nums" data-design-text-token="label-sm">42</span>
+          </a>
+
+          <a href="#safety-alerts" class="flex items-center justify-between gap-gutter-sm h-10 px-2.5 rounded text-light-on-secondary hover:bg-white/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-light-error shrink-0" aria-hidden="true">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span class="font-label text-label-lg opacity-0 group-hover:opacity-100 transition-opacity duration-state-change whitespace-nowrap" data-design-text-token="label-lg">Safety Alerts</span>
+            </span>
+            <span class="px-1.5 py-0.5 rounded-full bg-light-error text-light-on-error font-mono text-label-sm opacity-0 group-hover:opacity-100 tabular-nums" data-design-text-token="label-sm">2</span>
+          </a>
+
+          <a href="#review-queue" class="flex items-center justify-between gap-gutter-sm h-10 px-2.5 rounded text-light-on-secondary hover:bg-white/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <span class="font-label text-label-lg opacity-0 group-hover:opacity-100 transition-opacity duration-state-change whitespace-nowrap" data-design-text-token="label-lg">Review Queue</span>
+            </span>
+            <span class="font-mono text-label-sm text-light-primary opacity-0 group-hover:opacity-100 tabular-nums" data-design-text-token="label-sm">7</span>
+          </a>
+
+          <a href="#analytics" class="flex items-center gap-gutter-md h-10 px-2.5 rounded text-light-on-secondary hover:bg-white/10 transition-colors duration-state-change">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span class="font-label text-label-lg opacity-0 group-hover:opacity-100 transition-opacity duration-state-change whitespace-nowrap" data-design-text-token="label-lg">Analytics</span>
+          </a>
+
+          <a href="#audit-log" aria-current="page" class="flex items-center gap-gutter-md h-10 px-2.5 rounded bg-light-primary text-light-on-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span class="font-label text-label-lg opacity-0 group-hover:opacity-100 transition-opacity duration-state-change whitespace-nowrap" data-design-text-token="label-lg">Audit Log</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-2 border-t border-white/10 flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded bg-white/10 text-light-on-secondary flex items-center justify-center font-mono text-label-sm shrink-0" data-design-text-token="label-sm">RK</div>
+        <div class="min-w-0 opacity-0 group-hover:opacity-100 transition-opacity duration-state-change whitespace-nowrap">
+          <p class="font-label text-label-lg text-light-on-secondary truncate" data-design-text-token="label-lg">Rajesh Kulkarni</p>
+          <p class="font-mono text-label-sm text-light-outline truncate" data-design-text-token="label-sm">Sector 14 • Shift A</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Page Header + Tabs (Only surface with glass/blur) -->
+      <header class="bg-light-surface/85 backdrop-blur-md border-b border-light-outline-variant px-gutter-xl pt-gutter-md flex flex-col gap-gutter-md sticky top-0 z-30">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-lg">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <h1 class="font-headline text-headline-lg uppercase text-light-on-surface" data-design-text-token="headline-lg">MODEL GOVERNANCE &amp; AUDIT</h1>
+            <span class="px-gutter-sm py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm uppercase text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Illustrative data</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md font-mono text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+            <span>Model: v2.4</span>
+            <span>Dataset: ds-2026-12-demo</span>
+            <span>Last trained: 10 Dec 2026</span>
+          </div>
+        </div>
+
+        <!-- Two Tabs: Model Performance | Audit Log -->
+        <div role="tablist" aria-label="Admin sections" class="flex items-center gap-gutter-sm">
+          <button role="tab" id="tab-perf" aria-selected="true" aria-controls="panel-perf" onclick="switchTab(&#39;perf&#39;)" class="min-h-11 px-gutter-lg py-gutter-sm border-b-2 border-light-primary text-light-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+            Model Performance
+          </button>
+          <button role="tab" id="tab-audit" aria-selected="false" aria-controls="panel-audit" onclick="switchTab(&#39;audit&#39;)" class="min-h-11 px-gutter-lg py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+            Audit Log
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Body -->
+      <main class="flex-1 p-gutter-xl max-w-[1600px] w-full mx-auto">
+
+        <!-- TAB 1: MODEL PERFORMANCE -->
+        <section id="panel-perf" role="tabpanel" aria-labelledby="tab-perf" class="flex flex-col gap-gutter-xl">
+
+          <!-- Asymmetric 5 KPI Tiles -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-md items-stretch">
+            <article class="lg:col-span-3 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Macro F1</span>
+              <p class="font-mono text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">0.68</p>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Across 4 categories</span>
+            </article>
+
+            <article class="lg:col-span-3 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Safety Recall</span>
+              <p class="font-mono text-display-lg text-light-success tabular-nums" data-design-text-token="display-lg">0.97</p>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">With SOP-01 guardrails</span>
+            </article>
+
+            <article class="lg:col-span-2 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Time MAE</span>
+              <p class="font-mono text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">1.14h</p>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">ETA error</span>
+            </article>
+
+            <article class="lg:col-span-2 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Override Rate</span>
+              <p class="font-mono text-display-lg text-light-on-warning-container tabular-nums" data-design-text-token="display-lg">12.4%</p>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Human edits</span>
+            </article>
+
+            <article class="lg:col-span-2 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col justify-between gap-gutter-xs">
+              <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Missed Urgent</span>
+              <p class="font-mono text-display-lg text-light-success tabular-nums" data-design-text-token="display-lg">0</p>
+              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">SOP-01 active</span>
+            </article>
+          </div>
+
+          <!-- Row 2: Asymmetric 5 / 7 Baseline vs Model A vs Model B + Predicted vs Actual Hours -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+            <!-- Bar Chart: Baseline vs Model A vs Model B -->
+            <article class="lg:col-span-5 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md uppercase text-light-on-surface" data-design-text-token="headline-md">MACRO F1 COMPARISON</h2>
+                <span class="font-mono text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Illustrative</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Baseline (Keyword Rules)</span>
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">0.54</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                    <div class="h-full rounded-full bg-light-outline w-1/2"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Model A (TF-IDF + Logistic)</span>
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">0.63</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                    <div class="h-full rounded-full bg-light-secondary w-3/5"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Model B (v2.4 Active)</span>
+                    <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">0.68</span>
+                  </div>
+                  <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                    <div class="h-full rounded-full bg-light-primary w-2/3"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Line Chart: Predicted vs Actual Resolution Hours -->
+            <article class="lg:col-span-7 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md uppercase text-light-on-surface" data-design-text-token="headline-md">PREDICTED VS ACTUAL HOURS</h2>
+                <div class="flex items-center gap-gutter-md font-mono text-label-sm" data-design-text-token="label-sm">
+                  <span class="inline-flex items-center gap-1.5 text-light-on-surface"><span class="w-3 h-0.5 bg-light-primary inline-block"></span>Predicted</span>
+                  <span class="inline-flex items-center gap-1.5 text-light-on-surface-variant"><span class="w-3 h-0.5 bg-light-secondary inline-block"></span>Actual</span>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <svg viewBox="0 0 420 130" class="w-full h-32" role="img" aria-label="Line chart comparing predicted vs actual resolution hours">
+                  <line x1="20" y1="25" x2="400" y2="25" stroke="#DAD6CC" stroke-width="1"></line>
+                  <line x1="20" y1="65" x2="400" y2="65" stroke="#DAD6CC" stroke-width="1"></line>
+                  <line x1="20" y1="105" x2="400" y2="105" stroke="#DAD6CC" stroke-width="1"></line>
+                  <polyline fill="none" stroke="#F2A900" stroke-width="2.5" points="30,90 105,72 180,55 255,68 330,42 395,50"></polyline>
+                  <polyline fill="none" stroke="#0F1E2E" stroke-width="2" stroke-dasharray="5 4" points="30,84 105,78 180,48 255,75 330,36 395,56"></polyline>
+                </svg>
+                <div class="flex items-center justify-between px-gutter-sm font-mono text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+                  <span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span><span>Week 5</span><span>Week 6</span>
+                </div>
+              </div>
+            </article>
+
+          </div>
+
+          <!-- Row 3: Confusion Matrix Heatmap + Calibration Curve with Threshold Slider -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+            <!-- Confusion Matrix Heatmap -->
+            <article class="lg:col-span-6 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md uppercase text-light-on-surface" data-design-text-token="headline-md">CATEGORY CONFUSION MATRIX</h2>
+                <span class="font-mono text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Actual (rows) vs Predicted</span>
+              </div>
+
+              <div class="overflow-x-auto">
+                <table class="w-full text-center border-collapse">
+                  <thead>
+                    <tr>
+                      <th class="p-gutter-sm text-left font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Actual \ Pred</th>
+                      <th class="p-gutter-sm font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Supply</th>
+                      <th class="p-gutter-sm font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Billing</th>
+                      <th class="p-gutter-sm font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Meter</th>
+                      <th class="p-gutter-sm font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Safety</th>
+                    </tr>
+                  </thead>
+                  <tbody class="font-mono text-mono-md tabular-nums">
+                    <tr>
+                      <td class="p-gutter-sm text-left font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Supply</td>
+                      <td class="p-gutter-sm bg-light-secondary text-light-on-secondary border border-light-surface-container-lowest" data-design-text-token="mono-md">36</td>
+                      <td class="p-gutter-sm bg-light-surface text-light-on-surface border border-light-outline-variant" data-design-text-token="mono-md">2</td>
+                      <td class="p-gutter-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant" data-design-text-token="mono-md">4</td>
+                      <td class="p-gutter-sm bg-light-surface text-light-on-surface border border-light-outline-variant" data-design-text-token="mono-md">0</td>
+                    </tr>
+                    <tr>
+                      <td class="p-gutter-sm text-left font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Billing</td>
+                      <td class="p-gutter-sm bg-light-surface text-light-on-surface border border-light-outline-variant" data-design-text-token="mono-md">1</td>
+                      <td class="p-gutter-sm bg-light-secondary text-light-on-secondary border border-light-surface-container-lowest" data-design-text-token="mono-md">24</td>
+                      <td class="p-gutter-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant" data-design-text-token="mono-md">3</td>
+                      <td class="p-gutter-sm bg-light-surface text-light-on-surface border border-light-outline-variant" data-design-text-token="mono-md">0</td>
+                    </tr>
+                    <tr>
+                      <td class="p-gutter-sm text-left font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Meter</td>
+                      <td class="p-gutter-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant" data-design-text-token="mono-md">3</td>
+                      <td class="p-gutter-sm bg-light-surface text-light-on-surface border border-light-outline-variant" data-design-text-token="mono-md">2</td>
+                      <td class="p-gutter-sm bg-light-secondary text-light-on-secondary border border-light-surface-container-lowest" data-design-text-token="mono-md">14</td>
+                      <td class="p-gutter-sm bg-light-surface text-light-on-surface border border-light-outline-variant" data-design-text-token="mono-md">1</td>
+                    </tr>
+                    <tr>
+                      <td class="p-gutter-sm text-left font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Safety</td>
+                      <td class="p-gutter-sm bg-light-surface text-light-on-surface border border-light-outline-variant" data-design-text-token="mono-md">0</td>
+                      <td class="p-gutter-sm bg-light-surface text-light-on-surface border border-light-outline-variant" data-design-text-token="mono-md">0</td>
+                      <td class="p-gutter-sm bg-light-surface text-light-on-surface border border-light-outline-variant" data-design-text-token="mono-md">1</td>
+                      <td class="p-gutter-sm bg-light-primary text-light-on-primary border border-light-surface-container-lowest" data-design-text-token="mono-md">9</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <!-- Calibration Curve + Needs-Review Threshold Slider -->
+            <article class="lg:col-span-6 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-headline-md uppercase text-light-on-surface" data-design-text-token="headline-md">CALIBRATION &amp; REVIEW THRESHOLD</h2>
+                <span id="threshold-pill" class="px-gutter-sm py-0.5 rounded bg-light-warning-container text-light-on-warning-container border border-light-warning font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">Threshold: 0.75</span>
+              </div>
+
+              <svg viewBox="0 0 360 130" class="w-full h-32" role="img" aria-label="Calibration curve with confidence threshold marker">
+                <line x1="30" y1="110" x2="330" y2="15" stroke="#DAD6CC" stroke-width="1.5" stroke-dasharray="4 4"></line>
+                <polyline fill="none" stroke="#0F1E2E" stroke-width="2.5" points="30,108 105,86 180,68 255,44 330,18"></polyline>
+                <line id="threshold-line" x1="255" y1="10" x2="255" y2="115" stroke="#F2A900" stroke-width="2"></line>
+              </svg>
+
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <label for="threshold-slider" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">&#34;Needs review&#34; confidence threshold</label>
+                  <span id="threshold-val" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">0.75</span>
+                </div>
+                <input id="threshold-slider" type="range" min="0.50" max="0.90" step="0.05" value="0.75" oninput="updateThreshold(this.value)" class="w-full accent-light-primary">
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Predictions below this score are flagged &#34;Needs review&#34; for human verification.
+                </p>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+        <!-- TAB 2: AUDIT LOG -->
+        <section id="panel-audit" role="tabpanel" aria-labelledby="tab-audit" hidden class="flex flex-col gap-gutter-lg">
+
+          <!-- Search & Filter Bar -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="relative flex-1 min-w-[220px] max-w-sm">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input id="audit-search" type="search" oninput="filterAudit()" placeholder="Search DEMO ID or reviewer..." aria-label="Search audit log" class="w-full min-h-10 pl-9 pr-3 py-1.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm focus:border-light-secondary focus:ring-light-secondary">
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <select id="audit-decision-filter" onchange="filterAudit()" aria-label="Filter by final decision" class="min-h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm">
+                <option value="all">All Decisions</option>
+                <option value="Accepted">Accepted</option>
+                <option value="Corrected">Corrected</option>
+                <option value="Escalated">Escalated</option>
+              </select>
+              <select id="audit-changed-filter" onchange="filterAudit()" aria-label="Filter by changed flag" class="min-h-10 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm">
+                <option value="all">All Rows</option>
+                <option value="Yes">Changed Only</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Audit Log Table with Row-Expand Before/After View -->
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant sticky top-0 z-10">
+                  <tr>
+                    <th scope="col" class="px-gutter-md py-3"><span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Timestamp</span></th>
+                    <th scope="col" class="px-gutter-md py-3"><span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Complaint ID</span></th>
+                    <th scope="col" class="px-gutter-md py-3"><span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">AI Prediction</span></th>
+                    <th scope="col" class="px-gutter-md py-3"><span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Model Ver.</span></th>
+                    <th scope="col" class="px-gutter-md py-3"><span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Reviewer</span></th>
+                    <th scope="col" class="px-gutter-md py-3"><span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Final Decision</span></th>
+                    <th scope="col" class="px-gutter-md py-3"><span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Changed?</span></th>
+                    <th scope="col" class="px-gutter-md py-3"><span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Diff</span></th>
+                  </tr>
+                </thead>
+                <tbody id="audit-tbody" class="divide-y divide-light-outline-variant">
+                  <!-- Populated by script -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const AUDIT_ROWS = [
+      {
+        id: 'DEMO-101',
+        ts: '16 Dec, 00:42 IST',
+        prediction: 'Safety Hazard (0.62)',
+        model: 'v2.4',
+        reviewer: 'Rajesh Kulkarni',
+        decision: 'Escalated',
+        changed: 'Yes',
+        before: 'Priority: HIGH • Confidence: 0.62 • Office: 11 kV Rai Feeder',
+        after: 'Priority: URGENT • Safety Override • Office: Sector 14 Line Unit A'
+      },
+      {
+        id: 'DEMO-105',
+        ts: '16 Dec, 00:24 IST',
+        prediction: 'Billing Issue (0.68)',
+        model: 'v2.4',
+        reviewer: 'Rajesh Kulkarni',
+        decision: 'Corrected',
+        changed: 'Yes',
+        before: 'Category: Billing Issue • Office: HSR Billing Cell',
+        after: 'Category: Meter Problem (Hot Meter Box) • Office: Jayanagar O&M'
+      },
+      {
+        id: 'DEMO-103',
+        ts: '15 Dec, 23:55 IST',
+        prediction: 'Supply Outage (0.86)',
+        model: 'v2.4',
+        reviewer: 'Priya Nair',
+        decision: 'Accepted',
+        changed: 'No',
+        before: 'Category: Supply Outage • Priority: HIGH • Office: Whitefield Feeder-4',
+        after: 'Unchanged — Accepted as recommended'
+      },
+      {
+        id: 'DEMO-106',
+        ts: '15 Dec, 23:18 IST',
+        prediction: 'Meter Problem (0.89)',
+        model: 'v2.4',
+        reviewer: 'Priya Nair',
+        decision: 'Accepted',
+        changed: 'No',
+        before: 'Category: Meter Problem • Priority: NORMAL • Office: Malleswaram Wing',
+        after: 'Unchanged — Accepted as recommended'
+      }
+    ];
+
+    let expandedId = 'DEMO-101';
+
+    function switchTab(tab) {
+      const isPerf = tab === 'perf';
+      document.getElementById('panel-perf').hidden = !isPerf;
+      document.getElementById('panel-audit').hidden = isPerf;
+
+      const perfBtn = document.getElementById('tab-perf');
+      const auditBtn = document.getElementById('tab-audit');
+      perfBtn.setAttribute('aria-selected', isPerf ? 'true' : 'false');
+      auditBtn.setAttribute('aria-selected', !isPerf ? 'true' : 'false');
+
+      perfBtn.className = isPerf
+        ? 'min-h-11 px-gutter-lg py-gutter-sm border-b-2 border-light-primary text-light-on-surface font-label text-label-lg transition-colors duration-state-change'
+        : 'min-h-11 px-gutter-lg py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change';
+
+      auditBtn.className = !isPerf
+        ? 'min-h-11 px-gutter-lg py-gutter-sm border-b-2 border-light-primary text-light-on-surface font-label text-label-lg transition-colors duration-state-change'
+        : 'min-h-11 px-gutter-lg py-gutter-sm border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface font-label text-label-lg transition-colors duration-state-change';
+    }
+
+    function updateThreshold(val) {
+      const num = parseFloat(val).toFixed(2);
+      document.getElementById('threshold-val').textContent = num;
+      document.getElementById('threshold-pill').textContent = `Threshold: ${num}`;
+      const x = 30 + ((parseFloat(val) - 0.5) / 0.4) * 300;
+      const clampedX = Math.max(60, Math.min(315, x));
+      const line = document.getElementById('threshold-line');
+      line.setAttribute('x1', clampedX);
+      line.setAttribute('x2', clampedX);
+    }
+
+    function getDecisionPill(dec) {
+      if (dec === 'Escalated') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-light-error text-light-on-error font-label text-label-sm uppercase whitespace-nowrap" data-design-text-token="label-sm">Escalated</span>`;
+      }
+      if (dec === 'Corrected') {
+        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-light-warning-container text-light-on-warning-container border border-light-warning font-label text-label-sm uppercase whitespace-nowrap" data-design-text-token="label-sm">Corrected</span>`;
+      }
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-light-success-container text-light-on-success-container border border-light-success font-label text-label-sm uppercase whitespace-nowrap" data-design-text-token="label-sm">Accepted</span>`;
+    }
+
+    function toggleExpand(id) {
+      expandedId = expandedId === id ? null : id;
+      filterAudit();
+    }
+
+    function filterAudit() {
+      const q = document.getElementById('audit-search').value.trim().toLowerCase();
+      const decFilter = document.getElementById('audit-decision-filter').value;
+      const chgFilter = document.getElementById('audit-changed-filter').value;
+      const tbody = document.getElementById('audit-tbody');
+
+      const rows = AUDIT_ROWS.filter(r => {
+        if (decFilter !== 'all' && r.decision !== decFilter) return false;
+        if (chgFilter !== 'all' && r.changed !== chgFilter) return false;
+        if (q && !r.id.toLowerCase().includes(q) && !r.reviewer.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      tbody.innerHTML = rows.map(r => {
+        const isExpanded = expandedId === r.id;
+        return `
+          <tr class="bg-light-surface-container-lowest hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <td class="px-gutter-md py-3.5 whitespace-nowrap"><span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">${r.ts}</span></td>
+            <td class="px-gutter-md py-3.5 whitespace-nowrap"><span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">${r.id}</span></td>
+            <td class="px-gutter-md py-3.5"><span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">${r.prediction}</span></td>
+            <td class="px-gutter-md py-3.5 whitespace-nowrap"><span class="font-mono text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">${r.model}</span></td>
+            <td class="px-gutter-md py-3.5 whitespace-nowrap"><span class="font-body text-body-sm text-light-on-surface" data-design-text-token="body-sm">${r.reviewer}</span></td>
+            <td class="px-gutter-md py-3.5 whitespace-nowrap">${getDecisionPill(r.decision)}</td>
+            <td class="px-gutter-md py-3.5 whitespace-nowrap"><span class="font-mono text-label-sm ${r.changed === 'Yes' ? 'text-light-on-warning-container' : 'text-light-on-surface-variant'}" data-design-text-token="label-sm">${r.changed}</span></td>
+            <td class="px-gutter-md py-3.5 whitespace-nowrap">
+              <button type="button" onclick="toggleExpand('${r.id}')" aria-expanded="${isExpanded}" class="inline-flex items-center gap-gutter-xs min-h-8 px-gutter-sm py-1 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low" data-design-text-token="label-sm">
+                <span>${isExpanded ? 'Hide' : 'Before / After'}</span>
+              </button>
+            </td>
+          </tr>
+          <tr ${isExpanded ? '' : 'hidden'} class="bg-light-surface-container-low">
+            <td colspan="8" class="px-gutter-lg py-gutter-md">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md">
+                  <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Before (AI Prediction)</span>
+                  <p class="font-body text-body-sm text-light-on-surface mt-gutter-xs" data-design-text-token="body-sm">${r.before}</p>
+                </div>
+                <div class="bg-light-surface-container-lowest border border-light-primary rounded p-gutter-md">
+                  <span class="font-label text-label-sm uppercase text-light-on-surface" data-design-text-token="label-sm">After (Human Decision)</span>
+                  <p class="font-body text-body-sm text-light-on-surface mt-gutter-xs" data-design-text-token="body-sm">${r.after}</p>
+                </div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    filterAudit();
+  </script>
+
+
+</body></html>

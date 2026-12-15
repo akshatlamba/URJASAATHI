@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Core brand & neutral palette (R G B triplets for Tailwind alpha support) */
+  --color-ink-navy: 15 30 46;
+  --color-warm-paper: 246 244 239;
+  --color-pure-white: 255 255 255;
+  --color-hairline-border: 218 214 204;
+  --color-electric-amber: 242 169 0;
+  --color-safety-red: 200 55 45;
+  --color-normal-green: 47 125 91;
+
+  /* Semantic tokens matching Stitch export */
+  --color-light-primary: 242 169 0;
+  --color-light-on-primary: 15 30 46;
+  --color-light-primary-container: 253 243 215;
+  --color-light-on-primary-container: 15 30 46;
+
+  --color-light-secondary: 15 30 46;
+  --color-light-on-secondary: 255 255 255;
+
+  --color-light-surface: 246 244 239;
+  --color-light-surface-container-lowest: 255 255 255;
+  --color-light-surface-container-low: 239 236 228;
+  --color-light-surface-container: 232 228 218;
+  --color-light-on-surface: 15 30 46;
+  --color-light-on-surface-variant: 74 85 98;
+
+  --color-light-outline: 139 134 124;
+  --color-light-outline-variant: 218 214 204;
+
+  --color-light-error: 200 55 45;
+  --color-light-on-error: 255 255 255;
+  --color-light-error-container: 252 234 232;
+  --color-light-on-error-container: 122 27 20;
+
+  --color-light-warning: 217 142 4;
+  --color-light-on-warning: 15 30 46;
+  --color-light-warning-container: 253 243 215;
+  --color-light-on-warning-container: 92 61 0;
+
+  --color-light-success: 47 125 91;
+  --color-light-on-success: 255 255 255;
+  --color-light-success-container: 230 243 237;
+  --color-light-on-success-container: 24 74 52;
+
+  --color-chart-track: 240 236 225;
+  --color-chart-subtext: 74 85 104;
+}
+
+html,
+body {
+  font-family: var(--font-ibm-plex-sans), var(--font-noto-devanagari), sans-serif;
+  background-color: rgb(var(--color-warm-paper));
+  color: rgb(var(--color-ink-navy));
+}
+
+.bg-grid-paper {
+  background-color: rgb(var(--color-warm-paper));
+  background-image:
+    linear-gradient(to right, rgb(var(--color-ink-navy) / 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--color-ink-navy) / 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-newsreader), var(--font-noto-devanagari), Georgia, serif;
+}
+
+@layer base {
+  *:focus-visible {
+    outline: 2px solid rgb(var(--color-ink-navy));
+    outline-offset: 2px;
+  }
+}
+
+@keyframes safetyPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgb(var(--color-safety-red) / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(var(--color-safety-red) / 0);
+  }
+}
+
+.animate-safety-pulse {
+  animation: safetyPulse 1.4s ease-out 2;
+}

@@ -1,0 +1,576 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URJASATHI — Analytics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink-navy': '#0F1E2E',
+        'warm-paper': '#F6F4EF',
+        'pure-white': '#FFFFFF',
+        'hairline-border': '#DAD6CC',
+        'electric-amber': '#F2A900',
+        'safety-red': '#C8372D',
+        'normal-green': '#2F7D5B',
+        'light-primary': '#F2A900',
+        'light-on-primary': '#0F1E2E',
+        'light-primary-container': '#FDF3D7',
+        'light-on-primary-container': '#0F1E2E',
+        'light-secondary': '#0F1E2E',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#F6F4EF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFECE4',
+        'light-surface-container': '#E8E4DA',
+        'light-on-surface': '#0F1E2E',
+        'light-on-surface-variant': '#4A5562',
+        'light-outline': '#8B867C',
+        'light-outline-variant': '#DAD6CC',
+        'light-error': '#C8372D',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FCEAE8',
+        'light-on-error-container': '#7A1B14',
+        'light-warning': '#D98E04',
+        'light-on-warning': '#0F1E2E',
+        'light-warning-container': '#FDF3D7',
+        'light-on-warning-container': '#5C3D00',
+        'light-success': '#2F7D5B',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#E6F3ED',
+        'light-on-success-container': '#184A34',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '6px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans"', 'sans-serif'],
+        'title': ['"IBM Plex Sans"', 'sans-serif'],
+        'body': ['"IBM Plex Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['42px', { lineHeight: '48px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.9px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { font-family: "IBM Plex Sans", sans-serif; }
+    .bg-grid-paper {
+      background-color: #F6F4EF;
+      background-image:
+        linear-gradient(to right, rgba(15, 30, 46, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 30, 46, 0.03) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-grid-paper text-light-on-surface font-body antialiased min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Thin 56px Ink Navy Icon Sidebar that expands on hover -->
+    <aside aria-label="Sidebar navigation" class="hidden lg:flex w-14 hover:w-56 transition-all duration-surface-enter ease-surface-enter group overflow-hidden shrink-0 bg-light-secondary text-light-on-secondary flex-col justify-between border-r border-light-secondary">
+      <div class="p-2 flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-md px-1.5 py-1">
+          <div class="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col opacity-0 group-hover:opacity-100 transition-opacity duration-state-change whitespace-nowrap">
+            <span class="font-headline text-headline-md tracking-wider uppercase text-light-on-secondary" data-design-text-token="headline-md">URJASATHI</span>
+            <span class="font-mono text-label-sm text-light-outline" data-design-text-token="label-sm">Control Desk</span>
+          </div>
+        </div>
+
+        <nav class="flex flex-col gap-1" aria-label="Main menu">
+          <a href="#dashboard" class="flex items-center gap-gutter-md h-10 px-2.5 rounded text-light-on-secondary hover:bg-white/10 transition-colors duration-state-change">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="9"></rect><rect x="14" y="3" width="7" height="5"></rect><rect x="14" y="12" width="7" height="9"></rect><rect x="3" y="16" width="7" height="5"></rect>
+            </svg>
+            <span class="font-label text-label-lg opacity-0 group-hover:opacity-100 transition-opacity duration-state-change whitespace-nowrap" data-design-text-token="label-lg">Dashboard</span>
+          </a>
+
+          <a href="#complaint-queue" class="flex items-center justify-between gap-gutter-sm h-10 px-2.5 rounded text-light-on-secondary hover:bg-white/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                <line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line>
+              </svg>
+              <span class="font-label text-label-lg opacity-0 group-hover:opacity-100 transition-opacity duration-state-change whitespace-nowrap" data-design-text-token="label-lg">Complaint Queue</span>
+            </span>
+            <span class="font-mono text-label-sm opacity-0 group-hover:opacity-100 tabular-nums" data-design-text-token="label-sm">42</span>
+          </a>
+
+          <a href="#safety-alerts" class="flex items-center justify-between gap-gutter-sm h-10 px-2.5 rounded text-light-on-secondary hover:bg-white/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-light-error shrink-0" aria-hidden="true">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span class="font-label text-label-lg opacity-0 group-hover:opacity-100 transition-opacity duration-state-change whitespace-nowrap" data-design-text-token="label-lg">Safety Alerts</span>
+            </span>
+            <span class="px-1.5 py-0.5 rounded-full bg-light-error text-light-on-error font-mono text-label-sm opacity-0 group-hover:opacity-100 tabular-nums" data-design-text-token="label-sm">2</span>
+          </a>
+
+          <a href="#review-queue" class="flex items-center justify-between gap-gutter-sm h-10 px-2.5 rounded text-light-on-secondary hover:bg-white/10 transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              <span class="font-label text-label-lg opacity-0 group-hover:opacity-100 transition-opacity duration-state-change whitespace-nowrap" data-design-text-token="label-lg">Review Queue</span>
+            </span>
+            <span class="font-mono text-label-sm text-light-primary opacity-0 group-hover:opacity-100 tabular-nums" data-design-text-token="label-sm">7</span>
+          </a>
+
+          <a href="#analytics" aria-current="page" class="flex items-center gap-gutter-md h-10 px-2.5 rounded bg-light-primary text-light-on-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+            <span class="font-label text-label-lg opacity-0 group-hover:opacity-100 transition-opacity duration-state-change whitespace-nowrap" data-design-text-token="label-lg">Analytics</span>
+          </a>
+
+          <a href="#audit-log" class="flex items-center gap-gutter-md h-10 px-2.5 rounded text-light-on-secondary hover:bg-white/10 transition-colors duration-state-change">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span class="font-label text-label-lg opacity-0 group-hover:opacity-100 transition-opacity duration-state-change whitespace-nowrap" data-design-text-token="label-lg">Audit Log</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-2 border-t border-white/10 flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded bg-white/10 text-light-on-secondary flex items-center justify-center font-mono text-label-sm shrink-0" data-design-text-token="label-sm">RK</div>
+        <div class="min-w-0 opacity-0 group-hover:opacity-100 transition-opacity duration-state-change whitespace-nowrap">
+          <p class="font-label text-label-lg text-light-on-secondary truncate" data-design-text-token="label-lg">Rajesh Kulkarni</p>
+          <p class="font-mono text-label-sm text-light-outline truncate" data-design-text-token="label-sm">Sector 14 • Shift A</p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Main Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Page Header + Export Controls (Only surface with glass/blur) -->
+      <header class="bg-light-surface/85 backdrop-blur-md border-b border-light-outline-variant px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-lg sticky top-0 z-30">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <h1 class="font-headline text-headline-lg uppercase text-light-on-surface" data-design-text-token="headline-lg">ANALYTICS</h1>
+          <span class="px-gutter-sm py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm uppercase text-light-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Illustrative data</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="showExportNotice(&#39;CSV&#39;)" class="inline-flex items-center gap-gutter-xs min-h-9 px-gutter-md py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="16" y2="17"></line>
+            </svg>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Export CSV</span>
+          </button>
+          <button type="button" onclick="showExportNotice(&#39;PDF&#39;)" class="inline-flex items-center gap-gutter-xs min-h-9 px-gutter-md py-1 rounded bg-light-primary text-light-on-primary hover:opacity-90 transition-colors duration-state-change">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Export PDF</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Analytics Content -->
+      <main class="flex-1 p-gutter-xl max-w-[1600px] w-full mx-auto flex flex-col gap-gutter-xl">
+
+        <!-- Export Notice Toast -->
+        <div id="export-notice" hidden role="status" class="rounded p-gutter-md bg-light-surface-container-lowest border border-light-secondary text-light-on-surface flex items-center justify-between gap-gutter-sm">
+          <span id="export-text" class="font-label text-label-sm" data-design-text-token="label-sm">Prepared illustrative report.</span>
+          <button type="button" onclick="document.getElementById(&#39;export-notice&#39;).hidden = true" aria-label="Dismiss" class="text-light-on-surface-variant hover:text-light-on-surface">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Date Range Picker & Filters -->
+        <section aria-label="Analytics filters" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Date Range</span>
+            <select class="min-h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-mono text-label-sm focus:border-light-secondary focus:ring-light-secondary">
+              <option selected>01 Dec – 16 Dec 2026 (IST)</option>
+              <option>Last 7 days</option>
+              <option>Last 30 days</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Sub-Division</span>
+            <select class="min-h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm focus:border-light-secondary focus:ring-light-secondary">
+              <option selected>All Sub-Divisions</option>
+              <option>Sector 14 Sub-Division</option>
+              <option>33/11 kV Koramangala</option>
+              <option>Whitefield Feeder-4</option>
+              <option>Jayanagar Central</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Category</span>
+            <select class="min-h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm focus:border-light-secondary focus:ring-light-secondary">
+              <option selected>All Categories</option>
+              <option>Supply</option>
+              <option>Billing</option>
+              <option>Meter</option>
+              <option>Safety</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-on-surface-variant" data-design-text-token="label-sm">Resolving Office</span>
+            <select class="min-h-10 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-sm focus:border-light-secondary focus:ring-light-secondary">
+              <option selected>All Offices</option>
+              <option>Sector 14 Line Unit A</option>
+              <option>Koramangala O&amp;M</option>
+              <option>Jayanagar Central</option>
+              <option>Whitefield F-4</option>
+            </select>
+          </label>
+        </section>
+
+        <!-- ROW 1: Asymmetric 5 / 4 / 3 Distribution Charts -->
+        <section aria-label="Distribution charts" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- 1. Donut Chart: Category Share -->
+          <article class="lg:col-span-5 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md uppercase text-light-on-surface" data-design-text-token="headline-md">CATEGORY SHARE</h2>
+              <span class="font-mono text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Illustrative</span>
+            </div>
+
+            <div class="flex items-center justify-center gap-gutter-xl py-gutter-sm">
+              <svg width="136" height="136" viewBox="0 0 42 42" role="img" aria-label="Donut chart of complaints by category">
+                <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#F0ECE1" stroke-width="6"></circle>
+                <!-- Supply 42% -->
+                <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#0F1E2E" stroke-width="6" stroke-dasharray="42 58" stroke-dashoffset="25"></circle>
+                <!-- Billing 28% -->
+                <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#F2A900" stroke-width="6" stroke-dasharray="28 72" stroke-dashoffset="83"></circle>
+                <!-- Meter 20% -->
+                <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#8B867C" stroke-width="6" stroke-dasharray="20 80" stroke-dashoffset="55"></circle>
+                <!-- Safety 10% -->
+                <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#C8372D" stroke-width="6" stroke-dasharray="10 90" stroke-dashoffset="35"></circle>
+                <text x="21" y="20" text-anchor="middle" fill="#0F1E2E" font-size="6" font-weight="600" font-family="IBM Plex Mono, monospace">100</text>
+                <text x="21" y="25" text-anchor="middle" fill="#4A5568" font-size="3" font-family="IBM Plex Sans, sans-serif">Total</text>
+              </svg>
+
+              <ul class="flex flex-col gap-gutter-xs">
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="w-3 h-3 rounded-sm bg-light-secondary shrink-0"></span>
+                  <span class="font-body text-body-sm text-light-on-surface tabular-nums" data-design-text-token="body-sm">Supply 42%</span>
+                </li>
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="w-3 h-3 rounded-sm bg-light-primary shrink-0"></span>
+                  <span class="font-body text-body-sm text-light-on-surface tabular-nums" data-design-text-token="body-sm">Billing 28%</span>
+                </li>
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="w-3 h-3 rounded-sm bg-light-outline shrink-0"></span>
+                  <span class="font-body text-body-sm text-light-on-surface tabular-nums" data-design-text-token="body-sm">Meter 20%</span>
+                </li>
+                <li class="flex items-center gap-gutter-xs">
+                  <span class="w-3 h-3 rounded-sm bg-light-error shrink-0"></span>
+                  <span class="font-body text-body-sm text-light-on-surface tabular-nums" data-design-text-token="body-sm">Safety 10%</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 2. Bar Chart: Status -->
+          <article class="lg:col-span-4 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md uppercase text-light-on-surface" data-design-text-token="headline-md">BY STATUS</h2>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">n = 100</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Open</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">20</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-light-primary w-1/5"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">In progress</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">22</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-light-secondary w-1/4"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Resolved</span>
+                  <span class="font-mono text-mono-md text-light-success tabular-nums" data-design-text-token="mono-md">58</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-light-success w-3/5"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. Bar Chart: Priority -->
+          <article class="lg:col-span-3 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md uppercase text-light-on-surface" data-design-text-token="headline-md">BY PRIORITY</h2>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">n = 100</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-error" data-design-text-token="label-sm">Urgent</span>
+                  <span class="font-mono text-mono-md text-light-error tabular-nums" data-design-text-token="mono-md">5</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-light-error w-1/12"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">High</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">20</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-light-primary w-1/5"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Normal</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">75</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-light-secondary w-3/4"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- ROW 2: Asymmetric 7 / 5 Line Chart + Average Resolution Hours by Office -->
+        <section aria-label="Trend and office performance charts" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Line Chart: Complaints per Day -->
+          <article class="lg:col-span-7 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md uppercase text-light-on-surface" data-design-text-token="headline-md">COMPLAINTS PER DAY</h2>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Avg 34 / day</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <svg viewBox="0 0 420 140" class="w-full h-36" role="img" aria-label="Line chart of daily complaints over 7 days">
+                <line x1="20" y1="20" x2="400" y2="20" stroke="#DAD6CC" stroke-width="1"></line>
+                <line x1="20" y1="60" x2="400" y2="60" stroke="#DAD6CC" stroke-width="1"></line>
+                <line x1="20" y1="100" x2="400" y2="100" stroke="#DAD6CC" stroke-width="1"></line>
+                <polygon points="30,88 92,70 154,82 216,42 278,55 340,32 395,48 395,115 30,115" fill="#F0ECE1"></polygon>
+                <polyline fill="none" stroke="#0F1E2E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="30,88 92,70 154,82 216,42 278,55 340,32 395,48"></polyline>
+                <circle cx="30" cy="88" r="3.5" fill="#0F1E2E"></circle>
+                <circle cx="92" cy="70" r="3.5" fill="#0F1E2E"></circle>
+                <circle cx="154" cy="82" r="3.5" fill="#0F1E2E"></circle>
+                <circle cx="216" cy="42" r="3.5" fill="#0F1E2E"></circle>
+                <circle cx="278" cy="55" r="3.5" fill="#0F1E2E"></circle>
+                <circle cx="340" cy="32" r="4.5" fill="#F2A900" stroke="#0F1E2E" stroke-width="1.5"></circle>
+                <circle cx="395" cy="48" r="3.5" fill="#0F1E2E"></circle>
+              </svg>
+              <div class="flex items-center justify-between px-gutter-sm font-mono text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Average Resolution Hours by Office -->
+          <article class="lg:col-span-5 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md uppercase text-light-on-surface" data-design-text-token="headline-md">AVG RESOLUTION BY OFFICE</h2>
+              <span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Target: 4.5h</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Whitefield Feeder-4</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">2.8h</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-light-secondary w-1/2"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Sector 14 Line Unit A</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">3.2h</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-light-secondary w-3/5"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">HSR Layout Cell</span>
+                  <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">3.9h</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container-low overflow-hidden">
+                  <div class="h-full rounded-full bg-light-primary w-2/3"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-error" data-design-text-token="label-sm">Jayanagar Central (SLA Breach)</span>
+                  <span class="font-mono text-mono-md text-light-error tabular-nums" data-design-text-token="mono-md">5.4h</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-error-container overflow-hidden">
+                  <div class="h-full rounded-full bg-light-error w-11/12"></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- ROW 3: SLA Performance Tile + Top 5 Slow Categories List -->
+        <section aria-label="SLA performance and slow categories" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- SLA Performance Tile -->
+          <article class="lg:col-span-4 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md uppercase text-light-on-surface" data-design-text-token="headline-md">SLA PERFORMANCE</h2>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-light-on-surface-variant" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <p class="font-mono text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">88.4%</p>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Resolved within SLA deadline</p>
+            </div>
+
+            <div class="w-full h-2.5 rounded-full bg-light-error-container overflow-hidden flex">
+              <div class="h-full bg-light-success w-11/12"></div>
+            </div>
+
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Breached deadline</span>
+              <span class="font-mono text-mono-md text-light-error tabular-nums" data-design-text-token="mono-md">11.6% (12)</span>
+            </div>
+          </article>
+
+          <!-- Top 5 Slow Categories List -->
+          <article class="lg:col-span-8 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-md uppercase text-light-on-surface" data-design-text-token="headline-md">TOP 5 SLOW CATEGORIES</h2>
+              <span class="font-mono text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Illustrative averages</span>
+            </div>
+
+            <ol class="divide-y divide-light-outline-variant">
+              <li class="py-3 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-light-error tabular-nums" data-design-text-token="mono-md">1.</span>
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Underground Cable Fault (11 kV Rai Feeder)</span>
+                </div>
+                <span class="px-gutter-sm py-0.5 rounded bg-light-error-container text-light-on-error-container font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">8.2h avg (SLA Breach)</span>
+              </li>
+              <li class="py-3 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">2.</span>
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Billing Tariff Revision</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">6.4h avg</span>
+              </li>
+              <li class="py-3 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">3.</span>
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Smart Meter Replacement</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">5.1h avg</span>
+              </li>
+              <li class="py-3 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">4.</span>
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Transformer Oil / Phase Balancing</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">4.3h avg</span>
+              </li>
+              <li class="py-3 flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums" data-design-text-token="mono-md">5.</span>
+                  <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Streetlight / Feeder Timer Fault</span>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">3.7h avg</span>
+              </li>
+            </ol>
+          </article>
+
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function showExportNotice(format) {
+      const box = document.getElementById('export-notice');
+      document.getElementById('export-text').textContent = `Illustrative ${format} summary ready (use the Stitch canvas Export toolbar to export project files).`;
+      box.hidden = false;
+    }
+  </script>
+
+
+</body></html>

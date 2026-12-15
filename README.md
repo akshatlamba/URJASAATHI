@@ -2,7 +2,78 @@
 
 **Your Intelligent Electricity Grievance Companion** — *Team Code Storm*
 
-> **Project Status:** Planning / Pre-build (repository initialized). All architecture, workflows, metrics, and UI concepts documented below reflect the proposed design in the Team Code Storm project guide and are illustrative until implemented, tested, and benchmarked.
+> **Project Status:** Frontend prototype implemented (Next.js App Router, strict TypeScript, Tailwind CSS, Zustand, Plotly, Playwright) with interactive mock data (`NEXT_PUBLIC_USE_MOCKS=true`). Backend/ML services remain illustrative until connected to FastAPI via `NEXT_PUBLIC_API_URL`.
+
+---
+
+## Running the Frontend Locally
+
+### Prerequisites
+- Node.js 20+ and npm 10+
+- Google Chrome (used by Playwright E2E tests via `channel: "chrome"`)
+
+### 1. Install & Configure
+```bash
+npm install
+```
+Environment variables live in `.env.local` (see `.env.example`):
+```env
+NEXT_PUBLIC_USE_MOCKS=true
+NEXT_PUBLIC_API_URL=http://localhost:8000
+```
+
+### 2. Development & Production Commands
+```bash
+# Start development server (http://localhost:3000)
+npm run dev
+
+# Type-check & lint
+npm run typecheck
+npm run lint
+
+# Build & run production server
+npm run build
+npm run start
+
+# Run Playwright E2E + responsive checks (375 / 768 / 1280 px)
+npm run test:e2e
+```
+
+### 3. Demo Credentials & Role Access (`NEXT_PUBLIC_USE_MOCKS=true`)
+When mock mode is active, `/login` exposes one-click `"Use"` autofill buttons for these demo accounts (defined in [`src/lib/mocks/users.ts`](src/lib/mocks/users.ts)):
+
+| Role | Email | Password | Details | Landing Route | Allowed Routes |
+| --- | --- | --- | --- | --- | --- |
+| **Consumer** | `consumer@demo.urjasathi.in` | `demo123` | Ravi Kumar (`4821 7730 15`) | `/file-complaint` | `/file-complaint`, `/track/[id]`, `/my-complaints` |
+| **Operator** | `operator@demo.urjasathi.in` | `demo123` | Neha Sharma (`Sector 14 Sub-Division`) | `/dashboard` | `/dashboard`, `/queue`, `/complaints/[id]`, `/safety`, `/analytics` |
+| **Admin** | `admin@demo.urjasathi.in` | `demo123` | Arjun Mehta (`System Admin`) | `/admin/model` | All Operator routes + `/admin/model`, `/admin/audit`, `/admin/users` |
+
+Sessions are stored in an `httpOnly` cookie (`urjasathi_session`) via `/api/auth/login` and `/api/auth/logout` (8-hour expiry in mock mode; never stored in `localStorage`) and enforced by [`src/middleware.ts`](src/middleware.ts).
+
+### 4. Switching from Mock Data & Demo Auth to the Real FastAPI Backend
+All data calls go through [`src/lib/api.ts`](src/lib/api.ts) and all auth calls go through [`src/lib/auth.ts`](src/lib/auth.ts) + the Next.js `/api/auth/*` cookie handlers. Zero component changes are required to switch:
+1. Update `.env.local`:
+   ```env
+   NEXT_PUBLIC_USE_MOCKS=false
+   NEXT_PUBLIC_API_URL=http://localhost:8000
+   ```
+2. Restart Next.js (`npm run dev` or `npm run build && npm run start`).
+3. When `NEXT_PUBLIC_USE_MOCKS=false`, the `"Illustrative data"` badge and demo credentials panel automatically hide, `/api/auth/login` forwards `POST /auth/login` (`{ email, password, role }` → `{ user, token, expires_at }`) to `NEXT_PUBLIC_API_URL`, and data requests call:
+   - `POST /api/complaints` (`submitComplaint`)
+   - `GET /api/complaints` (`listComplaints`)
+   - `GET /api/complaints/:id` (`getComplaint`)
+   - `POST /api/complaints/:id/review` (`submitReview`)
+   - `POST /api/complaints/:id/false-alarm` (`dismissSafetyAlert`)
+   - `GET /api/dashboard/stats` (`getDashboardStats`)
+   - `GET /api/model/metrics` (`getModelMetrics`)
+   - `GET /api/audit-log` (`getAuditLog`)
+
+### Implemented Routes
+- **Auth:** `/login`, `/unauthorized`
+- **Consumer (mobile-first, English / हिन्दी toggle):** `/file-complaint`, `/track/[id]`, `/my-complaints`
+- **Operator (desktop-first):** `/dashboard`, `/queue`, `/complaints/[id]`, `/safety`, `/analytics`
+- **Admin:** `/admin/model`, `/admin/audit`, `/admin/users`
+- **Component Gallery:** `/dev/components` (all shared components in loaded, loading, empty, and error states)
 
 ---
 

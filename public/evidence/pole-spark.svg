@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" width="480" height="220">
+  <rect width="480" height="220" fill="#F6F4EF"/>
+  <g stroke="#0F1E2E" stroke-opacity="0.05" stroke-width="1">
+    <path d="M0 44H480M0 88H480M0 132H480M0 176H480"/>
+    <path d="M60 0V220M120 0V220M180 0V220M240 0V220M300 0V220M360 0V220M420 0V220"/>
+  </g>
+  <!-- Concrete pole and crossarm -->
+  <rect x="228" y="28" width="16" height="170" rx="2" fill="#DAD6CC" stroke="#0F1E2E" stroke-width="1.5"/>
+  <rect x="160" y="54" width="152" height="10" rx="2" fill="#0F1E2E"/>
+  <!-- Insulators -->
+  <rect x="172" y="42" width="10" height="12" rx="2" fill="#8B867C" stroke="#0F1E2E" stroke-width="1"/>
+  <rect x="231" y="42" width="10" height="12" rx="2" fill="#8B867C" stroke="#0F1E2E" stroke-width="1"/>
+  <rect x="290" y="42" width="10" height="12" rx="2" fill="#8B867C" stroke="#0F1E2E" stroke-width="1"/>
+  <!-- Overhead 11 kV conductors -->
+  <path d="M18 62 Q100 78 177 44 Q205 42 236 44 Q265 42 295 44 Q380 76 462 58" fill="none" stroke="#0F1E2E" stroke-width="2"/>
+  <path d="M18 96 Q125 112 228 96 Q340 112 462 94" fill="none" stroke="#4A5562" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <!-- Spark / Arc fault indicator at right insulator -->
+  <circle cx="295" cy="48" r="24" fill="#C8372D" fill-opacity="0.14"/>
+  <circle cx="295" cy="48" r="13" fill="#F2A900" fill-opacity="0.32"/>
+  <path d="M295 30 L289 45 L298 46 L291 64 L305 46 L296 44 Z" fill="#C8372D" stroke="#FFFFFF" stroke-width="1"/>
+  <!-- School gate marker below -->
+  <rect x="348" y="138" width="96" height="58" rx="4" fill="#FFFFFF" stroke="#DAD6CC" stroke-width="1.5"/>
+  <path d="M362 196 V154 H430 V196" fill="none" stroke="#0F1E2E" stroke-width="1.5"/>
+  <text x="396" y="175" text-anchor="middle" fill="#0F1E2E" font-family="IBM Plex Mono, monospace" font-size="9" font-weight="600">SCHOOL GATE</text>
+  <!-- Telemetry footer bar -->
+  <rect x="12" y="182" width="204" height="24" rx="4" fill="#FFFFFF" stroke="#DAD6CC" stroke-width="1"/>
+  <text x="22" y="198" fill="#0F1E2E" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="500">CAM-01 • POLE #14 • ARC FAULT</text>
+</svg>
