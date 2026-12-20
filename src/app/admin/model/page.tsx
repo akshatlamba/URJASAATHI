@@ -1,11 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AdminGovernanceShell } from "@/components/AdminGovernanceShell";
 import { KpiTile } from "@/components/KpiTile";
 import { PlotlyChart, useResolvedChartTokens } from "@/components/PlotlyChart";
 import { CardSkeleton, ErrorState, KpiSkeleton } from "@/components/StateViews";
-import { getModelMetrics } from "@/lib/api";
+import { getModelMetrics, updateConfidenceThreshold } from "@/lib/api";
 import { useGrievanceStore } from "@/lib/store";
 import type { ModelMetrics } from "@/lib/types";
 
@@ -19,6 +19,10 @@ export default function AdminModelPage() {
   const [metrics, setMetrics] = useState<ModelMetrics | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [thresholdStatus, setThresholdStatus] = useState<
+    "idle" | "saving" | "saved" | "error"
+  >("idle");
+  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const loadMetrics = useCallback(async () => {
     setLoading(true);
@@ -26,6 +30,7 @@ export default function AdminModelPage() {
     try {
       const m = await getModelMetrics();
       setMetrics(m);
+      setThreshold(m.confidence_threshold);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Failed to load model metrics."
@@ -33,11 +38,31 @@ export default function AdminModelPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [setThreshold]);
 
   useEffect(() => {
     void loadMetrics();
+    return () => {
+      if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    };
   }, [loadMetrics]);
+
+  const handleThresholdChange = useCallback(
+    (nextValue: number) => {
+      setThreshold(nextValue);
+      setThresholdStatus("saving");
+      if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = setTimeout(async () => {
+        try {
+          await updateConfidenceThreshold(nextValue);
+          setThresholdStatus("saved");
+        } catch {
+          setThresholdStatus("error");
+        }
+      }, 280);
+    },
+    [setThreshold]
+  );
 
   return (
     <AdminGovernanceShell>
@@ -289,7 +314,7 @@ export default function AdminModelPage() {
                   {
                     type: "scatter",
                     mode: "lines+markers",
-                    name: "v2.4",
+                    name: metrics?.model_version ?? "Model",
                     x: metrics.calibration_curve.map((c) => c.mean_predicted),
                     y: metrics.calibration_curve.map((c) => c.fraction_positive),
                     line: { color: tokens.inkNavy, width: 2.5 },
@@ -339,13 +364,35 @@ export default function AdminModelPage() {
                   max={0.9}
                   step={0.05}
                   value={threshold}
-                  onChange={(e) => setThreshold(parseFloat(e.target.value))}
+                  onChange={(e) =>
+                    handleThresholdChange(parseFloat(e.target.value))
+                  }
                   className="w-full accent-light-primary"
                 />
-                <p className="font-body text-body-sm text-light-on-surface-variant">
-                  Predictions below this score are flagged &ldquo;Needs review&rdquo;
-                  across the queue and dashboard.
-                </p>
+                <div className="flex items-center justify-between gap-gutter-sm">
+                  <p className="font-body text-body-sm text-light-on-surface-variant">
+                    Predictions below this score are flagged &ldquo;Needs review&rdquo;
+                    across the queue and dashboard.
+                  </p>
+                  {thresholdStatus !== "idle" ? (
+                    <span
+                      role="status"
+                      className={`font-mono text-label-sm shrink-0 ${
+                        thresholdStatus === "error"
+                          ? "text-light-error"
+                          : thresholdStatus === "saved"
+                            ? "text-light-success"
+                            : "text-light-on-surface-variant"
+                      }`}
+                    >
+                      {thresholdStatus === "saving"
+                        ? "Saving..."
+                        : thresholdStatus === "saved"
+                          ? "Saved"
+                          : "Save failed"}
+                    </span>
+                  ) : null}
+                </div>
               </div>
             </article>
           </div>

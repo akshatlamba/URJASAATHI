@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ChevronDown, LogOut, Menu } from "lucide-react";
+import { ChevronDown, LogOut, Menu, Moon, Sun } from "lucide-react";
 import { useSession } from "@/lib/session-store";
 import { useGrievanceStore } from "@/lib/store";
 import { IllustrativeTag } from "./IllustrativeTag";
@@ -44,6 +44,28 @@ export function AppShell({
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [signOutConfirmOpen, setSignOutConfirmOpen] = useState(false);
   const [pulseSafety, setPulseSafety] = useState(false);
+  const [darkTheme, setDarkTheme] = useState(true);
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem("urjasathi_ops_theme");
+      if (saved === "light") setDarkTheme(false);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    setDarkTheme((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem("urjasathi_ops_theme", next ? "dark" : "light");
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
 
   useEffect(() => {
     void hydrate();
@@ -79,7 +101,11 @@ export function AppShell({
   const subLabel = user?.office ?? user?.consumer_account ?? "Sector 14";
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div
+      className={`min-h-screen flex flex-col bg-surface text-on-surface ${
+        darkTheme ? "dark" : ""
+      }`}
+    >
       {topStrip}
 
       <div className="flex-1 flex min-h-0">
@@ -128,6 +154,20 @@ export function AppShell({
               <div className="flex flex-wrap items-center gap-gutter-sm">
                 {headerRight}
                 {illustrativePosition === "right" ? <IllustrativeTag /> : null}
+
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  aria-label={darkTheme ? "Switch to light mode" : "Switch to dark mode"}
+                  title={darkTheme ? "Light mode" : "Dark mode"}
+                  className="w-9 h-9 rounded border border-outline-variant bg-surface-card text-on-surface hover:bg-surface-container-high inline-flex items-center justify-center transition-colors"
+                >
+                  {darkTheme ? (
+                    <Sun className="w-4 h-4" aria-hidden="true" />
+                  ) : (
+                    <Moon className="w-4 h-4" aria-hidden="true" />
+                  )}
+                </button>
 
                 <div className="relative">
                   <button

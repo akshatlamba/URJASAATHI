@@ -13,6 +13,7 @@ function isStaticAsset(pathname: string): boolean {
     pathname.startsWith("/_next/") ||
     pathname.startsWith("/evidence/") ||
     pathname.startsWith("/api/auth/") ||
+    pathname.startsWith("/api/proxy/") ||
     pathname === "/favicon.ico" ||
     /\.(?:svg|png|jpg|jpeg|gif|webp|ico|css|js|map)$/i.test(pathname)
   );
@@ -28,9 +29,14 @@ export function middleware(request: NextRequest) {
   const rawCookie = request.cookies.get(SESSION_COOKIE_NAME)?.value;
   const parsed = parseSessionCookie(rawCookie);
 
-  // /login: redirect already-authenticated users to their role landing page
-  if (pathname === "/login") {
-    if (parsed.status === "valid") {
+  // Public auth & welcome pages: redirect already-authenticated users to their role landing page
+  if (
+    pathname === "/" ||
+    pathname === "/login" ||
+    pathname.startsWith("/login/") ||
+    pathname === "/account-recovery"
+  ) {
+    if (parsed.status === "valid" && pathname !== "/account-recovery") {
       const target = new URL(getLandingPage(parsed.session.user.role), request.url);
       return NextResponse.redirect(target);
     }

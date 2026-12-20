@@ -1,0 +1,8 @@
+# Optional ML training & explainability stack (run in a dedicated venv if desired)
+pandas>=2.2.0
+numpy>=2.0.0
+scikit-learn>=1.5.0
+lightgbm>=4.5.0
+shap>=0.46.0
+joblib>=1.4.0
+pytest>=8.3.0

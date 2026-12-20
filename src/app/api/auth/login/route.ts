@@ -75,7 +75,9 @@ export async function POST(request: Request) {
             ? "a Consumer"
             : role === "OPERATOR"
               ? "an Operator"
-              : "an Admin";
+              : role === "TECHNICIAN"
+                ? "a Technician"
+                : "an Admin";
         return NextResponse.json(
           {
             error: `This account is not ${label} account`,

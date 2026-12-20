@@ -1,36 +1,25 @@
 import type { Metadata } from "next";
+import { Inter, Noto_Sans_Devanagari, Spline_Sans_Mono } from "next/font/google";
 import { Suspense } from "react";
-import {
-  IBM_Plex_Mono,
-  IBM_Plex_Sans,
-  Newsreader,
-  Noto_Sans_Devanagari,
-} from "next/font/google";
 import { AuthToast } from "@/components/AuthToast";
 import "./globals.css";
 
-const ibmPlexSans = IBM_Plex_Sans({
+const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-ibm-plex-sans",
+  variable: "--font-inter",
   display: "swap",
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const splineMono = Spline_Sans_Mono({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-ibm-plex-mono",
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-newsreader",
+  variable: "--font-spline-mono",
   display: "swap",
 });
 
 const notoDevanagari = Noto_Sans_Devanagari({
-  subsets: ["devanagari", "latin"],
+  subsets: ["devanagari"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-noto-devanagari",
   display: "swap",
@@ -39,7 +28,7 @@ const notoDevanagari = Noto_Sans_Devanagari({
 export const metadata: Metadata = {
   title: "URJASATHI — Intelligent Electricity Grievance Companion",
   description:
-    "AI-assisted electricity grievance triage, safety hazard escalation, and consumer tracking.",
+    "Unified Consumer Portal, Operator Command Center, and Field Technician App for electricity grievance triage, outage monitoring, and safety escalation.",
 };
 
 export default function RootLayout({
@@ -50,9 +39,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${ibmPlexSans.variable} ${ibmPlexMono.variable} ${newsreader.variable} ${notoDevanagari.variable}`}
+      className={`${inter.variable} ${splineMono.variable} ${notoDevanagari.variable}`}
     >
-      <body className="bg-grid-paper text-light-on-surface font-body antialiased min-h-screen">
+      <body className="antialiased min-h-screen bg-surface text-on-surface">
         {children}
         <Suspense fallback={null}>
           <AuthToast />

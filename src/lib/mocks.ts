@@ -11,7 +11,7 @@ import { CATEGORY_LABELS, CONFIDENCE_THRESHOLD } from "./sorting";
 
 const DEMO_MAP_IMAGE = "/evidence/hanging-wire.svg";
 
-const DEMO_POLE_IMAGE = "/evidence/pole-spark.svg";
+const DEMO_POLE_IMAGE = "/evidence/school-pole-spark.png";
 
 export const INITIAL_MOCK_COMPLAINTS: Complaint[] = [
   {

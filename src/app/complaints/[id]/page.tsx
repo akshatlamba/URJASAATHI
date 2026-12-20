@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { ArrowLeft, MapPin, ShieldAlert } from "lucide-react";
+import { ArrowLeft, MapPin, ShieldAlert, X } from "lucide-react";
 import { AppShell } from "@/components/AppShell";
 import { ConfidenceChip } from "@/components/ConfidenceChip";
+import { LocationMap } from "@/components/LocationMap";
 import { PriorityBadge } from "@/components/PriorityBadge";
 import { ReasonBars } from "@/components/ReasonBars";
 import { ReviewActions } from "@/components/ReviewActions";
@@ -13,7 +14,7 @@ import { SafetyBanner } from "@/components/SafetyBanner";
 import { SlaRiskIndicator } from "@/components/SlaRiskIndicator";
 import { CardSkeleton, EmptyState, ErrorState } from "@/components/StateViews";
 import { StatusTimeline } from "@/components/StatusTimeline";
-import { getComplaint, submitReview } from "@/lib/api";
+import { getComplaint, resolveUploadedAssetUrl, submitReview } from "@/lib/api";
 import { CATEGORY_LABELS, formatIstTimestamp } from "@/lib/sorting";
 import { useGrievanceStore } from "@/lib/store";
 import type { Complaint, ReviewDecision, TimelineEvent } from "@/lib/types";
@@ -29,58 +30,15 @@ function MapPinPreview({
   lat?: number;
   lng?: number;
 }) {
-  const coords =
-    lat !== undefined && lng !== undefined
-      ? `${lat.toFixed(4)}° N, ${lng.toFixed(4)}° E`
-      : "28.9845° N, 77.0189° E";
-
   return (
-    <div className="w-full h-40 rounded border border-light-outline-variant bg-light-surface-container-lowest relative overflow-hidden flex items-center justify-center">
-      <svg
-        viewBox="0 0 320 140"
-        className="w-full h-full"
-        role="img"
-        aria-label={`Feeder map pin for ${label}`}
-      >
-        <defs>
-          <pattern id="grid-map" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path
-              d="M 20 0 L 0 0 0 20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="0.6"
-              className="text-light-outline-variant"
-            />
-          </pattern>
-        </defs>
-        <rect width="320" height="140" fill="url(#grid-map)" />
-        <path
-          d="M 16 104 L 96 76 L 160 66 L 238 42 L 308 28"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          strokeDasharray="5 4"
-          className="text-light-secondary"
-        />
-        <path
-          d="M 160 66 L 204 118"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          className="text-light-outline"
-        />
-        <circle cx="160" cy="66" r="22" className="fill-light-error/10" />
-        <circle cx="160" cy="66" r="12" className="fill-light-error/20" />
-        <circle cx="160" cy="66" r="6" className="fill-light-error" />
-        <circle cx="160" cy="66" r="2.5" className="fill-pure-white" />
-      </svg>
-      <div className="absolute top-2 right-2 px-2 py-0.5 rounded bg-light-surface-container-lowest/90 border border-light-outline-variant font-mono text-label-sm text-light-on-surface-variant tabular-nums">
-        {coords}
-      </div>
-      <div className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-light-surface-container-lowest border border-light-outline-variant font-mono text-label-sm text-light-on-surface">
-        {feeder ?? "Feeder GIS Pin"}
-      </div>
-    </div>
+    <LocationMap
+      lat={lat ?? 28.9845}
+      lng={lng ?? 77.0189}
+      label={label}
+      feeder={feeder}
+      interactive={false}
+      heightClass="h-44"
+    />
   );
 }
 
@@ -94,21 +52,61 @@ function PoleEvidencePreview({
   feeder?: string;
 }) {
   const [imgFailed, setImgFailed] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
+  const resolvedUrl = resolveUploadedAssetUrl(photoUrl);
 
-  if (photoUrl && !imgFailed) {
+  if (resolvedUrl && !imgFailed) {
     return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={photoUrl}
-        alt={alt}
-        onError={() => setImgFailed(true)}
-        className="w-full h-40 object-cover rounded border border-light-outline-variant bg-light-surface"
-      />
+      <>
+        <button
+          type="button"
+          onClick={() => setZoomed(true)}
+          className="w-full h-44 rounded overflow-hidden border border-light-outline-variant bg-light-surface block focus:outline-none focus:ring-2 focus:ring-light-primary"
+          aria-label="Open full-size evidence photo"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={resolvedUrl}
+            alt={alt}
+            onError={() => setImgFailed(true)}
+            className="w-full h-full object-cover"
+          />
+        </button>
+
+        {zoomed ? (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Evidence photo preview"
+            className="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-light-secondary/80"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setZoomed(false);
+            }}
+          >
+            <div className="relative max-w-3xl max-h-[88vh] rounded overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
+              <button
+                type="button"
+                onClick={() => setZoomed(false)}
+                aria-label="Close evidence photo preview"
+                className="absolute top-2 right-2 w-9 h-9 rounded-full bg-light-secondary/90 text-light-on-secondary flex items-center justify-center hover:bg-light-error"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={resolvedUrl}
+                alt={alt}
+                className="max-w-full max-h-[85vh] object-contain"
+              />
+            </div>
+          </div>
+        ) : null}
+      </>
     );
   }
 
   return (
-    <div className="w-full h-40 rounded border border-light-outline-variant bg-light-surface flex flex-col items-center justify-center gap-gutter-xs p-gutter-md text-center">
+    <div className="w-full h-44 rounded border border-light-outline-variant bg-light-surface flex flex-col items-center justify-center gap-gutter-xs p-gutter-md text-center">
       <ShieldAlert className="w-5 h-5 text-light-outline" aria-hidden="true" />
       <span className="font-mono text-label-sm text-light-on-surface-variant">
         {feeder ? `${feeder} • No photo uploaded` : "No site photo uploaded"}

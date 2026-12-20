@@ -117,6 +117,7 @@ function inferMockComplaint(
     needs_review: confidence < CONFIDENCE_THRESHOLD,
     safety_flag: hasSafetyKeyword,
     reasons: keywords,
+    photo_url: payload.photo_url,
     location: payload.location ?? {
       lat: 28.9845,
       lng: 77.0189,

@@ -2,7 +2,7 @@
 
 **Your Intelligent Electricity Grievance Companion** — *Team Code Storm*
 
-> **Project Status:** Frontend prototype implemented (Next.js App Router, strict TypeScript, Tailwind CSS, Zustand, Plotly, Playwright) with interactive mock data (`NEXT_PUBLIC_USE_MOCKS=true`). Backend/ML services remain illustrative until connected to FastAPI via `NEXT_PUBLIC_API_URL`.
+> **Project Status:** Full-stack prototype implemented — Next.js frontend (App Router, strict TypeScript, Tailwind CSS, Zustand, Plotly, Playwright) + FastAPI backend in [`backend/`](backend/) (SQLAlchemy 2.x, PostgreSQL / SQLite local fallback, scrypt + HS256 JWT auth, explicit SOP safety rules, local filing-time ML triage, and audit logging). Switch `NEXT_PUBLIC_USE_MOCKS=false` to connect the UI directly to FastAPI.
 
 ---
 
@@ -66,7 +66,26 @@ All data calls go through [`src/lib/api.ts`](src/lib/api.ts) and all auth calls 
    - `POST /api/complaints/:id/false-alarm` (`dismissSafetyAlert`)
    - `GET /api/dashboard/stats` (`getDashboardStats`)
    - `GET /api/model/metrics` (`getModelMetrics`)
+   - `PATCH /api/model/threshold` (`updateConfidenceThreshold`)
    - `GET /api/audit-log` (`getAuditLog`)
+   - `GET /api/users` (`listUsers`)
+
+   In the browser, non-mock API calls go through the Next.js server proxy [`src/app/api/proxy/[...path]/route.ts`](src/app/api/proxy/%5B...path%5D/route.ts), which reads the `httpOnly` `urjasathi_session` cookie and forwards `Authorization: Bearer <token>` to FastAPI without ever exposing tokens to `localStorage`.
+
+### 5. All-in-One Full-Stack Workspace (5 Team Tracks)
+| Track | Key Files |
+| --- | --- |
+| **Frontend (Next.js + TS + Tailwind + Plotly + Playwright)** | [`src/`](src/), [`tests/e2e/`](tests/e2e/), [`DESIGN_TOKENS.md`](DESIGN_TOKENS.md) |
+| **Backend API (FastAPI + SQLAlchemy + JWT Auth)** | [`backend/app/`](backend/app/), [`backend/tests/test_api.py`](backend/tests/test_api.py), [`backend/docker-compose.yml`](backend/docker-compose.yml) |
+| **Database & Data Pipeline (PostgreSQL DDL + Validation)** | [`backend/sql/schema.sql`](backend/sql/schema.sql), [`backend/data_pipeline/`](backend/data_pipeline/) |
+| **ML Training, Calibration & Serving** | [`backend/ml/train.py`](backend/ml/train.py), [`backend/ml/artifacts/EVALUATION_REPORT.md`](backend/ml/artifacts/EVALUATION_REPORT.md), [`backend/app/ml/predictor.py`](backend/app/ml/predictor.py) |
+| **Product, Safety SOP, API Contract & Risk Docs** | [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md), [`docs/SAFETY_SOP.md`](docs/SAFETY_SOP.md), [`docs/RISKS_AND_AUDIT.md`](docs/RISKS_AND_AUDIT.md) |
+
+To launch both FastAPI (`:8000`) and Next.js (`:3000`) together on Windows PowerShell:
+```powershell
+.\scripts\start-dev.ps1
+```
+Pass `-UseRealBackend:$false` to run Next.js in standalone mock mode instead.
 
 ### Implemented Routes
 - **Auth:** `/login`, `/unauthorized`

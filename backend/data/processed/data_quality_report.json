@@ -1,0 +1,47 @@
+{
+  "data_label": "ILLUSTRATIVE SYNTHETIC DATASET (not real utility records)",
+  "source_file": "synthetic_complaints_raw.csv",
+  "raw_row_count": 1602,
+  "clean_row_count": 1600,
+  "duplicates_removed": 2,
+  "invalid_rows_removed": 0,
+  "missing_feeder_imputed": 1,
+  "leakage_columns_dropped": [
+    "closed_by",
+    "resolution_notes",
+    "resolved_at"
+  ],
+  "temporal_splits": {
+    "train": {
+      "rows": 1120,
+      "from": "2026-06-01T08:44:00+05:30",
+      "to": "2026-10-20T09:23:00+05:30"
+    },
+    "validation": {
+      "rows": 240,
+      "from": "2026-10-20T09:35:00+05:30",
+      "to": "2026-11-19T07:12:00+05:30"
+    },
+    "test": {
+      "rows": 240,
+      "from": "2026-11-19T09:48:00+05:30",
+      "to": "2026-12-15T22:56:00+05:30"
+    }
+  },
+  "category_distribution": {
+    "SUPPLY": 662,
+    "SAFETY": 149,
+    "BILLING": 456,
+    "METER": 333
+  },
+  "office_distribution": {
+    "Malleswaram Wing": 141,
+    "Sector 14 Sub-Division": 165,
+    "Indiranagar O&M": 177,
+    "HSR Billing Cell": 456,
+    "Koramangala O&M": 173,
+    "Jayanagar Central": 173,
+    "Whitefield Feeder-4": 160,
+    "HSR Sub-Division": 155
+  }
+}

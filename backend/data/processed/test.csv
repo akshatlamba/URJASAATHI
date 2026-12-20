@@ -1,0 +1,241 @@
+id,submitted_at,filing_hour,filing_weekday,text,office,feeder,sla_limit_hours,category,actual_hours,sla_breached
+SYN-0872,2026-11-19T09:48:00+05:30,9,3,"Incorrect domestic-to-commercial tariff reclassification on bill, please inspect urgently",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,11.68,0
+SYN-1015,2026-11-19T10:09:00+05:30,10,3,Wrong slab rate applied on latest electricity bill amount,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,11.67,0
+SYN-1598,2026-11-19T14:16:00+05:30,14,3,Voltage fluctuation flickering lights across Sector 2 since morning,Whitefield Feeder-4,Whitefield Feeder-4,6.0,SUPPLY,5.09,0
+SYN-0144,2026-11-19T18:09:00+05:30,18,3,"Underground cable joint fault causing blackout near Block C, elderly residents affected",Indiranagar O&M,11 kV Indiranagar Feeder,6.0,SUPPLY,7.95,1
+SYN-0494,2026-11-19T19:04:00+05:30,19,3,"Old electromechanical meter running abnormally fast in 4th Cross, also check nearby junction — meter nearby",Malleswaram Wing,11 kV Malleswaram Feeder-02,36.0,METER,16.66,0
+SYN-0334,2026-11-20T11:36:00+05:30,11,4,"Smart meter LCD blank since afternoon, prepaid balance unclear",Indiranagar O&M,11 kV Indiranagar Feeder,36.0,METER,11.03,0
+SYN-0047,2026-11-20T15:24:00+05:30,15,4,"Smart meter LCD blank since afternoon, prepaid balance unclear",Koramangala O&M,33/11 kV Koramangala,36.0,METER,12.0,0
+SYN-1237,2026-11-20T21:25:00+05:30,21,4,"Smart meter LCD blank since afternoon, prepaid balance unclear, second complaint this week",Indiranagar O&M,11 kV Indiranagar Feeder,36.0,METER,12.77,0
+SYN-1141,2026-11-20T23:05:00+05:30,23,4,Overcharge on arrears amount despite paying last invoice online,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,16.3,0
+SYN-1217,2026-11-21T00:33:00+05:30,0,5,"Feeder pillar door latch broken and ajar near children park, also check nearby junction",HSR Sub-Division,11 kV HSR Feeder-04,4.0,SAFETY,3.17,0
+SYN-0726,2026-11-21T03:07:00+05:30,3,5,"Three-phase supply missing on 11 kV Indiranagar Feeder, shops running on DG near pole",Indiranagar O&M,11 kV Indiranagar Feeder,4.0,SUPPLY,4.89,1
+SYN-1245,2026-11-21T04:16:00+05:30,4,5,"Bill jumped from Rs 1,420 to Rs 6,890 without meter reading",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,17.19,0
+SYN-0233,2026-11-21T05:04:00+05:30,5,5,Wrong slab rate applied on latest electricity bill amount,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,12.84,0
+SYN-0032,2026-11-21T07:48:00+05:30,7,5,Underground cable joint fault causing blackout near 4th Cross near pole,Jayanagar Central,11 kV Jayanagar Feeder-07,6.0,SUPPLY,7.66,1
+SYN-0372,2026-11-21T12:50:00+05:30,12,5,Wrong slab rate applied on latest electricity bill amount,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,13.5,0
+SYN-0247,2026-11-21T13:02:00+05:30,13,5,"Prepaid meter not updating after recharge payment confirmation, elderly residents affected",Jayanagar Central,11 kV Jayanagar Feeder-07,24.0,METER,11.93,0
+SYN-0326,2026-11-21T16:42:00+05:30,16,5,"Duplicate security deposit charged on monthly tariff invoice, elderly residents affected",HSR Billing Cell,HSR Billing Cell,48.0,BILLING,15.35,0
+SYN-0178,2026-11-21T16:46:00+05:30,16,5,Frequent low voltage 165V damaging borewell pump on 33/11 kV Koramangala,Koramangala O&M,33/11 kV Koramangala,6.0,SUPPLY,8.65,1
+SYN-1542,2026-11-21T20:40:00+05:30,20,5,Overhead service wire hanging low over bus shelter near Block C,HSR Sub-Division,11 kV HSR Feeder-04,2.0,SAFETY,1.11,0
+SYN-1084,2026-11-21T22:38:00+05:30,22,5,Solar net-metering export units missing from December bill,HSR Billing Cell,HSR Billing Cell,48.0,BILLING,18.37,0
+SYN-1508,2026-11-21T22:50:00+05:30,22,5,"Bill jumped from Rs 1,420 to Rs 6,890 without meter reading, no response from local desk",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,17.76,0
+SYN-0828,2026-11-22T03:05:00+05:30,3,6,"Meter display stuck showing same reading for two weeks, no response from local desk",Sector 14 Sub-Division,11 kV Rai Feeder,36.0,METER,16.71,0
+SYN-1576,2026-11-22T04:06:00+05:30,4,6,Estimated billing used instead of actual reading in ITPL Main Road,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,17.98,0
+SYN-0756,2026-11-22T05:16:00+05:30,5,6,"Feeder pillar door latch broken and ajar near children park, no response from local desk",Jayanagar Central,11 kV Jayanagar Feeder-07,4.0,SAFETY,4.26,1
+SYN-0156,2026-11-22T16:52:00+05:30,16,6,"Wrong slab rate applied on latest electricity bill amount, please inspect urgently",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,11.41,0
+SYN-0217,2026-11-22T17:50:00+05:30,17,6,Frequent low voltage 165V damaging borewell pump on 11 kV Rai Feeder,Sector 14 Sub-Division,11 kV Rai Feeder,6.0,SUPPLY,6.26,1
+SYN-1098,2026-11-22T20:22:00+05:30,20,6,Meter terminal box warm after evening voltage surge in Block C,Sector 14 Sub-Division,11 kV Rai Feeder,6.0,METER,5.11,0
+SYN-0227,2026-11-22T21:50:00+05:30,21,6,Complete supply failure affecting street lane in Main Market,Indiranagar O&M,11 kV Indiranagar Feeder,4.0,SUPPLY,3.86,0
+SYN-0135,2026-11-23T00:35:00+05:30,0,0,Duplicate security deposit charged on monthly tariff invoice,HSR Billing Cell,HSR Billing Cell,48.0,BILLING,13.24,0
+SYN-0230,2026-11-23T05:10:00+05:30,5,0,"Voltage fluctuation flickering lights across Block A since morning, also check nearby junction",Indiranagar O&M,11 kV Indiranagar Feeder,6.0,SUPPLY,3.16,0
+SYN-1254,2026-11-23T09:42:00+05:30,9,0,"Complete supply failure affecting street lane in Main Market, also check nearby junction",HSR Sub-Division,11 kV HSR Feeder-04,4.0,SUPPLY,4.01,1
+SYN-1055,2026-11-23T16:15:00+05:30,16,0,"Voltage fluctuation flickering lights across Block C since morning, affecting multiple flats",Indiranagar O&M,11 kV Indiranagar Feeder,6.0,SUPPLY,3.56,0
+SYN-0305,2026-11-23T23:52:00+05:30,23,0,"Complete supply failure affecting street lane in 4th Cross, elderly residents affected",Malleswaram Wing,11 kV Malleswaram Feeder-02,4.0,SUPPLY,4.94,1
+SYN-0383,2026-11-24T01:34:00+05:30,1,1,Single phase outage after evening feeder breaker trip at Whitefield Feeder-4 near pole,Whitefield Feeder-4,Whitefield Feeder-4,4.0,SUPPLY,4.05,1
+SYN-0653,2026-11-24T02:57:00+05:30,2,1,Prepaid meter not updating after recharge payment confirmation,Koramangala O&M,33/11 kV Koramangala,24.0,METER,8.98,0
+SYN-0069,2026-11-24T06:20:00+05:30,6,1,Incorrect domestic-to-commercial tariff reclassification on bill,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,12.38,0
+SYN-0746,2026-11-24T11:01:00+05:30,11,1,"Single phase outage after evening feeder breaker trip at 11 kV HSR Feeder-04, elderly residents affected",HSR Sub-Division,11 kV HSR Feeder-04,4.0,SUPPLY,1.63,0
+SYN-0775,2026-11-24T14:36:00+05:30,14,1,Incorrect domestic-to-commercial tariff reclassification on bill — meter nearby,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,10.51,0
+SYN-1164,2026-11-24T15:25:00+05:30,15,1,Prepaid meter not updating after recharge payment confirmation,Whitefield Feeder-4,Whitefield Feeder-4,24.0,METER,8.52,0
+SYN-0035,2026-11-24T18:28:00+05:30,18,1,Meter display stuck showing same reading for two weeks,HSR Sub-Division,11 kV HSR Feeder-04,36.0,METER,14.86,0
+SYN-0218,2026-11-24T19:11:00+05:30,19,1,Wrong slab rate applied on latest electricity bill amount,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,13.15,0
+SYN-0426,2026-11-24T22:31:00+05:30,22,1,"Voltage fluctuation flickering lights across Block A since morning, no response from local desk",Sector 14 Sub-Division,11 kV Rai Feeder,6.0,SUPPLY,7.09,1
+SYN-0789,2026-11-24T22:31:00+05:30,22,1,Incorrect domestic-to-commercial tariff reclassification on bill,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,10.68,0
+SYN-1125,2026-11-25T00:21:00+05:30,0,2,Complete supply failure affecting street lane in 19th Main,Malleswaram Wing,11 kV Malleswaram Feeder-02,4.0,SUPPLY,2.99,0
+SYN-1268,2026-11-25T02:08:00+05:30,2,2,Overcharge on arrears amount despite paying last invoice online,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,14.2,0
+SYN-0792,2026-11-25T02:24:00+05:30,2,2,Incorrect domestic-to-commercial tariff reclassification on bill,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,12.46,0
+SYN-0011,2026-11-25T06:38:00+05:30,6,2,"Sparks coming from overhead junction box above bus stop, no response from local desk",Whitefield Feeder-4,Whitefield Feeder-4,4.0,SAFETY,4.18,1
+SYN-0833,2026-11-25T07:57:00+05:30,7,2,"Smart meter LCD blank since afternoon, prepaid balance unclear",Indiranagar O&M,11 kV Indiranagar Feeder,36.0,METER,12.03,0
+SYN-0017,2026-11-25T12:35:00+05:30,12,2,"Meter terminal box warm after evening voltage surge in Block A, second complaint this week",HSR Sub-Division,11 kV HSR Feeder-04,6.0,METER,4.74,0
+SYN-0183,2026-11-25T12:35:00+05:30,12,2,Frequent low voltage 165V damaging borewell pump on 11 kV Malleswaram Feeder-02,Malleswaram Wing,11 kV Malleswaram Feeder-02,6.0,SUPPLY,4.23,0
+SYN-0509,2026-11-25T13:02:00+05:30,13,2,Voltage fluctuation flickering lights across Sector 2 since morning,HSR Sub-Division,11 kV HSR Feeder-04,6.0,SUPPLY,3.41,0
+SYN-1057,2026-11-25T14:32:00+05:30,14,2,"Wrong slab rate applied on latest electricity bill amount, please inspect urgently",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,13.54,0
+SYN-1287,2026-11-25T14:32:00+05:30,14,2,Solar net-metering export units missing from December bill — meter nearby,HSR Billing Cell,HSR Billing Cell,48.0,BILLING,16.63,0
+SYN-0903,2026-11-25T18:07:00+05:30,18,2,"Smart meter LCD blank since afternoon, prepaid balance unclear, second complaint this week",HSR Sub-Division,11 kV HSR Feeder-04,36.0,METER,13.04,0
+SYN-1041,2026-11-25T19:59:00+05:30,19,2,Single phase outage after evening feeder breaker trip at 33/11 kV Koramangala,Koramangala O&M,33/11 kV Koramangala,4.0,SUPPLY,1.44,0
+SYN-0161,2026-11-25T22:56:00+05:30,22,2,Voltage fluctuation flickering lights across Block A since morning,Koramangala O&M,33/11 kV Koramangala,6.0,SUPPLY,6.31,1
+SYN-0473,2026-11-26T03:20:00+05:30,3,3,Overcharge on arrears amount despite paying last invoice online,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,15.39,0
+SYN-0046,2026-11-26T05:15:00+05:30,5,3,Repeated power cuts every hour in Block A since afternoon,Malleswaram Wing,11 kV Malleswaram Feeder-02,4.0,SUPPLY,5.75,1
+SYN-0957,2026-11-26T07:27:00+05:30,7,3,"Complete supply failure affecting street lane in Sector 2, affecting multiple flats",HSR Sub-Division,11 kV HSR Feeder-04,4.0,SUPPLY,3.41,0
+SYN-1202,2026-11-26T08:48:00+05:30,8,3,Complete supply failure affecting street lane in Block C,Malleswaram Wing,11 kV Malleswaram Feeder-02,4.0,SUPPLY,3.72,0
+SYN-0565,2026-11-26T08:51:00+05:30,8,3,CT meter seal damaged after line crew maintenance yesterday,Indiranagar O&M,11 kV Indiranagar Feeder,24.0,METER,9.12,0
+SYN-0181,2026-11-26T13:10:00+05:30,13,3,"Smart meter LCD blank since afternoon, prepaid balance unclear, affecting multiple flats",Malleswaram Wing,11 kV Malleswaram Feeder-02,36.0,METER,11.38,0
+SYN-0062,2026-11-26T14:32:00+05:30,14,3,Repeated power cuts every hour in Block A since afternoon,Whitefield Feeder-4,Whitefield Feeder-4,4.0,SUPPLY,5.25,1
+SYN-0338,2026-11-26T18:29:00+05:30,18,3,Frequent low voltage 165V damaging borewell pump on 33/11 kV Koramangala,Koramangala O&M,33/11 kV Koramangala,6.0,SUPPLY,5.99,0
+SYN-0660,2026-11-26T22:12:00+05:30,22,3,Voltage fluctuation flickering lights across Main Market since morning,Sector 14 Sub-Division,11 kV Rai Feeder,6.0,SUPPLY,5.79,0
+SYN-0159,2026-11-26T22:53:00+05:30,22,3,Estimated billing used instead of actual reading in 4th Cross,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,13.99,0
+SYN-1475,2026-11-27T03:54:00+05:30,3,4,"Feeder pillar door latch broken and ajar near children park, affecting multiple flats",HSR Sub-Division,11 kV HSR Feeder-04,4.0,SAFETY,5.32,1
+SYN-0855,2026-11-27T07:27:00+05:30,7,4,Meter terminal box warm after evening voltage surge in Block A — meter nearby,Koramangala O&M,33/11 kV Koramangala,6.0,METER,4.23,0
+SYN-0451,2026-11-27T10:10:00+05:30,10,4,Sparks coming from overhead junction box above bus stop,Jayanagar Central,11 kV Jayanagar Feeder-07,4.0,SAFETY,4.28,1
+SYN-0331,2026-11-27T11:07:00+05:30,11,4,"Three-phase supply missing on 11 kV Indiranagar Feeder, shops running on DG, second complaint this week",Indiranagar O&M,11 kV Indiranagar Feeder,4.0,SUPPLY,4.69,1
+SYN-1156,2026-11-27T15:16:00+05:30,15,4,Prepaid meter not updating after recharge payment confirmation,Sector 14 Sub-Division,11 kV Rai Feeder,24.0,METER,9.75,0
+SYN-1044,2026-11-28T00:06:00+05:30,0,5,Voltage fluctuation flickering lights across Block A since morning,Whitefield Feeder-4,Whitefield Feeder-4,6.0,SUPPLY,5.56,0
+SYN-0712,2026-11-28T04:03:00+05:30,4,5,"Estimated billing used instead of actual reading in Sector 2, affecting multiple flats near pole",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,16.83,0
+SYN-0258,2026-11-28T05:32:00+05:30,5,5,"Duplicate security deposit charged on monthly tariff invoice, also check nearby junction",HSR Billing Cell,HSR Billing Cell,48.0,BILLING,12.66,0
+SYN-1462,2026-11-28T08:45:00+05:30,8,5,"Three-phase supply missing on 11 kV HSR Feeder-04, shops running on DG",HSR Sub-Division,11 kV HSR Feeder-04,4.0,SUPPLY,4.45,1
+SYN-0719,2026-11-28T09:55:00+05:30,9,5,Underground cable joint fault causing blackout near Sector 2,Jayanagar Central,11 kV Jayanagar Feeder-07,6.0,SUPPLY,7.97,1
+SYN-1411,2026-11-28T10:20:00+05:30,10,5,"Pole near school gate sparking since morning, kids pass here, elderly residents affected",Jayanagar Central,11 kV Jayanagar Feeder-07,4.0,SAFETY,5.89,1
+SYN-1518,2026-11-28T14:47:00+05:30,14,5,"Bill jumped from Rs 1,420 to Rs 6,890 without meter reading",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,16.28,0
+SYN-0803,2026-11-28T14:59:00+05:30,14,5,"Three-phase supply missing on 11 kV Indiranagar Feeder, shops running on DG",Indiranagar O&M,11 kV Indiranagar Feeder,4.0,SUPPLY,5.59,1
+SYN-0512,2026-11-28T19:31:00+05:30,19,5,"Complete supply failure affecting street lane in 4th Cross, elderly residents affected",Sector 14 Sub-Division,11 kV Rai Feeder,4.0,SUPPLY,4.07,1
+SYN-0707,2026-11-28T20:22:00+05:30,20,5,Voltage fluctuation flickering lights across Block A since morning,Indiranagar O&M,11 kV Indiranagar Feeder,6.0,SUPPLY,1.54,0
+SYN-1450,2026-11-28T21:55:00+05:30,21,5,Repeated power cuts every hour in ITPL Main Road since afternoon,Koramangala O&M,33/11 kV Koramangala,4.0,SUPPLY,2.5,0
+SYN-1445,2026-11-28T22:11:00+05:30,22,5,Complete supply failure affecting street lane in ITPL Main Road,Koramangala O&M,33/11 kV Koramangala,4.0,SUPPLY,5.42,1
+SYN-0225,2026-11-28T23:43:00+05:30,23,5,"Prepaid meter not updating after recharge payment confirmation, no response from local desk",Sector 14 Sub-Division,11 kV Rai Feeder,24.0,METER,12.51,0
+SYN-1585,2026-11-29T00:59:00+05:30,0,6,"Smart meter LCD blank since afternoon, prepaid balance unclear",Sector 14 Sub-Division,11 kV Rai Feeder,36.0,METER,14.86,0
+SYN-0695,2026-11-29T01:39:00+05:30,1,6,Sparks coming from overhead junction box above bus stop,Whitefield Feeder-4,Whitefield Feeder-4,4.0,SAFETY,3.7,0
+SYN-1418,2026-11-29T03:02:00+05:30,3,6,"Three-phase supply missing on 33/11 kV Koramangala, shops running on DG",Koramangala O&M,33/11 kV Koramangala,4.0,SUPPLY,6.9,1
+SYN-1382,2026-11-29T14:05:00+05:30,14,6,"Repeated power cuts every hour in Block C since afternoon, second complaint this week",Whitefield Feeder-4,Whitefield Feeder-4,4.0,SUPPLY,4.72,1
+SYN-0270,2026-11-29T22:49:00+05:30,22,6,"Three-phase supply missing on Whitefield Feeder-4, shops running on DG",Whitefield Feeder-4,Whitefield Feeder-4,4.0,SUPPLY,4.91,1
+SYN-0843,2026-11-30T00:06:00+05:30,0,0,"Pole near school gate sparking since morning, kids pass here, second complaint this week",Koramangala O&M,33/11 kV Koramangala,4.0,SAFETY,6.04,1
+SYN-0541,2026-11-30T12:50:00+05:30,12,0,Old electromechanical meter running abnormally fast in Block C,Whitefield Feeder-4,Whitefield Feeder-4,36.0,METER,16.87,0
+SYN-0177,2026-11-30T13:08:00+05:30,13,0,Overcharge on arrears amount despite paying last invoice online,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,15.54,0
+SYN-0745,2026-11-30T14:38:00+05:30,14,0,Single phase outage after evening feeder breaker trip at 11 kV Indiranagar Feeder — meter nearby,Indiranagar O&M,11 kV Indiranagar Feeder,4.0,SUPPLY,3.54,0
+SYN-1288,2026-11-30T17:24:00+05:30,17,0,"Complete supply failure affecting street lane in Main Market, elderly residents affected",Jayanagar Central,11 kV Jayanagar Feeder-07,4.0,SUPPLY,2.86,0
+SYN-0817,2026-11-30T22:23:00+05:30,22,0,Transformer emitting heavy smoke and burning smell at ITPL Main Road — meter nearby,HSR Sub-Division,11 kV HSR Feeder-04,2.0,SAFETY,2.94,1
+SYN-1315,2026-12-01T09:26:00+05:30,9,1,Overcharge on arrears amount despite paying last invoice online,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,11.66,0
+SYN-0866,2026-12-01T11:49:00+05:30,11,1,"Overcharge on arrears amount despite paying last invoice online, no response from local desk",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,13.16,0
+SYN-0938,2026-12-01T16:41:00+05:30,16,1,Single phase outage after evening feeder breaker trip at 11 kV HSR Feeder-04,HSR Sub-Division,11 kV HSR Feeder-04,4.0,SUPPLY,2.81,0
+SYN-0273,2026-12-01T19:05:00+05:30,19,1,"Repeated power cuts every hour in 4th Cross since afternoon, elderly residents affected",Jayanagar Central,11 kV Jayanagar Feeder-07,4.0,SUPPLY,2.22,0
+SYN-1272,2026-12-01T21:35:00+05:30,21,1,"Estimated billing used instead of actual reading in Block A, elderly residents affected",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,15.49,0
+SYN-0301,2026-12-01T23:09:00+05:30,23,1,"Bill jumped from Rs 1,420 to Rs 6,890 without meter reading, also check nearby junction",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,16.44,0
+SYN-0998,2026-12-02T00:29:00+05:30,0,2,Voltage fluctuation flickering lights across ITPL Main Road since morning near pole,Indiranagar O&M,11 kV Indiranagar Feeder,6.0,SUPPLY,4.55,0
+SYN-0210,2026-12-02T08:29:00+05:30,8,2,Prepaid meter not updating after recharge payment confirmation,HSR Sub-Division,11 kV HSR Feeder-04,24.0,METER,10.37,0
+SYN-0145,2026-12-02T09:00:00+05:30,9,2,Overcharge on arrears amount despite paying last invoice online,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,13.62,0
+SYN-1497,2026-12-02T09:41:00+05:30,9,2,"Three-phase supply missing on Whitefield Feeder-4, shops running on DG",Whitefield Feeder-4,Whitefield Feeder-4,4.0,SUPPLY,5.25,1
+SYN-1121,2026-12-02T12:12:00+05:30,12,2,"No power in Block C since 18:20, transformer tripped twice, elderly residents affected",Malleswaram Wing,11 kV Malleswaram Feeder-02,4.0,SUPPLY,3.71,0
+SYN-0995,2026-12-02T16:34:00+05:30,16,2,Electric shock felt while touching street pole near market,HSR Sub-Division,11 kV HSR Feeder-04,2.0,SAFETY,4.95,1
+SYN-1169,2026-12-02T17:20:00+05:30,17,2,Frequent low voltage 165V damaging borewell pump on 33/11 kV Koramangala,Koramangala O&M,33/11 kV Koramangala,6.0,SUPPLY,3.74,0
+SYN-0175,2026-12-02T18:50:00+05:30,18,2,"Frequent low voltage 165V damaging borewell pump on 11 kV Jayanagar Feeder-07, no response from local desk",Jayanagar Central,11 kV Jayanagar Feeder-07,6.0,SUPPLY,7.46,1
+SYN-0697,2026-12-03T03:08:00+05:30,3,3,Old electromechanical meter running abnormally fast in ITPL Main Road,Jayanagar Central,11 kV Jayanagar Feeder-07,36.0,METER,16.3,0
+SYN-0109,2026-12-03T03:40:00+05:30,3,3,"Three-phase supply missing on 11 kV Malleswaram Feeder-02, shops running on DG",Malleswaram Wing,11 kV Malleswaram Feeder-02,4.0,SUPPLY,4.32,1
+SYN-0920,2026-12-03T06:34:00+05:30,6,3,Voltage fluctuation flickering lights across 19th Main since morning,Koramangala O&M,33/11 kV Koramangala,6.0,SUPPLY,3.5,0
+SYN-0772,2026-12-03T08:33:00+05:30,8,3,"Pole near school gate sparking since morning, kids pass here",Sector 14 Sub-Division,11 kV Rai Feeder,4.0,SAFETY,5.37,1
+SYN-0781,2026-12-03T08:57:00+05:30,8,3,"Pole near school gate sparking since morning, kids pass here, no response from local desk",Indiranagar O&M,11 kV Indiranagar Feeder,4.0,SAFETY,5.48,1
+SYN-1299,2026-12-03T16:16:00+05:30,16,3,Complete supply failure affecting street lane in Block C,Malleswaram Wing,11 kV Malleswaram Feeder-02,4.0,SUPPLY,3.02,0
+SYN-1436,2026-12-03T16:40:00+05:30,16,3,Underground cable joint fault causing blackout near 4th Cross,Sector 14 Sub-Division,11 kV Rai Feeder,6.0,SUPPLY,7.5,1
+SYN-0027,2026-12-03T19:15:00+05:30,19,3,Underground cable joint fault causing blackout near 4th Cross,HSR Sub-Division,11 kV HSR Feeder-04,6.0,SUPPLY,5.18,0
+SYN-1077,2026-12-03T21:41:00+05:30,21,3,"Bill jumped from Rs 1,420 to Rs 6,890 without meter reading",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,16.58,0
+SYN-1572,2026-12-04T00:37:00+05:30,0,4,CT meter seal damaged after line crew maintenance yesterday,Jayanagar Central,11 kV Jayanagar Feeder-07,24.0,METER,8.65,0
+SYN-0506,2026-12-04T06:08:00+05:30,6,4,"Prepaid meter not updating after recharge payment confirmation, also check nearby junction",HSR Sub-Division,11 kV HSR Feeder-04,24.0,METER,11.15,0
+SYN-1178,2026-12-04T08:33:00+05:30,8,4,Incorrect domestic-to-commercial tariff reclassification on bill,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,10.73,0
+SYN-0028,2026-12-04T12:52:00+05:30,12,4,Repeated power cuts every hour in Block A since afternoon,Sector 14 Sub-Division,11 kV Rai Feeder,4.0,SUPPLY,5.71,1
+SYN-1329,2026-12-04T13:07:00+05:30,13,4,"Bill jumped from Rs 1,420 to Rs 6,890 without meter reading",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,17.1,0
+SYN-0984,2026-12-04T16:13:00+05:30,16,4,Single phase outage after evening feeder breaker trip at 33/11 kV Koramangala,Koramangala O&M,33/11 kV Koramangala,4.0,SUPPLY,3.81,0
+SYN-0738,2026-12-04T19:43:00+05:30,19,4,Transformer emitting heavy smoke and burning smell at ITPL Main Road,Sector 14 Sub-Division,11 kV Rai Feeder,2.0,SAFETY,1.84,0
+SYN-1068,2026-12-04T21:35:00+05:30,21,4,"Wrong slab rate applied on latest electricity bill amount, second complaint this week",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,12.77,0
+SYN-1039,2026-12-04T22:49:00+05:30,22,4,Single phase outage after evening feeder breaker trip at 11 kV HSR Feeder-04 — meter nearby,HSR Sub-Division,11 kV HSR Feeder-04,4.0,SUPPLY,3.19,0
+SYN-1561,2026-12-04T23:25:00+05:30,23,4,Repeated power cuts every hour in 19th Main since afternoon,Malleswaram Wing,11 kV Malleswaram Feeder-02,4.0,SUPPLY,4.56,1
+SYN-0655,2026-12-05T00:52:00+05:30,0,5,"Repeated power cuts every hour in Block C since afternoon, please inspect urgently near pole",Indiranagar O&M,11 kV Indiranagar Feeder,4.0,SUPPLY,2.87,0
+SYN-0157,2026-12-05T01:03:00+05:30,1,5,Wrong slab rate applied on latest electricity bill amount,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,14.55,0
+SYN-0530,2026-12-05T04:16:00+05:30,4,5,Meter display stuck showing same reading for two weeks,Whitefield Feeder-4,Whitefield Feeder-4,36.0,METER,14.01,0
+SYN-0654,2026-12-05T06:55:00+05:30,6,5,"No power in Sector 2 since 09:15, transformer tripped twice",Whitefield Feeder-4,Whitefield Feeder-4,4.0,SUPPLY,4.5,1
+SYN-1016,2026-12-05T07:11:00+05:30,7,5,Overcharge on arrears amount despite paying last invoice online,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,13.12,0
+SYN-0461,2026-12-05T13:35:00+05:30,13,5,"Frequent low voltage 165V damaging borewell pump on 11 kV HSR Feeder-04, affecting multiple flats",HSR Sub-Division,11 kV HSR Feeder-04,6.0,SUPPLY,5.48,0
+SYN-0894,2026-12-05T15:41:00+05:30,15,5,Duplicate security deposit charged on monthly tariff invoice,HSR Billing Cell,HSR Billing Cell,48.0,BILLING,14.86,0
+SYN-1250,2026-12-05T15:42:00+05:30,15,5,Old electromechanical meter running abnormally fast in ITPL Main Road,HSR Sub-Division,11 kV HSR Feeder-04,36.0,METER,17.55,0
+SYN-0058,2026-12-05T16:36:00+05:30,16,5,"Prepaid meter not updating after recharge payment confirmation, affecting multiple flats",Sector 14 Sub-Division,11 kV Rai Feeder,24.0,METER,8.51,0
+SYN-0835,2026-12-05T19:13:00+05:30,19,5,"Smart meter LCD blank since afternoon, prepaid balance unclear",Indiranagar O&M,11 kV Indiranagar Feeder,36.0,METER,13.71,0
+SYN-1212,2026-12-05T23:31:00+05:30,23,5,Solar net-metering export units missing from December bill,HSR Billing Cell,HSR Billing Cell,48.0,BILLING,17.23,0
+SYN-0521,2026-12-06T06:14:00+05:30,6,6,Meter terminal box warm after evening voltage surge in Main Market,Whitefield Feeder-4,Whitefield Feeder-4,6.0,METER,4.5,0
+SYN-0883,2026-12-06T09:12:00+05:30,9,6,"Complete supply failure affecting street lane in ITPL Main Road, please inspect urgently",Malleswaram Wing,11 kV Malleswaram Feeder-02,4.0,SUPPLY,4.9,1
+SYN-0858,2026-12-06T12:01:00+05:30,12,6,Duplicate security deposit charged on monthly tariff invoice,HSR Billing Cell,HSR Billing Cell,48.0,BILLING,14.76,0
+SYN-0752,2026-12-06T15:46:00+05:30,15,6,Meter display stuck showing same reading for two weeks,HSR Sub-Division,11 kV HSR Feeder-04,36.0,METER,15.55,0
+SYN-1550,2026-12-06T18:14:00+05:30,18,6,"Three-phase supply missing on 33/11 kV Koramangala, shops running on DG",Koramangala O&M,33/11 kV Koramangala,4.0,SUPPLY,3.99,0
+SYN-1326,2026-12-06T23:12:00+05:30,23,6,"Pole near school gate sparking since morning, kids pass here",Indiranagar O&M,11 kV Indiranagar Feeder,4.0,SAFETY,4.8,1
+SYN-0308,2026-12-06T23:41:00+05:30,23,6,Prepaid meter not updating after recharge payment confirmation,Sector 14 Sub-Division,11 kV Rai Feeder,24.0,METER,11.76,0
+SYN-0601,2026-12-07T03:02:00+05:30,3,0,"Three-phase supply missing on 11 kV Jayanagar Feeder-07, shops running on DG",Jayanagar Central,11 kV Jayanagar Feeder-07,4.0,SUPPLY,7.38,1
+SYN-0765,2026-12-07T06:19:00+05:30,6,0,"Prepaid meter not updating after recharge payment confirmation, no response from local desk",HSR Sub-Division,11 kV HSR Feeder-04,24.0,METER,10.31,0
+SYN-0529,2026-12-07T06:36:00+05:30,6,0,Complete supply failure affecting street lane in Main Market,Indiranagar O&M,11 kV Indiranagar Feeder,4.0,SUPPLY,3.92,0
+SYN-0895,2026-12-07T07:43:00+05:30,7,0,Meter display stuck showing same reading for two weeks,Whitefield Feeder-4,Whitefield Feeder-4,36.0,METER,15.34,0
+SYN-1035,2026-12-07T12:49:00+05:30,12,0,Incorrect domestic-to-commercial tariff reclassification on bill,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,10.55,0
+SYN-0553,2026-12-07T12:59:00+05:30,12,0,Meter terminal box warm after evening voltage surge in Main Market,Sector 14 Sub-Division,11 kV Rai Feeder,6.0,METER,4.95,0
+SYN-0467,2026-12-07T15:22:00+05:30,15,0,Solar net-metering export units missing from December bill,HSR Billing Cell,HSR Billing Cell,48.0,BILLING,18.22,0
+SYN-0606,2026-12-07T16:28:00+05:30,16,0,"No power in 19th Main since 06:30, transformer tripped twice, no response from local desk",Jayanagar Central,11 kV Jayanagar Feeder-07,4.0,SUPPLY,4.48,1
+SYN-0784,2026-12-07T23:38:00+05:30,23,0,"No power in Block C since 14:40, transformer tripped twice",Koramangala O&M,33/11 kV Koramangala,4.0,SUPPLY,3.56,0
+SYN-1193,2026-12-08T00:30:00+05:30,0,1,"No power in Block C since 18:20, transformer tripped twice",Jayanagar Central,11 kV Jayanagar Feeder-07,4.0,SUPPLY,5.56,1
+SYN-0761,2026-12-08T00:31:00+05:30,0,1,"Complete supply failure affecting street lane in 19th Main, please inspect urgently",Jayanagar Central,11 kV Jayanagar Feeder-07,4.0,SUPPLY,4.53,1
+SYN-1040,2026-12-08T01:21:00+05:30,1,1,"Three-phase supply missing on 11 kV Indiranagar Feeder, shops running on DG — meter nearby",Indiranagar O&M,11 kV Indiranagar Feeder,4.0,SUPPLY,5.29,1
+SYN-0081,2026-12-08T04:30:00+05:30,4,1,Prepaid meter not updating after recharge payment confirmation near pole,Malleswaram Wing,11 kV Malleswaram Feeder-02,24.0,METER,10.77,0
+SYN-0593,2026-12-08T04:41:00+05:30,4,1,"No power in Block C since 22:45, transformer tripped twice",Jayanagar Central,11 kV Jayanagar Feeder-07,4.0,SUPPLY,3.46,0
+SYN-1139,2026-12-08T07:37:00+05:30,7,1,"Three-phase supply missing on Whitefield Feeder-4, shops running on DG, second complaint this week",Whitefield Feeder-4,Whitefield Feeder-4,4.0,SUPPLY,5.11,1
+SYN-0863,2026-12-08T14:10:00+05:30,14,1,"Bill jumped from Rs 1,420 to Rs 6,890 without meter reading — meter nearby",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,16.24,0
+SYN-0907,2026-12-08T15:59:00+05:30,15,1,Old electromechanical meter running abnormally fast in Block A,Jayanagar Central,11 kV Jayanagar Feeder-07,36.0,METER,17.13,0
+SYN-1577,2026-12-08T20:17:00+05:30,20,1,"Solar net-metering export units missing from December bill, please inspect urgently",HSR Billing Cell,HSR Billing Cell,48.0,BILLING,19.98,0
+SYN-0355,2026-12-08T20:22:00+05:30,20,1,"Three-phase supply missing on 33/11 kV Koramangala, shops running on DG, please inspect urgently",Koramangala O&M,33/11 kV Koramangala,4.0,SUPPLY,4.6,1
+SYN-0680,2026-12-08T20:33:00+05:30,20,1,"Old electromechanical meter running abnormally fast in Block C, no response from local desk",Jayanagar Central,11 kV Jayanagar Feeder-07,36.0,METER,16.64,0
+SYN-0975,2026-12-08T22:25:00+05:30,22,1,"Old electromechanical meter running abnormally fast in 19th Main, elderly residents affected — meter nearby",Indiranagar O&M,11 kV Indiranagar Feeder,36.0,METER,17.08,0
+SYN-1159,2026-12-08T23:09:00+05:30,23,1,Frequent low voltage 165V damaging borewell pump on Whitefield Feeder-4,Whitefield Feeder-4,Whitefield Feeder-4,6.0,SUPPLY,4.99,0
+SYN-0361,2026-12-09T01:04:00+05:30,1,2,Frequent low voltage 165V damaging borewell pump on 11 kV Malleswaram Feeder-02,Malleswaram Wing,11 kV Malleswaram Feeder-02,6.0,SUPPLY,7.23,1
+SYN-0340,2026-12-09T03:23:00+05:30,3,2,Meter terminal box warm after evening voltage surge in Sector 2,Koramangala O&M,33/11 kV Koramangala,6.0,METER,5.01,0
+SYN-0140,2026-12-09T05:33:00+05:30,5,2,"Smart meter LCD blank since afternoon, prepaid balance unclear, affecting multiple flats",Koramangala O&M,33/11 kV Koramangala,36.0,METER,13.78,0
+SYN-0153,2026-12-09T06:49:00+05:30,6,2,Incorrect domestic-to-commercial tariff reclassification on bill,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,11.0,0
+SYN-0505,2026-12-09T08:42:00+05:30,8,2,Electric shock felt while touching street pole near market,Indiranagar O&M,11 kV Indiranagar Feeder,2.0,SAFETY,3.22,1
+SYN-0897,2026-12-09T16:32:00+05:30,16,2,"Underground cable joint fault causing blackout near ITPL Main Road, also check nearby junction",Indiranagar O&M,11 kV Indiranagar Feeder,6.0,SUPPLY,7.27,1
+SYN-0120,2026-12-09T17:35:00+05:30,17,2,"Prepaid meter not updating after recharge payment confirmation, second complaint this week",Indiranagar O&M,11 kV Indiranagar Feeder,24.0,METER,9.68,0
+SYN-0064,2026-12-09T19:49:00+05:30,19,2,"Bill jumped from Rs 1,420 to Rs 6,890 without meter reading, also check nearby junction",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,17.68,0
+SYN-1583,2026-12-09T21:56:00+05:30,21,2,Solar net-metering export units missing from December bill,HSR Billing Cell,HSR Billing Cell,48.0,BILLING,17.06,0
+SYN-0162,2026-12-10T00:14:00+05:30,0,3,Complete supply failure affecting street lane in Block C,Whitefield Feeder-4,Whitefield Feeder-4,4.0,SUPPLY,4.44,1
+SYN-1532,2026-12-10T07:32:00+05:30,7,3,Feeder pillar door latch broken and ajar near children park,Sector 14 Sub-Division,11 kV Rai Feeder,4.0,SAFETY,3.96,0
+SYN-0107,2026-12-10T11:44:00+05:30,11,3,"Bill jumped from Rs 1,420 to Rs 6,890 without meter reading, please inspect urgently",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,14.74,0
+SYN-0638,2026-12-10T14:42:00+05:30,14,3,Electric shock felt while touching street pole near market,Sector 14 Sub-Division,11 kV Rai Feeder,2.0,SAFETY,2.28,1
+SYN-0751,2026-12-10T15:05:00+05:30,15,3,Frequent low voltage 165V damaging borewell pump on 11 kV Rai Feeder,Sector 14 Sub-Division,11 kV Rai Feeder,6.0,SUPPLY,3.23,0
+SYN-0164,2026-12-10T15:07:00+05:30,15,3,Incorrect domestic-to-commercial tariff reclassification on bill,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,12.12,0
+SYN-1059,2026-12-10T20:09:00+05:30,20,3,Single phase outage after evening feeder breaker trip at 11 kV Jayanagar Feeder-07,Jayanagar Central,11 kV Jayanagar Feeder-07,4.0,SUPPLY,4.28,1
+SYN-0021,2026-12-10T21:57:00+05:30,21,3,CT meter seal damaged after line crew maintenance yesterday,Koramangala O&M,33/11 kV Koramangala,24.0,METER,11.12,0
+SYN-0924,2026-12-10T23:31:00+05:30,23,3,"No power in Block A since 22:45, transformer tripped twice",Malleswaram Wing,11 kV Malleswaram Feeder-02,4.0,SUPPLY,4.48,1
+SYN-1210,2026-12-11T00:06:00+05:30,0,4,CT meter seal damaged after line crew maintenance yesterday,Jayanagar Central,11 kV Jayanagar Feeder-07,24.0,METER,8.23,0
+SYN-0209,2026-12-11T05:35:00+05:30,5,4,"Pole near school gate sparking since morning, kids pass here",Whitefield Feeder-4,Whitefield Feeder-4,4.0,SAFETY,6.79,1
+SYN-1086,2026-12-11T06:30:00+05:30,6,4,"Smart meter LCD blank since afternoon, prepaid balance unclear, affecting multiple flats",Sector 14 Sub-Division,11 kV Rai Feeder,36.0,METER,14.1,0
+SYN-1405,2026-12-11T14:22:00+05:30,14,4,"Bill jumped from Rs 1,420 to Rs 6,890 without meter reading",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,15.33,0
+SYN-1096,2026-12-11T14:46:00+05:30,14,4,"Incorrect domestic-to-commercial tariff reclassification on bill, no response from local desk",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,9.27,0
+SYN-1430,2026-12-11T15:20:00+05:30,15,4,Frequent low voltage 165V damaging borewell pump on 33/11 kV Koramangala,Koramangala O&M,33/11 kV Koramangala,6.0,SUPPLY,6.66,1
+SYN-0137,2026-12-11T16:18:00+05:30,16,4,Electric shock felt while touching street pole near market,Koramangala O&M,33/11 kV Koramangala,2.0,SAFETY,2.23,1
+SYN-1429,2026-12-11T16:59:00+05:30,16,4,Single phase outage after evening feeder breaker trip at 33/11 kV Koramangala — meter nearby,Koramangala O&M,33/11 kV Koramangala,4.0,SUPPLY,2.03,0
+SYN-1420,2026-12-11T18:29:00+05:30,18,4,"Bill jumped from Rs 1,420 to Rs 6,890 without meter reading",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,15.46,0
+SYN-0536,2026-12-11T23:27:00+05:30,23,4,Snapped live wire lying wet on road near hospital entrance — meter nearby,Indiranagar O&M,11 kV Indiranagar Feeder,2.0,SAFETY,1.98,0
+SYN-1241,2026-12-12T03:13:00+05:30,3,5,"Meter display stuck showing same reading for two weeks, no response from local desk",Koramangala O&M,33/11 kV Koramangala,36.0,METER,17.7,0
+SYN-1527,2026-12-12T09:49:00+05:30,9,5,"Meter display stuck showing same reading for two weeks, no response from local desk",Sector 14 Sub-Division,11 kV Rai Feeder,36.0,METER,16.32,0
+SYN-0527,2026-12-12T11:56:00+05:30,11,5,Duplicate security deposit charged on monthly tariff invoice,HSR Billing Cell,HSR Billing Cell,48.0,BILLING,14.47,0
+SYN-0065,2026-12-12T14:51:00+05:30,14,5,Repeated power cuts every hour in 19th Main since afternoon,Koramangala O&M,33/11 kV Koramangala,4.0,SUPPLY,3.07,0
+SYN-0543,2026-12-12T18:56:00+05:30,18,5,"Meter display stuck showing same reading for two weeks, no response from local desk",Koramangala O&M,33/11 kV Koramangala,36.0,METER,14.6,0
+SYN-1152,2026-12-12T20:25:00+05:30,20,5,Frequent low voltage 165V damaging borewell pump on 33/11 kV Koramangala,Koramangala O&M,33/11 kV Koramangala,6.0,SUPPLY,4.72,0
+SYN-1004,2026-12-13T08:41:00+05:30,8,6,Transformer emitting heavy smoke and burning smell at 19th Main,Sector 14 Sub-Division,11 kV Rai Feeder,2.0,SAFETY,2.76,1
+SYN-0474,2026-12-13T10:11:00+05:30,10,6,Repeated power cuts every hour in Main Market since afternoon,Koramangala O&M,33/11 kV Koramangala,4.0,SUPPLY,4.81,1
+SYN-0366,2026-12-13T13:01:00+05:30,13,6,Wrong slab rate applied on latest electricity bill amount,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,11.81,0
+SYN-0758,2026-12-13T13:32:00+05:30,13,6,"Single phase outage after evening feeder breaker trip at 11 kV HSR Feeder-04, no response from local desk — meter nearby",HSR Sub-Division,11 kV HSR Feeder-04,4.0,SUPPLY,1.55,0
+SYN-0003,2026-12-13T13:37:00+05:30,13,6,Complete supply failure affecting street lane in 4th Cross,Sector 14 Sub-Division,11 kV Rai Feeder,4.0,SUPPLY,5.34,1
+SYN-1399,2026-12-13T15:26:00+05:30,15,6,Voltage fluctuation flickering lights across 4th Cross since morning,Indiranagar O&M,11 kV Indiranagar Feeder,6.0,SUPPLY,4.3,0
+SYN-0943,2026-12-13T15:36:00+05:30,15,6,Overcharge on arrears amount despite paying last invoice online,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,13.79,0
+SYN-0418,2026-12-13T16:32:00+05:30,16,6,Underground cable joint fault causing blackout near Sector 2,Whitefield Feeder-4,Whitefield Feeder-4,6.0,SUPPLY,7.81,1
+SYN-0287,2026-12-13T21:42:00+05:30,21,6,"Pole near school gate sparking since morning, kids pass here, also check nearby junction — meter nearby",Malleswaram Wing,11 kV Malleswaram Feeder-02,4.0,SAFETY,4.34,1
+SYN-1304,2026-12-13T22:43:00+05:30,22,6,Underground cable joint fault causing blackout near Main Market,Whitefield Feeder-4,Whitefield Feeder-4,6.0,SUPPLY,8.57,1
+SYN-1019,2026-12-13T23:56:00+05:30,23,6,Voltage fluctuation flickering lights across Block C since morning,Koramangala O&M,33/11 kV Koramangala,6.0,SUPPLY,4.42,0
+SYN-0524,2026-12-14T00:09:00+05:30,0,0,Wrong slab rate applied on latest electricity bill amount,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,12.67,0
+SYN-1215,2026-12-14T00:45:00+05:30,0,0,Voltage fluctuation flickering lights across Block A since morning,Indiranagar O&M,11 kV Indiranagar Feeder,6.0,SUPPLY,3.37,0
+SYN-0716,2026-12-14T01:15:00+05:30,1,0,"Old electromechanical meter running abnormally fast in Block C, elderly residents affected",HSR Sub-Division,11 kV HSR Feeder-04,36.0,METER,16.6,0
+SYN-0020,2026-12-14T01:55:00+05:30,1,0,Wrong slab rate applied on latest electricity bill amount,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,15.35,0
+SYN-0283,2026-12-14T02:58:00+05:30,2,0,Duplicate security deposit charged on monthly tariff invoice,HSR Billing Cell,HSR Billing Cell,48.0,BILLING,15.92,0
+SYN-0044,2026-12-14T06:37:00+05:30,6,0,Meter display stuck showing same reading for two weeks,Indiranagar O&M,11 kV Indiranagar Feeder,36.0,METER,15.6,0
+SYN-1379,2026-12-14T07:49:00+05:30,7,0,"Bill jumped from Rs 1,420 to Rs 6,890 without meter reading, please inspect urgently",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,16.52,0
+SYN-1229,2026-12-14T08:38:00+05:30,8,0,CT meter seal damaged after line crew maintenance yesterday,Malleswaram Wing,11 kV Malleswaram Feeder-02,24.0,METER,7.11,0
+SYN-1274,2026-12-14T08:47:00+05:30,8,0,Sparks coming from overhead junction box above bus stop,Jayanagar Central,11 kV Jayanagar Feeder-07,4.0,SAFETY,4.18,1
+SYN-0321,2026-12-14T08:56:00+05:30,8,0,"Repeated power cuts every hour in Block A since afternoon, elderly residents affected",Koramangala O&M,33/11 kV Koramangala,4.0,SUPPLY,4.71,1
+SYN-0625,2026-12-14T13:41:00+05:30,13,0,"No power in 19th Main since 21:15, transformer tripped twice",HSR Sub-Division,11 kV HSR Feeder-04,4.0,SUPPLY,2.74,0
+SYN-1387,2026-12-14T15:57:00+05:30,15,0,"Old electromechanical meter running abnormally fast in Sector 2, affecting multiple flats",Indiranagar O&M,11 kV Indiranagar Feeder,36.0,METER,15.25,0
+SYN-0010,2026-12-14T17:09:00+05:30,17,0,CT meter seal damaged after line crew maintenance yesterday,Whitefield Feeder-4,Whitefield Feeder-4,24.0,METER,9.82,0
+SYN-0436,2026-12-14T19:23:00+05:30,19,0,Estimated billing used instead of actual reading in 19th Main,HSR Billing Cell,HSR Billing Cell,24.0,BILLING,14.64,0
+SYN-1196,2026-12-14T19:26:00+05:30,19,0,"Meter terminal box warm after evening voltage surge in Block A, second complaint this week",HSR Sub-Division,11 kV HSR Feeder-04,6.0,METER,3.45,0
+SYN-0424,2026-12-14T20:10:00+05:30,20,0,Underground cable joint fault causing blackout near Block A,Indiranagar O&M,11 kV Indiranagar Feeder,6.0,SUPPLY,6.76,1
+SYN-0793,2026-12-14T20:33:00+05:30,20,0,"Frequent low voltage 165V damaging borewell pump on 11 kV Malleswaram Feeder-02, no response from local desk",Malleswaram Wing,11 kV Malleswaram Feeder-02,6.0,SUPPLY,7.23,1
+SYN-0101,2026-12-14T20:35:00+05:30,20,0,"Voltage fluctuation flickering lights across Block C since morning, affecting multiple flats",Indiranagar O&M,11 kV Indiranagar Feeder,6.0,SUPPLY,5.32,0
+SYN-1454,2026-12-14T23:01:00+05:30,23,0,"Smart meter LCD blank since afternoon, prepaid balance unclear",Jayanagar Central,11 kV Jayanagar Feeder-07,36.0,METER,15.26,0
+SYN-1455,2026-12-15T02:53:00+05:30,2,1,"Bill jumped from Rs 1,420 to Rs 6,890 without meter reading",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,19.97,0
+SYN-0993,2026-12-15T05:17:00+05:30,5,1,Single phase outage after evening feeder breaker trip at 11 kV HSR Feeder-04,HSR Sub-Division,11 kV HSR Feeder-04,4.0,SUPPLY,4.64,1
+SYN-1292,2026-12-15T07:27:00+05:30,7,1,"Estimated billing used instead of actual reading in ITPL Main Road, please inspect urgently — meter nearby",HSR Billing Cell,HSR Billing Cell,24.0,BILLING,15.8,0
+SYN-1269,2026-12-15T18:12:00+05:30,18,1,"Repeated power cuts every hour in Main Market since afternoon, second complaint this week — meter nearby",Jayanagar Central,11 kV Jayanagar Feeder-07,4.0,SUPPLY,5.62,1
+SYN-1390,2026-12-15T18:57:00+05:30,18,1,Voltage fluctuation flickering lights across Sector 2 since morning,HSR Sub-Division,11 kV HSR Feeder-04,6.0,SUPPLY,5.41,0
+SYN-0386,2026-12-15T20:41:00+05:30,20,1,Frequent low voltage 165V damaging borewell pump on 33/11 kV Koramangala,Koramangala O&M,33/11 kV Koramangala,6.0,SUPPLY,6.08,1
+SYN-0036,2026-12-15T21:24:00+05:30,21,1,Underground cable joint fault causing blackout near Sector 2 — meter nearby,HSR Sub-Division,11 kV HSR Feeder-04,6.0,SUPPLY,7.14,1
+SYN-0930,2026-12-15T22:56:00+05:30,22,1,"Repeated power cuts every hour in Sector 2 since afternoon, also check nearby junction",Whitefield Feeder-4,Whitefield Feeder-4,4.0,SUPPLY,4.79,1

@@ -1,9 +1,10 @@
 import type { Role } from "./types";
 
 export const ROLE_LANDING_PAGE: Record<Role, string> = {
-  CONSUMER: "/file-complaint",
+  CONSUMER: "/home",
   OPERATOR: "/dashboard",
   ADMIN: "/admin/model",
+  TECHNICIAN: "/technician",
 };
 
 interface RouteAccessRule {
@@ -14,15 +15,25 @@ interface RouteAccessRule {
 
 export const ROUTE_ACCESS_RULES: readonly RouteAccessRule[] = [
   // Consumer routes
+  { prefix: "/home", allowedRoles: ["CONSUMER"] },
   { prefix: "/file-complaint", allowedRoles: ["CONSUMER"] },
   { prefix: "/track/", allowedRoles: ["CONSUMER"] },
   { prefix: "/my-complaints", allowedRoles: ["CONSUMER"] },
+  { prefix: "/interruptions", allowedRoles: ["CONSUMER"] },
+  { prefix: "/outage-map", allowedRoles: ["CONSUMER"] },
+  { prefix: "/notifications", allowedRoles: ["CONSUMER"] },
+  { prefix: "/profile", allowedRoles: ["CONSUMER"] },
+
+  // Technician routes
+  { prefix: "/technician", allowedRoles: ["TECHNICIAN", "ADMIN"] },
 
   // Operator + Admin routes
   { prefix: "/dashboard", allowedRoles: ["OPERATOR", "ADMIN"] },
   { prefix: "/queue", allowedRoles: ["OPERATOR", "ADMIN"] },
   { prefix: "/complaints/", allowedRoles: ["OPERATOR", "ADMIN"] },
   { prefix: "/safety", allowedRoles: ["OPERATOR", "ADMIN"] },
+  { prefix: "/outage-monitoring", allowedRoles: ["OPERATOR", "ADMIN"] },
+  { prefix: "/interruption-calendar", allowedRoles: ["OPERATOR", "ADMIN"] },
   { prefix: "/analytics", allowedRoles: ["OPERATOR", "ADMIN"] },
 
   // Admin-only routes
@@ -56,6 +67,8 @@ export function isRouteAllowed(pathname: string, role: Role): boolean {
 export function isPublicAuthRoute(pathname: string): boolean {
   return (
     pathname === "/login" ||
+    pathname.startsWith("/login/") ||
+    pathname === "/account-recovery" ||
     pathname === "/unauthorized" ||
     pathname.startsWith("/api/auth/")
   );

@@ -1,0 +1,116 @@
+{
+  "model_version": "v2.5-calibrated",
+  "dataset_version": "synthetic-v1-1600",
+  "last_trained": "20 Dec 2026",
+  "confidence_threshold": 0.75,
+  "macro_f1": 1.0,
+  "safety_recall": 1.0,
+  "time_mae_hours": 1.42,
+  "override_rate_pct": 0.0,
+  "missed_urgent_count": 0,
+  "model_comparison": [
+    {
+      "name": "Baseline (Keyword Rules)",
+      "macro_f1": 0.85,
+      "active": false
+    },
+    {
+      "name": "Model A (TF-IDF + Logistic)",
+      "macro_f1": 1.0,
+      "active": false
+    },
+    {
+      "name": "Model B (Calibrated + SOP-01)",
+      "macro_f1": 1.0,
+      "active": true
+    }
+  ],
+  "predicted_vs_actual": [
+    {
+      "period": "Batch 1",
+      "predicted_hours": 10.3,
+      "actual_hours": 9.82
+    },
+    {
+      "period": "Batch 2",
+      "predicted_hours": 8.5,
+      "actual_hours": 8.19
+    },
+    {
+      "period": "Batch 3",
+      "predicted_hours": 7.43,
+      "actual_hours": 7.68
+    },
+    {
+      "period": "Batch 4",
+      "predicted_hours": 8.86,
+      "actual_hours": 8.87
+    },
+    {
+      "period": "Batch 5",
+      "predicted_hours": 9.43,
+      "actual_hours": 9.7
+    },
+    {
+      "period": "Batch 6",
+      "predicted_hours": 8.56,
+      "actual_hours": 8.77
+    }
+  ],
+  "confusion_matrix": {
+    "labels": [
+      "SUPPLY",
+      "BILLING",
+      "METER",
+      "SAFETY"
+    ],
+    "matrix": [
+      [
+        100,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        62,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        54,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        24
+      ]
+    ]
+  },
+  "calibration_curve": [
+    {
+      "mean_predicted": 0.98,
+      "fraction_positive": 1.0
+    },
+    {
+      "mean_predicted": 0.99,
+      "fraction_positive": 1.0
+    },
+    {
+      "mean_predicted": 0.99,
+      "fraction_positive": 1.0
+    },
+    {
+      "mean_predicted": 0.99,
+      "fraction_positive": 1.0
+    },
+    {
+      "mean_predicted": 1.0,
+      "fraction_positive": 1.0
+    }
+  ]
+}

@@ -1,26 +1,48 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { ShieldCheck, UserCheck, Users } from "lucide-react";
 import { AdminGovernanceShell } from "@/components/AdminGovernanceShell";
-import { DEMO_USERS } from "@/lib/mocks/users";
+import { ErrorState, TableSkeleton } from "@/components/StateViews";
+import { listUsers } from "@/lib/api";
 import { useSession } from "@/lib/session-store";
-import type { Role } from "@/lib/types";
+import type { Role, User } from "@/lib/types";
 
 const ROLE_SCOPE: Record<Role, string> = {
-  CONSUMER: "/file-complaint, /track/[id], /my-complaints",
-  OPERATOR: "/dashboard, /queue, /complaints/[id], /safety, /analytics",
-  ADMIN: "All Operator routes + /admin/model, /admin/audit, /admin/users",
+  CONSUMER: "/home, /file-complaint, /track/[id], /my-complaints, /interruptions, /outage-map, /profile",
+  TECHNICIAN: "/technician, /technician/tasks/[id], /technician/schedule, /technician/map, /technician/profile",
+  OPERATOR: "/dashboard, /queue, /complaints/[id], /safety, /outage-monitoring, /interruption-calendar, /analytics",
+  ADMIN: "All Operator & Technician routes + /admin/model, /admin/audit, /admin/users",
 };
 
 export default function AdminUsersPage() {
   const currentUser = useSession((s) => s.user);
   const [roleFilter, setRoleFilter] = useState<Role | "ALL">("ALL");
+  const [users, setUsers] = useState<User[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const loadUsers = useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const data = await listUsers();
+      setUsers(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to load users.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadUsers();
+  }, [loadUsers]);
 
   const filteredUsers = useMemo(() => {
-    if (roleFilter === "ALL") return DEMO_USERS;
-    return DEMO_USERS.filter((u) => u.role === roleFilter);
-  }, [roleFilter]);
+    if (roleFilter === "ALL") return users;
+    return users.filter((u) => u.role === roleFilter);
+  }, [users, roleFilter]);
 
   return (
     <AdminGovernanceShell>
@@ -47,13 +69,19 @@ export default function AdminUsersPage() {
             onChange={(e) => setRoleFilter(e.target.value as Role | "ALL")}
             className="min-h-9 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm"
           >
-            <option value="ALL">All Roles ({DEMO_USERS.length})</option>
+            <option value="ALL">All Roles ({users.length})</option>
             <option value="CONSUMER">Consumer</option>
+            <option value="TECHNICIAN">Technician</option>
             <option value="OPERATOR">Operator</option>
             <option value="ADMIN">Admin</option>
           </select>
         </div>
 
+        {error ? (
+          <ErrorState message={error} onRetry={() => void loadUsers()} />
+        ) : loading ? (
+          <TableSkeleton rows={4} />
+        ) : (
         <div className="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
@@ -128,6 +156,7 @@ export default function AdminUsersPage() {
             </table>
           </div>
         </div>
+        )}
       </section>
     </AdminGovernanceShell>
   );

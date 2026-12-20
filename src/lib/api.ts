@@ -1,13 +1,24 @@
 import type {
   AuditLogEntry,
+  CompleteTaskPayload,
   Complaint,
   ComplaintFilters,
   DashboardStats,
   ModelMetrics,
+  OutageZone,
+  PlannedInterruption,
   ReviewDecision,
+  ServiceNotification,
   SubmitComplaintPayload,
+  User,
 } from "./types";
 import { deriveDashboardStats, INITIAL_MODEL_METRICS } from "./mocks";
+import {
+  MOCK_INTERRUPTIONS,
+  MOCK_NOTIFICATIONS,
+  MOCK_OUTAGES,
+} from "./mocks/field";
+import { DEMO_USERS } from "./mocks/users";
 import { sortComplaints } from "./sorting";
 import { useGrievanceStore } from "./store";
 
@@ -15,13 +26,23 @@ export const USE_MOCKS = process.env.NEXT_PUBLIC_USE_MOCKS !== "false";
 const API_BASE_URL =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "") || "http://localhost:8000";
 
+function resolveApiUrl(path: string): string {
+  // In the browser, route /api/* through the Next.js server proxy so the
+  // httpOnly session cookie JWT is forwarded as Authorization: Bearer without
+  // ever exposing the token to client-side JS or localStorage.
+  if (typeof window !== "undefined" && path.startsWith("/api/")) {
+    return `/api/proxy/${path.slice("/api/".length)}`;
+  }
+  return `${API_BASE_URL}${path}`;
+}
+
 function mockDelay(): Promise<void> {
   const ms = 320 + Math.floor(Math.random() * 240); // 320-560ms artificial delay
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const response = await fetch(resolveApiUrl(path), {
     ...init,
     headers: {
       "Content-Type": "application/json",
@@ -200,4 +221,157 @@ export async function getAuditLog(): Promise<AuditLogEntry[]> {
     return useGrievanceStore.getState().auditLog;
   }
   return apiFetch<AuditLogEntry[]>("/api/audit-log");
+}
+
+export async function updateConfidenceThreshold(
+  confidenceThreshold: number
+): Promise<{ confidence_threshold: number; updated_open_records?: number }> {
+  if (USE_MOCKS) {
+    await mockDelay();
+    useGrievanceStore.getState().setConfidenceThreshold(confidenceThreshold);
+    return { confidence_threshold: confidenceThreshold };
+  }
+  const result = await apiFetch<{
+    confidence_threshold: number;
+    updated_open_records: number;
+  }>("/api/model/threshold", {
+    method: "PATCH",
+    body: JSON.stringify({ confidence_threshold: confidenceThreshold }),
+  });
+  useGrievanceStore.getState().setConfidenceThreshold(result.confidence_threshold);
+  return result;
+}
+
+export async function listUsers(): Promise<User[]> {
+  if (USE_MOCKS) {
+    await mockDelay();
+    return DEMO_USERS.map((u) => ({
+      id: u.id,
+      name: u.name,
+      email: u.email,
+      role: u.role,
+      office: u.office,
+      consumer_account: u.consumer_account,
+    }));
+  }
+  return apiFetch<User[]>("/api/users");
+}
+
+export function resolveUploadedAssetUrl(url?: string): string | undefined {
+  if (!url) return undefined;
+  if (url.startsWith("/api/uploads/")) {
+    return `/api/proxy/uploads/${url.slice("/api/uploads/".length)}`;
+  }
+  return url;
+}
+
+export async function uploadSitePhoto(
+  dataUrl: string,
+  filename?: string
+): Promise<{ url: string }> {
+  if (USE_MOCKS) {
+    await mockDelay();
+    return { url: dataUrl };
+  }
+  const uploaded = await apiFetch<{ url: string }>("/api/uploads/photo", {
+    method: "POST",
+    body: JSON.stringify({ data_url: dataUrl, filename }),
+  });
+  return { url: uploaded.url };
+}
+
+export interface SendOtpResult {
+  sent: boolean;
+  phone: string;
+  expires_in_seconds: number;
+  resend_in_seconds: number;
+  demo_mode: boolean;
+  demo_code?: string;
+}
+
+export async function sendMobileOtp(phone: string): Promise<SendOtpResult> {
+  if (USE_MOCKS) {
+    await mockDelay();
+    const digits = phone.replace(/\D+/g, "");
+    if (digits.length !== 10) {
+      throw new Error("Enter a valid 10-digit Indian mobile number.");
+    }
+    const code = "4821";
+    return {
+      sent: true,
+      phone: `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`,
+      expires_in_seconds: 300,
+      resend_in_seconds: 15,
+      demo_mode: true,
+      demo_code: code,
+    };
+  }
+  return apiFetch<SendOtpResult>("/api/otp/send", {
+    method: "POST",
+    body: JSON.stringify({ phone }),
+  });
+}
+
+export async function verifyMobileOtp(
+  phone: string,
+  code: string
+): Promise<{ verified: boolean; phone: string }> {
+  if (USE_MOCKS) {
+    await mockDelay();
+    const digits = phone.replace(/\D+/g, "");
+    if (code.replace(/\D+/g, "") !== "4821") {
+      throw new Error("Invalid OTP code. Enter 4821 in mock mode.");
+    }
+    return {
+      verified: true,
+      phone: `+91 ${digits.slice(0, 5)} ${digits.slice(5)}`,
+    };
+  }
+  return apiFetch<{ verified: boolean; phone: string }>("/api/otp/verify", {
+    method: "POST",
+    body: JSON.stringify({ phone, code }),
+  });
+}
+
+export async function listInterruptions(): Promise<PlannedInterruption[]> {
+  if (USE_MOCKS) {
+    await mockDelay();
+    return MOCK_INTERRUPTIONS;
+  }
+  return apiFetch<PlannedInterruption[]>("/api/interruptions");
+}
+
+export async function listOutages(): Promise<OutageZone[]> {
+  if (USE_MOCKS) {
+    await mockDelay();
+    return MOCK_OUTAGES;
+  }
+  return apiFetch<OutageZone[]>("/api/outages");
+}
+
+export async function listNotifications(): Promise<ServiceNotification[]> {
+  if (USE_MOCKS) {
+    await mockDelay();
+    return MOCK_NOTIFICATIONS;
+  }
+  return apiFetch<ServiceNotification[]>("/api/notifications");
+}
+
+export async function completeTechnicianTask(
+  complaintId: string,
+  payload: CompleteTaskPayload
+): Promise<{ id: string; status: string; photo_url?: string; completed_by?: string }> {
+  if (USE_MOCKS) {
+    await mockDelay();
+    useGrievanceStore.getState().applyReviewDecision({
+      complaint_id: complaintId,
+      action: "ACCEPT",
+      comment: payload.notes,
+    });
+    return { id: complaintId, status: "RESOLVED", photo_url: payload.proof_photo_url };
+  }
+  return apiFetch(`/api/technician/tasks/${encodeURIComponent(complaintId)}/complete`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
 }

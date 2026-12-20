@@ -33,6 +33,15 @@ export const DEMO_USERS: readonly DemoUserRecord[] = [
     office: "System Admin",
     helperLabel: "Admin • System Admin",
   },
+  {
+    id: "USR-TEC-01",
+    name: "Rajesh Kumar",
+    email: "technician@demo.urjasathi.in",
+    password: "demo123",
+    role: "TECHNICIAN",
+    office: "Sector 14 Field Crew",
+    helperLabel: "Technician • Sector 14 Field Crew",
+  },
 ];
 
 export interface AuthValidationResult {
@@ -45,6 +54,7 @@ export interface AuthValidationResult {
 function roleDisplayLabel(role: Role): string {
   if (role === "CONSUMER") return "a Consumer";
   if (role === "OPERATOR") return "an Operator";
+  if (role === "TECHNICIAN") return "a Technician";
   return "an Admin";
 }
 

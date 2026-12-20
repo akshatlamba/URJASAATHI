@@ -29,35 +29,48 @@ export interface ThemeTokens {
 
 export function useResolvedChartTokens(): ThemeTokens {
   const [tokens, setTokens] = useState<ThemeTokens>({
-    inkNavy: "rgb(15, 30, 46)",
-    electricAmber: "rgb(242, 169, 0)",
-    safetyRed: "rgb(200, 55, 45)",
-    normalGreen: "rgb(47, 125, 91)",
-    outline: "rgb(139, 134, 124)",
-    hairline: "rgb(218, 214, 204)",
-    surface: "rgb(255, 255, 255)",
-    mutedInk: "rgb(74, 85, 98)",
-    track: "rgb(240, 236, 225)",
+    inkNavy: "rgb(239, 240, 249)",
+    electricAmber: "rgb(74, 146, 236)",
+    safetyRed: "rgb(186, 26, 26)",
+    normalGreen: "rgb(0, 109, 48)",
+    outline: "rgb(142, 144, 152)",
+    hairline: "rgb(68, 71, 78)",
+    surface: "rgb(34, 40, 49)",
+    mutedInk: "rgb(196, 198, 206)",
+    track: "rgb(45, 48, 55)",
   });
 
   useEffect(() => {
-    const styles = getComputedStyle(document.documentElement);
-    const readRgb = (varName: string, fallback: string) => {
-      const v = styles.getPropertyValue(varName).trim();
-      return v ? `rgb(${v.split(/\s+/).join(", ")})` : fallback;
+    const read = () => {
+      const target =
+        document.querySelector(".dark") ?? document.documentElement;
+      const styles = getComputedStyle(target);
+      const readRgb = (varName: string, fallback: string) => {
+        const v = styles.getPropertyValue(varName).trim();
+        return v ? `rgb(${v.split(/\s+/).join(", ")})` : fallback;
+      };
+
+      setTokens({
+        inkNavy: readRgb("--color-ink-navy", "rgb(239, 240, 249)"),
+        electricAmber: readRgb("--color-electric-amber", "rgb(74, 146, 236)"),
+        safetyRed: readRgb("--color-safety-red", "rgb(186, 26, 26)"),
+        normalGreen: readRgb("--color-normal-green", "rgb(0, 109, 48)"),
+        outline: readRgb("--color-outline", "rgb(142, 144, 152)"),
+        hairline: readRgb("--color-hairline-border", "rgb(68, 71, 78)"),
+        surface: readRgb("--color-surface-card", "rgb(34, 40, 49)"),
+        mutedInk: readRgb("--color-on-surface-variant", "rgb(196, 198, 206)"),
+        track: readRgb("--color-chart-track", "rgb(45, 48, 55)"),
+      });
     };
 
-    setTokens({
-      inkNavy: readRgb("--color-ink-navy", "rgb(15, 30, 46)"),
-      electricAmber: readRgb("--color-electric-amber", "rgb(242, 169, 0)"),
-      safetyRed: readRgb("--color-safety-red", "rgb(200, 55, 45)"),
-      normalGreen: readRgb("--color-normal-green", "rgb(47, 125, 91)"),
-      outline: readRgb("--color-light-outline", "rgb(139, 134, 124)"),
-      hairline: readRgb("--color-hairline-border", "rgb(218, 214, 204)"),
-      surface: readRgb("--color-pure-white", "rgb(255, 255, 255)"),
-      mutedInk: readRgb("--color-light-on-surface-variant", "rgb(74, 85, 98)"),
-      track: readRgb("--color-chart-track", "rgb(240, 236, 225)"),
+    read();
+    const observer = new MutationObserver(read);
+    observer.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class"],
+      subtree: true,
     });
+    return () => observer.disconnect();
   }, []);
 
   return tokens;
@@ -85,7 +98,7 @@ export function PlotlyChart({
     paper_bgcolor: "rgba(0,0,0,0)",
     plot_bgcolor: "rgba(0,0,0,0)",
     font: {
-      family: "IBM Plex Sans, sans-serif",
+      family: "Inter, sans-serif",
       size: 12,
       color: tokens.inkNavy,
     },

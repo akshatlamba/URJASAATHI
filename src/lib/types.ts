@@ -1,4 +1,4 @@
-export type Role = "CONSUMER" | "OPERATOR" | "ADMIN";
+export type Role = "CONSUMER" | "OPERATOR" | "ADMIN" | "TECHNICIAN";
 
 export interface User {
   id: string;
@@ -77,6 +77,47 @@ export interface ReviewDecision {
   comment?: string;
 }
 
+/* Unified Design System: Outage Map, Interruptions & Field App contracts */
+
+export interface PlannedInterruption {
+  id: string;
+  title: string;
+  area: string;
+  feeder: string;
+  date: string;
+  time_window: string;
+  status: "SCHEDULED" | "IN_PROGRESS" | "COMPLETED";
+  reason: string;
+  affected_consumers: number;
+}
+
+export interface OutageZone {
+  id: string;
+  area: string;
+  feeder: string;
+  lat: number;
+  lng: number;
+  radius_m: number;
+  status: "OUTAGE" | "SAFETY_ALERT" | "PLANNED";
+  affected_consumers: number;
+  eta_restore: string;
+}
+
+export interface ServiceNotification {
+  id: string;
+  title: string;
+  message: string;
+  timestamp: string;
+  severity: "URGENT" | "INFO" | "RESOLVED";
+  read: boolean;
+}
+
+export interface CompleteTaskPayload {
+  notes: string;
+  proof_photo_url?: string;
+  checklist_completed: string[];
+}
+
 /* Supporting API request/response contracts */
 
 export interface SubmitComplaintPayload {
@@ -86,6 +127,7 @@ export interface SubmitComplaintPayload {
   phone?: string;
   location?: ComplaintLocation;
   photo_count?: number;
+  photo_url?: string;
 }
 
 export interface ComplaintFilters {
@@ -170,4 +212,45 @@ export interface AuditLogEntry {
   before: string;
   after: string;
   comment?: string;
+}
+
+/* Unified Design System: Outage Map, Interruptions & Field App contracts */
+
+export interface PlannedInterruption {
+  id: string;
+  title: string;
+  area: string;
+  feeder: string;
+  date: string;
+  time_window: string;
+  status: "SCHEDULED" | "IN_PROGRESS" | "COMPLETED";
+  reason: string;
+  affected_consumers: number;
+}
+
+export interface OutageZone {
+  id: string;
+  area: string;
+  feeder: string;
+  lat: number;
+  lng: number;
+  radius_m: number;
+  status: "OUTAGE" | "SAFETY_ALERT" | "PLANNED";
+  affected_consumers: number;
+  eta_restore: string;
+}
+
+export interface ServiceNotification {
+  id: string;
+  title: string;
+  message: string;
+  timestamp: string;
+  severity: "URGENT" | "INFO" | "RESOLVED";
+  read: boolean;
+}
+
+export interface CompleteTaskPayload {
+  notes: string;
+  proof_photo_url?: string;
+  checklist_completed: string[];
 }

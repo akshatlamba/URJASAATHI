@@ -1,90 +1,200 @@
+@import "leaflet/dist/leaflet.css";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  /* Core brand & neutral palette (R G B triplets for Tailwind alpha support) */
-  --color-ink-navy: 15 30 46;
-  --color-warm-paper: 246 244 239;
+  /* Brand palette (RGB triplets for Tailwind opacity support) */
+  --color-electric-blue: 40 120 208;
+  --color-deep-burgundy: 124 25 63;
+  --color-dark-charcoal: 23 26 32;
+  --color-graphite-panel: 34 40 49;
+
+  /* Status palette */
+  --color-success: 0 109 48;
+  --color-on-success: 255 255 255;
+  --color-success-container: 197 255 202;
+  --color-on-success-container: 0 33 10;
+
+  --color-warning: 144 77 0;
+  --color-on-warning: 255 255 255;
+  --color-warning-container: 255 220 195;
+  --color-on-warning-container: 47 21 0;
+
+  --color-error: 186 26 26;
+  --color-on-error: 255 255 255;
+  --color-error-container: 255 218 214;
+  --color-on-error-container: 65 0 2;
+
+  --color-info: 0 95 175;
+  --color-on-info: 255 255 255;
+  --color-info-container: 212 227 255;
+  --color-on-info-container: 0 28 58;
+
+  /* Light Theme Tokens (Consumer, Technician, Auth) */
+  --color-primary: 0 95 175;
+  --color-on-primary: 255 255 255;
+  --color-primary-container: 212 227 255;
+  --color-on-primary-container: 0 28 58;
+
+  --color-secondary: 124 25 63;
+  --color-on-secondary: 255 255 255;
+  --color-secondary-container: 255 236 239;
+  --color-on-secondary-container: 63 0 26;
+
+  --color-surface: 253 251 255;
+  --color-surface-card: 255 255 255;
+  --color-surface-container: 239 240 249;
+  --color-surface-container-high: 225 226 235;
+  --color-on-surface: 25 28 34;
+  --color-on-surface-variant: 68 71 78;
+  --color-outline: 116 119 126;
+  --color-outline-variant: 196 198 206;
+
+  /* Legacy semantic aliases mapped to Unified Design System so existing components upgrade seamlessly */
+  --color-ink-navy: 25 28 34;
+  --color-warm-paper: 253 251 255;
   --color-pure-white: 255 255 255;
-  --color-hairline-border: 218 214 204;
-  --color-electric-amber: 242 169 0;
-  --color-safety-red: 200 55 45;
-  --color-normal-green: 47 125 91;
+  --color-hairline-border: 196 198 206;
+  --color-electric-amber: 0 95 175;
+  --color-safety-red: 186 26 26;
+  --color-normal-green: 0 109 48;
 
-  /* Semantic tokens matching Stitch export */
-  --color-light-primary: 242 169 0;
-  --color-light-on-primary: 15 30 46;
-  --color-light-primary-container: 253 243 215;
-  --color-light-on-primary-container: 15 30 46;
+  --color-light-primary: var(--color-primary);
+  --color-light-on-primary: var(--color-on-primary);
+  --color-light-primary-container: var(--color-primary-container);
+  --color-light-on-primary-container: var(--color-on-primary-container);
+  --color-light-secondary: var(--color-secondary);
+  --color-light-on-secondary: var(--color-on-secondary);
+  --color-light-surface: var(--color-surface);
+  --color-light-surface-container-lowest: var(--color-surface-card);
+  --color-light-surface-container-low: var(--color-surface-container);
+  --color-light-surface-container: var(--color-surface-container-high);
+  --color-light-on-surface: var(--color-on-surface);
+  --color-light-on-surface-variant: var(--color-on-surface-variant);
+  --color-light-outline: var(--color-outline);
+  --color-light-outline-variant: var(--color-outline-variant);
 
-  --color-light-secondary: 15 30 46;
-  --color-light-on-secondary: 255 255 255;
+  --color-light-error: var(--color-error);
+  --color-light-on-error: var(--color-on-error);
+  --color-light-error-container: var(--color-error-container);
+  --color-light-on-error-container: var(--color-on-error-container);
+  --color-light-warning: var(--color-warning);
+  --color-light-on-warning: var(--color-on-warning);
+  --color-light-warning-container: var(--color-warning-container);
+  --color-light-on-warning-container: var(--color-on-warning-container);
+  --color-light-success: var(--color-success);
+  --color-light-on-success: var(--color-on-success);
+  --color-light-success-container: var(--color-success-container);
+  --color-light-on-success-container: var(--color-on-success-container);
 
-  --color-light-surface: 246 244 239;
-  --color-light-surface-container-lowest: 255 255 255;
-  --color-light-surface-container-low: 239 236 228;
-  --color-light-surface-container: 232 228 218;
-  --color-light-on-surface: 15 30 46;
-  --color-light-on-surface-variant: 74 85 98;
+  --color-chart-track: 225 226 235;
+  --color-chart-subtext: 68 71 78;
+}
 
-  --color-light-outline: 139 134 124;
-  --color-light-outline-variant: 218 214 204;
+/* Dark Theme Tokens (Operator & Admin Command Center) */
+.dark {
+  --color-primary: 74 146 236;
+  --color-on-primary: 0 28 58;
+  --color-primary-container: 0 71 134;
+  --color-on-primary-container: 212 227 255;
 
-  --color-light-error: 200 55 45;
-  --color-light-on-error: 255 255 255;
-  --color-light-error-container: 252 234 232;
-  --color-light-on-error-container: 122 27 20;
+  --color-secondary: 225 105 142;
+  --color-on-secondary: 63 0 26;
+  --color-secondary-container: 101 2 46;
+  --color-on-secondary-container: 255 217 224;
 
-  --color-light-warning: 217 142 4;
-  --color-light-on-warning: 15 30 46;
-  --color-light-warning-container: 253 243 215;
-  --color-light-on-warning-container: 92 61 0;
+  --color-surface: 23 26 32;
+  --color-surface-card: 34 40 49;
+  --color-surface-container: 34 40 49;
+  --color-surface-container-high: 45 48 55;
+  --color-on-surface: 239 240 249;
+  --color-on-surface-variant: 196 198 206;
+  --color-outline: 142 144 152;
+  --color-outline-variant: 68 71 78;
 
-  --color-light-success: 47 125 91;
-  --color-light-on-success: 255 255 255;
-  --color-light-success-container: 230 243 237;
-  --color-light-on-success-container: 24 74 52;
+  --color-success-container: 0 58 24;
+  --color-on-success-container: 197 255 202;
+  --color-warning-container: 79 42 0;
+  --color-on-warning-container: 255 220 195;
+  --color-error-container: 96 12 12;
+  --color-on-error-container: 255 218 214;
 
-  --color-chart-track: 240 236 225;
-  --color-chart-subtext: 74 85 104;
+  --color-ink-navy: 239 240 249;
+  --color-warm-paper: 23 26 32;
+  --color-pure-white: 34 40 49;
+  --color-hairline-border: 68 71 78;
+  --color-electric-amber: 74 146 236;
+
+  --color-chart-track: 45 48 55;
+  --color-chart-subtext: 196 198 206;
 }
 
 html,
 body {
-  font-family: var(--font-ibm-plex-sans), var(--font-noto-devanagari), sans-serif;
-  background-color: rgb(var(--color-warm-paper));
-  color: rgb(var(--color-ink-navy));
-}
-
-.bg-grid-paper {
-  background-color: rgb(var(--color-warm-paper));
-  background-image:
-    linear-gradient(to right, rgb(var(--color-ink-navy) / 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(var(--color-ink-navy) / 0.03) 1px, transparent 1px);
-  background-size: 24px 24px;
+  font-family: var(--font-inter), var(--font-noto-devanagari), system-ui, sans-serif;
+  background-color: rgb(var(--color-surface));
+  color: rgb(var(--color-on-surface));
 }
 
 .font-serif-editorial {
-  font-family: var(--font-newsreader), var(--font-noto-devanagari), Georgia, serif;
+  font-family: var(--font-inter), var(--font-noto-devanagari), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.bg-grid-paper {
+  background-color: rgb(var(--color-surface));
+  background-image: radial-gradient(
+    rgb(var(--color-outline-variant) / 0.35) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
 }
 
 @layer base {
   *:focus-visible {
-    outline: 2px solid rgb(var(--color-ink-navy));
+    outline: 2px solid rgb(var(--color-primary));
     outline-offset: 2px;
   }
 }
 
 @keyframes safetyPulse {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgb(var(--color-safety-red) / 0.4);
+    box-shadow: 0 0 0 0 rgb(var(--color-error) / 0.45);
   }
   50% {
-    box-shadow: 0 0 0 6px rgb(var(--color-safety-red) / 0);
+    box-shadow: 0 0 0 6px rgb(var(--color-error) / 0);
   }
 }
 
 .animate-safety-pulse {
   animation: safetyPulse 1.4s ease-out 2;
+}
+
+.urjasathi-leaflet-wrap .leaflet-container {
+  font-family: var(--font-inter), var(--font-noto-devanagari), sans-serif;
+  background-color: rgb(var(--color-surface-container));
+  z-index: 0;
+}
+
+.urjasathi-leaflet-wrap .leaflet-control-zoom a {
+  background-color: rgb(var(--color-surface-card));
+  color: rgb(var(--color-on-surface));
+  border-color: rgb(var(--color-outline-variant));
+}
+
+.urjasathi-leaflet-wrap .leaflet-control-zoom a:hover {
+  background-color: rgb(var(--color-surface-container-high));
+}
+
+.urjasathi-leaflet-wrap .leaflet-control-attribution {
+  font-family: var(--font-spline-mono), monospace;
+  font-size: 9px;
+  background-color: rgb(var(--color-surface-card) / 0.9);
+  color: rgb(var(--color-on-surface-variant));
+}
+
+.urjasathi-map-pin {
+  background: transparent;
+  border: 0;
 }
