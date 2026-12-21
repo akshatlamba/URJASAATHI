@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 from ..config import settings
 from ..database import get_db
 from ..models import AuditLogModel, ComplaintModel
-from ..security import extract_bearer_payload
+from ..security import require_roles
 
 router = APIRouter(prefix="/api", tags=["field"])
 
@@ -190,7 +190,7 @@ def list_notifications() -> list[ServiceNotificationSchema]:
 def complete_technician_task(
     complaint_id: str,
     payload: CompleteTaskRequest,
-    token_payload: dict | None = Depends(extract_bearer_payload),
+    token_payload: dict = Depends(require_roles("TECHNICIAN", "ADMIN")),
     db: Session = Depends(get_db),
 ) -> dict:
     record = db.get(ComplaintModel, complaint_id)

@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from ..database import get_db
 from ..models import UserModel
 from ..schemas import LoginRequest, Role, SessionResponse, UserSchema
-from ..security import create_access_token, extract_bearer_payload, verify_password
+from ..security import create_access_token, extract_bearer_payload, require_roles, verify_password
 
 router = APIRouter(tags=["auth"])
 
@@ -79,6 +79,9 @@ def get_me(
 
 
 @router.get("/api/users", response_model=list[UserSchema])
-def list_users(db: Session = Depends(get_db)) -> list[UserSchema]:
+def list_users(
+    _token: dict = Depends(require_roles("ADMIN")),
+    db: Session = Depends(get_db),
+) -> list[UserSchema]:
     users = db.scalars(select(UserModel).order_by(UserModel.id.asc())).all()
     return [UserSchema.model_validate(u) for u in users]

@@ -155,7 +155,10 @@ class UrjasathiBackendTest(unittest.TestCase):
         self.assertEqual(updated["priority"], "URGENT")
         self.assertFalse(updated["needs_review"])
 
-        audit = self.client.get("/api/audit-log")
+        audit = self.client.get(
+            "/api/audit-log",
+            headers={"Authorization": f"Bearer {token}"},
+        )
         self.assertEqual(audit.status_code, 200)
         top = audit.json()[0]
         self.assertEqual(top["complaint_id"], "DEMO-101")
@@ -164,14 +167,26 @@ class UrjasathiBackendTest(unittest.TestCase):
         self.assertTrue(top["changed"])
 
     def test_08_false_alarm_requires_reason(self) -> None:
+        op_login = self.client.post(
+            "/auth/login",
+            json={
+                "email": "operator@demo.urjasathi.in",
+                "password": "demo123",
+                "role": "OPERATOR",
+            },
+        )
+        op_headers = {"Authorization": f"Bearer {op_login.json()['token']}"}
+
         empty = self.client.post(
             "/api/complaints/DEMO-104/false-alarm",
+            headers=op_headers,
             json={"reason": " "},
         )
         self.assertEqual(empty.status_code, 422)
 
         ok = self.client.post(
             "/api/complaints/DEMO-104/false-alarm",
+            headers=op_headers,
             json={"reason": "Telecom fiber cable, confirmed non-live by crew"},
         )
         self.assertEqual(ok.status_code, 200)
@@ -179,19 +194,30 @@ class UrjasathiBackendTest(unittest.TestCase):
         self.assertEqual(ok.json()["status"], "RESOLVED")
 
     def test_09_dashboard_stats_and_model_metrics(self) -> None:
-        stats = self.client.get("/api/dashboard/stats")
+        adm_login = self.client.post(
+            "/auth/login",
+            json={
+                "email": "admin@demo.urjasathi.in",
+                "password": "demo123",
+                "role": "ADMIN",
+            },
+        )
+        adm_headers = {"Authorization": f"Bearer {adm_login.json()['token']}"}
+
+        stats = self.client.get("/api/dashboard/stats", headers=adm_headers)
         self.assertEqual(stats.status_code, 200)
         s = stats.json()
         self.assertGreaterEqual(s["total_count"], 15)
         self.assertIn("SUPPLY", s["by_category"])
         self.assertEqual(len(s["daily_volume"]), 7)
 
-        metrics = self.client.get("/api/model/metrics")
+        metrics = self.client.get("/api/model/metrics", headers=adm_headers)
         self.assertEqual(metrics.status_code, 200)
         self.assertEqual(metrics.json()["confidence_threshold"], 0.75)
 
         upd = self.client.patch(
             "/api/model/threshold",
+            headers=adm_headers,
             json={"confidence_threshold": 0.85},
         )
         self.assertEqual(upd.status_code, 200)
@@ -266,6 +292,66 @@ class UrjasathiBackendTest(unittest.TestCase):
         )
         self.assertEqual(ok.status_code, 200)
         self.assertTrue(ok.json()["verified"])
+
+    def test_13_rbac_rejects_unauthenticated_and_wrong_role(self) -> None:
+        # Unauthenticated calls must return 401
+        self.assertEqual(self.client.get("/api/dashboard/stats").status_code, 401)
+        self.assertEqual(self.client.get("/api/audit-log").status_code, 401)
+        self.assertEqual(self.client.get("/api/users").status_code, 401)
+        self.assertEqual(
+            self.client.patch("/api/model/threshold", json={"confidence_threshold": 0.7}).status_code,
+            401,
+        )
+
+        # Consumer token must receive 403 on operator/admin/technician endpoints
+        con = self.client.post(
+            "/auth/login",
+            json={"email": "consumer@demo.urjasathi.in", "password": "demo123", "role": "CONSUMER"},
+        )
+        con_headers = {"Authorization": f"Bearer {con.json()['token']}"}
+        self.assertEqual(self.client.get("/api/dashboard/stats", headers=con_headers).status_code, 403)
+        self.assertEqual(self.client.get("/api/audit-log", headers=con_headers).status_code, 403)
+        self.assertEqual(
+            self.client.post(
+                "/api/complaints/DEMO-101/review",
+                headers=con_headers,
+                json={"action": "ACCEPT"},
+            ).status_code,
+            403,
+        )
+
+        # Operator token must receive 403 on admin-only endpoints
+        op = self.client.post(
+            "/auth/login",
+            json={"email": "operator@demo.urjasathi.in", "password": "demo123", "role": "OPERATOR"},
+        )
+        op_headers = {"Authorization": f"Bearer {op.json()['token']}"}
+        self.assertEqual(self.client.get("/api/users", headers=op_headers).status_code, 403)
+        self.assertEqual(self.client.get("/api/audit-log", headers=op_headers).status_code, 403)
+        self.assertEqual(
+            self.client.patch(
+                "/api/model/threshold",
+                headers=op_headers,
+                json={"confidence_threshold": 0.7},
+            ).status_code,
+            403,
+        )
+
+        # Technician token allowed on technician completion, blocked from admin
+        tech = self.client.post(
+            "/auth/login",
+            json={"email": "technician@demo.urjasathi.in", "password": "demo123", "role": "TECHNICIAN"},
+        )
+        tech_headers = {"Authorization": f"Bearer {tech.json()['token']}"}
+        self.assertEqual(self.client.get("/api/users", headers=tech_headers).status_code, 403)
+        self.assertEqual(
+            self.client.post(
+                "/api/technician/tasks/DEMO-102/complete",
+                headers=tech_headers,
+                json={"notes": "Billing verified and resolved in field test"},
+            ).status_code,
+            200,
+        )
 
 
 if __name__ == "__main__":

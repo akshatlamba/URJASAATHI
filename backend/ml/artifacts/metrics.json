@@ -1,7 +1,7 @@
 {
   "model_version": "v2.5-calibrated",
   "dataset_version": "synthetic-v1-1600",
-  "last_trained": "20 Dec 2026",
+  "last_trained": "21 Dec 2026",
   "confidence_threshold": 0.75,
   "macro_f1": 1.0,
   "safety_recall": 1.0,

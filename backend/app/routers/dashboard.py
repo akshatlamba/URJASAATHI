@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from ..database import get_db
 from ..models import ComplaintModel
+from ..security import require_roles
 from ..schemas import (
     Category,
     DailyVolumePoint,
@@ -29,7 +30,10 @@ _CATEGORY_LABELS: dict[str, str] = {
 
 
 @router.get("/stats", response_model=DashboardStatsSchema)
-def get_dashboard_stats(db: Session = Depends(get_db)) -> DashboardStatsSchema:
+def get_dashboard_stats(
+    _token: dict = Depends(require_roles("OPERATOR", "ADMIN")),
+    db: Session = Depends(get_db),
+) -> DashboardStatsSchema:
     complaints = list(db.scalars(select(ComplaintModel)).all())
 
     by_category: dict[Category, int] = {"SUPPLY": 0, "BILLING": 0, "METER": 0, "SAFETY": 0}

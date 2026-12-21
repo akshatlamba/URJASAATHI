@@ -47,7 +47,7 @@ class Settings:
     default_confidence_threshold: float = float(
         os.getenv("DEFAULT_CONFIDENCE_THRESHOLD", "0.75")
     )
-    model_version: str = os.getenv("MODEL_VERSION", "v2.4-local")
+    model_version: str = os.getenv("MODEL_VERSION", "v2.5-calibrated")
     dataset_version: str = os.getenv("DATASET_VERSION", "ds-2026-12-demo")
 
 

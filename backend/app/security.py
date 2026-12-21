@@ -8,7 +8,7 @@ import secrets
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
-from fastapi import Header
+from fastapi import Header, HTTPException, status
 
 from .config import settings
 from .models import UserModel
@@ -118,3 +118,26 @@ def extract_bearer_payload(
     if len(parts) != 2 or parts[0].lower() != "bearer":
         return None
     return decode_access_token(parts[1].strip())
+
+
+def require_roles(*allowed_roles: str):
+    """FastAPI dependency enforcing valid JWT auth and role membership."""
+
+    def _dependency(
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        payload = extract_bearer_payload(authorization)
+        if payload is None or not payload.get("sub"):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Authentication required",
+            )
+        role = str(payload.get("role", ""))
+        if allowed_roles and role not in allowed_roles:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail=f"Role '{role}' is not authorized for this resource",
+            )
+        return payload
+
+    return _dependency

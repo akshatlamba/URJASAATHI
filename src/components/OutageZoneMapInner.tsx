@@ -20,16 +20,20 @@ function buildTileLayers(mode: MapLayerMode): L.TileLayer[] {
         { maxZoom: 19, attribution: "Imagery © Esri" }
       ),
       L.tileLayer(
-        "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png",
-        { maxZoom: 20, subdomains: "abcd", attribution: "© OpenStreetMap © CARTO" }
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}",
+        { maxZoom: 19, opacity: 0.75 }
+      ),
+      L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",
+        { maxZoom: 19, attribution: "Labels © Esri" }
       ),
     ];
   }
   return [
-    L.tileLayer(
-      "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",
-      { maxZoom: 20, subdomains: "abcd", attribution: "© OpenStreetMap © CARTO" }
-    ),
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "© OpenStreetMap contributors",
+    }),
   ];
 }
 

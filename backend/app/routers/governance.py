@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from ..config import BACKEND_ROOT, settings
 from ..database import get_db
 from ..models import AuditLogModel, ComplaintModel, SystemSettingModel
+from ..security import require_roles
 from ..schemas import (
     AuditLogEntrySchema,
     CalibrationPoint,
@@ -36,7 +37,10 @@ def _get_threshold(db: Session) -> float:
 
 
 @router.get("/model/metrics", response_model=ModelMetricsSchema)
-def get_model_metrics(db: Session = Depends(get_db)) -> ModelMetricsSchema:
+def get_model_metrics(
+    _token: dict = Depends(require_roles("OPERATOR", "ADMIN")),
+    db: Session = Depends(get_db),
+) -> ModelMetricsSchema:
     threshold = _get_threshold(db)
 
     audits = list(db.scalars(select(AuditLogModel)).all())
@@ -102,6 +106,7 @@ def get_model_metrics(db: Session = Depends(get_db)) -> ModelMetricsSchema:
 @router.patch("/model/threshold", response_model=dict)
 def update_confidence_threshold(
     payload: ThresholdUpdateRequest,
+    _token: dict = Depends(require_roles("ADMIN")),
     db: Session = Depends(get_db),
 ) -> dict:
     setting = db.get(SystemSettingModel, "confidence_threshold")
@@ -125,7 +130,10 @@ def update_confidence_threshold(
 
 
 @router.get("/audit-log", response_model=list[AuditLogEntrySchema])
-def get_audit_log(db: Session = Depends(get_db)) -> list[AuditLogEntrySchema]:
+def get_audit_log(
+    _token: dict = Depends(require_roles("ADMIN")),
+    db: Session = Depends(get_db),
+) -> list[AuditLogEntrySchema]:
     rows = db.scalars(
         select(AuditLogModel).order_by(AuditLogModel.seq_number.desc())
     ).all()

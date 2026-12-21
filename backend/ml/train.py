@@ -66,10 +66,12 @@ def train_and_evaluate(
     from sklearn.linear_model import LogisticRegression
     from sklearn.metrics import (
         accuracy_score,
+        average_precision_score,
         classification_report,
         confusion_matrix,
         f1_score,
         mean_absolute_error,
+        precision_recall_curve,
         recall_score,
     )
     from sklearn.preprocessing import OneHotEncoder
@@ -90,7 +92,7 @@ def train_and_evaluate(
     X_val_text = vectorizer.transform(val_df["text"])
     X_test_text = vectorizer.transform(test_df["text"])
 
-    lr_model = LogisticRegression(max_iter=1000, class_weight="balanced", C=1.5, random_state=42)
+    lr_model = LogisticRegression(max_iter=1000, class_weight="balanced", alpha=1.0 / 1.5, random_state=42)
     lr_model.fit(X_train_text, train_df["category"])
 
     lr_val_preds = lr_model.predict(X_val_text)
@@ -100,7 +102,7 @@ def train_and_evaluate(
 
     # 3. Model B: Calibrated Logistic (sigmoid on train CV) + SOP safety guardrail
     calibrated_clf = CalibratedClassifierCV(
-        LogisticRegression(max_iter=1000, class_weight="balanced", C=1.5, random_state=42),
+        LogisticRegression(max_iter=1000, class_weight="balanced", alpha=1.0 / 1.5, random_state=42),
         cv=3,
         method="sigmoid",
     )
@@ -135,6 +137,42 @@ def train_and_evaluate(
         output_dict=True,
         zero_division=0,
     )
+
+    # Precision-Recall curve & AP for rare SAFETY hazard class
+    safety_idx = cal_classes.index("SAFETY")
+    safety_probs = cal_probs[:, safety_idx]
+    safety_ap = float(average_precision_score(safety_true, safety_probs))
+    pr_prec, pr_rec, _pr_thr = precision_recall_curve(safety_true, safety_probs)
+    pr_sample_idx = np.linspace(0, len(pr_prec) - 1, min(8, len(pr_prec))).astype(int)
+    pr_points = [
+        {"recall": round(float(pr_rec[i]), 3), "precision": round(float(pr_prec[i]), 3)}
+        for i in pr_sample_idx
+    ]
+
+    # Per-group (feeder/office) fairness & bias check (slide 23 safeguard)
+    group_col = "feeder" if "feeder" in test_df.columns else ("recommended_office" if "recommended_office" in test_df.columns else None)
+    group_metrics: list[dict] = []
+    if group_col:
+        grp_eval = test_df.copy()
+        grp_eval["_pred"] = guarded_preds
+        for grp_name, sub in grp_eval.groupby(group_col):
+            grp_acc = float(accuracy_score(sub["category"], sub["_pred"]))
+            grp_safety_true = (sub["category"] == "SAFETY").astype(int)
+            grp_safety_pred = (sub["_pred"] == "SAFETY").astype(int)
+            grp_safety_rec = (
+                float(recall_score(grp_safety_true, grp_safety_pred, zero_division=0))
+                if int(grp_safety_true.sum()) > 0
+                else None
+            )
+            group_metrics.append(
+                {
+                    "group": str(grp_name),
+                    "count": int(len(sub)),
+                    "accuracy": round(grp_acc, 3),
+                    "safety_recall": round(grp_safety_rec, 3) if grp_safety_rec is not None else None,
+                }
+            )
+        group_metrics.sort(key=lambda g: g["count"], reverse=True)
 
     # Calibration curve (top-class correctness vs predicted confidence)
     correct_binary = (np.array(raw_test_preds) == test_df["category"].to_numpy()).astype(int)
@@ -242,6 +280,7 @@ def train_and_evaluate(
         f"- **Test Accuracy (Guarded):** `{model_b_acc:.3f}`",
         f"- **Safety Recall (ML only):** `{safety_recall_raw:.3f}` (missed urgent: `{missed_urgent_raw}`)",
         f"- **Safety Recall (ML + SOP Rules):** `{safety_recall_guarded:.3f}` (missed urgent: `{missed_urgent_guarded}`)",
+        f"- **Safety Average Precision (PR-AUC):** `{safety_ap:.3f}` ({len(pr_points)} curve checkpoints)",
         f"- **Resolution Time MAE (`HistGradientBoostingRegressor`):** `{time_mae:.2f} hours`",
         "",
         "## Per-Class Report (Test Set)",
@@ -254,6 +293,19 @@ def train_and_evaluate(
         lines.append(
             f"| `{lbl}` | {row['precision']:.3f} | {row['recall']:.3f} | {row['f1-score']:.3f} | {int(row['support'])} |"
         )
+    if group_metrics:
+        lines.extend(
+            [
+                "",
+                "## Per-Group Fairness & Bias Check",
+                "",
+                "| Group (Feeder / Office) | Samples | Accuracy | Safety Recall |",
+                "| --- | ---: | ---: | ---: |",
+            ]
+        )
+        for g in group_metrics:
+            sr = f"{g['safety_recall']:.3f}" if g["safety_recall"] is not None else "n/a"
+            lines.append(f"| `{g['group']}` | {g['count']} | {g['accuracy']:.3f} | {sr} |")
     lines.append("")
     (out_dir / "EVALUATION_REPORT.md").write_text("\n".join(lines), encoding="utf-8")
 

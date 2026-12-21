@@ -23,7 +23,7 @@ from ..schemas import (
     Status,
     SubmitComplaintRequest,
 )
-from ..security import extract_bearer_payload
+from ..security import require_roles
 
 router = APIRouter(prefix="/api", tags=["complaints"])
 
@@ -245,7 +245,7 @@ def get_complaint(complaint_id: str, db: Session = Depends(get_db)) -> Complaint
 def submit_review(
     complaint_id: str,
     decision: ReviewDecisionRequest,
-    token_payload: dict[str, Any] | None = Depends(extract_bearer_payload),
+    token_payload: dict[str, Any] = Depends(require_roles("OPERATOR", "ADMIN")),
     x_reviewer_name: str | None = Header(default=None),
     db: Session = Depends(get_db),
 ) -> ComplaintSchema:
@@ -331,7 +331,7 @@ def submit_review(
 def mark_false_alarm(
     complaint_id: str,
     payload: FalseAlarmRequest,
-    token_payload: dict[str, Any] | None = Depends(extract_bearer_payload),
+    token_payload: dict[str, Any] = Depends(require_roles("OPERATOR", "ADMIN")),
     x_reviewer_name: str | None = Header(default=None),
     db: Session = Depends(get_db),
 ) -> ComplaintSchema:

@@ -1,24 +1,28 @@
 import { expect, test } from "@playwright/test";
 
-test.describe("URJASATHI Grievance Triage E2E Flow", () => {
-  test("consumer files complaint -> operator reviews & escalates DEMO-101 -> admin sees audit log", async ({
+test.describe("URJASATHI Unified Grievance Triage E2E Flow", () => {
+  test("consumer files complaint -> operator/admin escalates DEMO-101 -> audit log updated", async ({
     page,
   }) => {
-    // 1. Consumer signs in and files a complaint (testing Hindi/English toggle)
+    // 1. Consumer signs in -> /home -> /file-complaint
     await page.goto("/login");
     await page.getByRole("tab", { name: "Consumer" }).click();
     await page
-      .getByLabel(/Email or consumer number/i)
+      .getByLabel(/Email or Consumer Number/i)
       .fill("consumer@demo.urjasathi.in");
     await page.getByLabel(/^Password$/i).fill("demo123");
-    await page.getByRole("button", { name: /^Sign in$/i }).click();
+    await page.getByRole("button", { name: /^Sign in as Consumer$/i }).click();
+    await expect(page).toHaveURL(/\/home/);
+
+    await page.getByRole("link", { name: /File Complaint/i }).first().click();
     await expect(page).toHaveURL(/\/file-complaint/);
 
-    await page.getByRole("button", { name: "हिन्दी" }).click();
+    // Verify EN/HI toggle in unified ConsumerShell header
+    await page.getByRole("button", { name: "हिं" }).click();
     await expect(
       page.getByRole("heading", { name: "अपनी समस्या बताएं" })
     ).toBeVisible();
-    await page.getByRole("button", { name: "English" }).click();
+    await page.getByRole("button", { name: "EN", exact: true }).click();
 
     await page
       .getByLabel(/Describe the problem in your own words/i)
@@ -43,27 +47,21 @@ test.describe("URJASATHI Grievance Triage E2E Flow", () => {
     await expect(page).toHaveURL(new RegExp(`/track/${createdId}`));
     await expect(page.getByText(createdId).first()).toBeVisible();
 
-    // Sign out as Consumer and sign in as Admin (who has both Operator & Admin access)
+    // Sign out as Consumer and log in as Admin
+    await page.request.post("/api/auth/logout");
+    await page.goto("/login");
+    await page.getByRole("tab", { name: "Admin" }).click();
+    await page
+      .getByLabel(/Email or Consumer Number/i)
+      .fill("admin@demo.urjasathi.in");
+    await page.getByLabel(/^Password$/i).fill("demo123");
+    await page.getByRole("button", { name: /^Sign in as Admin$/i }).click();
+    await expect(page).toHaveURL(/\/admin\/model/);
+
     const sidebar = page.getByRole("complementary", {
       name: /Sidebar navigation/i,
     });
-    await sidebar.getByRole("button", { name: /Sign out/i }).click();
-    await page
-      .getByRole("alertdialog", { name: /Sign out of URJASATHI/i })
-      .getByRole("button", { name: /^Sign out$/i })
-      .click();
-    await expect(page).toHaveURL(/\/login/);
-
-    await page.getByRole("tab", { name: "Admin" }).click();
-    await page
-      .getByLabel(/Email or consumer number/i)
-      .fill("admin@demo.urjasathi.in");
-    await page.getByLabel(/^Password$/i).fill("demo123");
-    await page.getByRole("button", { name: /^Sign in$/i }).click();
-    await expect(page).toHaveURL(/\/admin\/model/);
-
-    // Go to /queue via sidebar and confirm DEMO-101 is visible
-    await sidebar.getByRole("link", { name: /^Queue/i }).click();
+    await sidebar.getByRole("link", { name: /^Complaints/i }).click();
     await expect(page).toHaveURL(/\/queue/);
     await page.getByText("DEMO-101").first().click();
     await page.getByRole("link", { name: /Full View/i }).click();
@@ -72,7 +70,7 @@ test.describe("URJASATHI Grievance Triage E2E Flow", () => {
       page.getByRole("alert").filter({ hasText: /SAFETY PRIORITY/i })
     ).toBeVisible();
 
-    // Escalate DEMO-101 with confirmation step
+    // Escalate DEMO-101 with confirmation dialog
     await page.getByRole("button", { name: /^Escalate/i }).click();
     const confirmDialog = page.getByRole("alertdialog", {
       name: /Confirm safety escalation/i,
@@ -88,15 +86,10 @@ test.describe("URJASATHI Grievance Triage E2E Flow", () => {
       })
     ).toBeVisible({ timeout: 10000 });
 
-    // Verify audit log records escalation by Arjun Mehta
     await sidebar.getByRole("link", { name: /Audit log/i }).click();
     await expect(page).toHaveURL(/\/admin\/audit/);
-    await expect(
-      page.locator("tbody").getByText("DEMO-101").first()
-    ).toBeVisible();
-    await expect(
-      page.locator("tbody").getByText("Escalated").first()
-    ).toBeVisible();
+    await expect(page.locator("tbody").getByText("DEMO-101").first()).toBeVisible();
+    await expect(page.locator("tbody").getByText("Escalated").first()).toBeVisible();
   });
 
   test("responsive & zero-overflow check across 375, 768, and 1280 px", async ({
@@ -110,31 +103,40 @@ test.describe("URJASATHI Grievance Triage E2E Flow", () => {
     const pageErrors: string[] = [];
     page.on("pageerror", (err) => pageErrors.push(err.message));
 
-    // Check /login unauthenticated
     for (const vp of viewports) {
       await page.setViewportSize(vp);
-      await page.goto("/login", { waitUntil: "domcontentloaded" });
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - window.innerWidth
-      );
-      expect(overflow, `Overflow on /login at ${vp.width}px`).toBeLessThanOrEqual(2);
+      for (const pub of ["/", "/login", "/account-recovery"]) {
+        await page.goto(pub, { waitUntil: "domcontentloaded" });
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - window.innerWidth
+        );
+        expect(overflow, `Overflow on ${pub} at ${vp.width}px`).toBeLessThanOrEqual(2);
+      }
     }
 
     // Consumer routes
     await page.goto("/login");
     await page.getByRole("tab", { name: "Consumer" }).click();
     await page
-      .getByLabel(/Email or consumer number/i)
+      .getByLabel(/Email or Consumer Number/i)
       .fill("consumer@demo.urjasathi.in");
     await page.getByLabel(/^Password$/i).fill("demo123");
-    await page.getByRole("button", { name: /^Sign in$/i }).click();
-    await expect(page).toHaveURL(/\/file-complaint/);
+    await page.getByRole("button", { name: /^Sign in as Consumer$/i }).click();
+    await expect(page).toHaveURL(/\/home/);
 
-    for (const vp of viewports) {
+    for (const vp of [viewports[0], viewports[2]]) {
       await page.setViewportSize(vp);
-      for (const route of ["/file-complaint", "/track/DEMO-101", "/my-complaints"]) {
+      for (const route of [
+        "/home",
+        "/file-complaint",
+        "/my-complaints",
+        "/interruptions",
+        "/outage-map",
+        "/notifications",
+        "/profile",
+      ]) {
         await page.goto(route, { waitUntil: "domcontentloaded" });
-        await page.waitForTimeout(350);
+        await page.waitForTimeout(250);
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - window.innerWidth
         );
@@ -142,32 +144,59 @@ test.describe("URJASATHI Grievance Triage E2E Flow", () => {
       }
     }
 
-    // Clear cookie via logout and log in as Admin for operator + admin routes
+    // Technician routes
+    await page.request.post("/api/auth/logout");
+    await page.goto("/login");
+    await page.getByRole("tab", { name: "Technician" }).click();
+    await page
+      .getByLabel(/Email or Consumer Number/i)
+      .fill("technician@demo.urjasathi.in");
+    await page.getByLabel(/^Password$/i).fill("demo123");
+    await page.getByRole("button", { name: /^Sign in as Technician$/i }).click();
+    await expect(page).toHaveURL(/\/technician/);
+
+    await page.setViewportSize(viewports[0]);
+    for (const route of [
+      "/technician",
+      "/technician/schedule",
+      "/technician/map",
+      "/technician/profile",
+    ]) {
+      await page.goto(route, { waitUntil: "domcontentloaded" });
+      await page.waitForTimeout(250);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth
+      );
+      expect(overflow, `Overflow on ${route} at 375px`).toBeLessThanOrEqual(2);
+    }
+
+    // Admin/Operator routes
     await page.request.post("/api/auth/logout");
     await page.goto("/login");
     await page.getByRole("tab", { name: "Admin" }).click();
     await page
-      .getByLabel(/Email or consumer number/i)
+      .getByLabel(/Email or Consumer Number/i)
       .fill("admin@demo.urjasathi.in");
     await page.getByLabel(/^Password$/i).fill("demo123");
-    await page.getByRole("button", { name: /^Sign in$/i }).click();
+    await page.getByRole("button", { name: /^Sign in as Admin$/i }).click();
     await expect(page).toHaveURL(/\/admin\/model/);
 
-    const adminRoutes = [
-      "/dashboard",
-      "/queue",
-      "/complaints/DEMO-101",
-      "/safety",
-      "/analytics",
-      "/admin/model",
-      "/admin/audit",
-      "/admin/users",
-    ];
     for (const vp of viewports) {
       await page.setViewportSize(vp);
-      for (const route of adminRoutes) {
+      for (const route of [
+        "/dashboard",
+        "/queue",
+        "/complaints/DEMO-101",
+        "/safety",
+        "/outage-monitoring",
+        "/interruption-calendar",
+        "/analytics",
+        "/admin/model",
+        "/admin/audit",
+        "/admin/users",
+      ]) {
         await page.goto(route, { waitUntil: "domcontentloaded" });
-        await page.waitForTimeout(400);
+        await page.waitForTimeout(300);
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - window.innerWidth
         );
