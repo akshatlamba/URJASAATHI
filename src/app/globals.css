@@ -4,10 +4,10 @@
 @tailwind utilities;
 
 :root {
-  /* Brand palette (RGB triplets for Tailwind opacity support) */
-  --color-electric-blue: 40 120 208;
-  --color-deep-burgundy: 124 25 63;
-  --color-dark-charcoal: 23 26 32;
+  /* Brand palette (Unified Consumer Electric Blue System — RGB triplets) */
+  --color-electric-blue: 0 95 175;
+  --color-deep-burgundy: 18 62 114;
+  --color-dark-charcoal: 25 28 34;
   --color-graphite-panel: 34 40 49;
 
   /* Status palette */
@@ -31,16 +31,16 @@
   --color-info-container: 212 227 255;
   --color-on-info-container: 0 28 58;
 
-  /* Light Theme Tokens (Consumer, Technician, Auth) */
+  /* Unified Light Theme Tokens (Consumer, Operator, Technician, Admin, Auth) */
   --color-primary: 0 95 175;
   --color-on-primary: 255 255 255;
   --color-primary-container: 212 227 255;
   --color-on-primary-container: 0 28 58;
 
-  --color-secondary: 124 25 63;
+  --color-secondary: 18 62 114;
   --color-on-secondary: 255 255 255;
-  --color-secondary-container: 255 236 239;
-  --color-on-secondary-container: 63 0 26;
+  --color-secondary-container: 227 238 252;
+  --color-on-secondary-container: 12 41 77;
 
   --color-surface: 253 251 255;
   --color-surface-card: 255 255 255;
@@ -99,10 +99,10 @@
   --color-primary-container: 0 71 134;
   --color-on-primary-container: 212 227 255;
 
-  --color-secondary: 225 105 142;
-  --color-on-secondary: 63 0 26;
-  --color-secondary-container: 101 2 46;
-  --color-on-secondary-container: 255 217 224;
+  --color-secondary: 124 180 248;
+  --color-on-secondary: 0 28 58;
+  --color-secondary-container: 13 48 89;
+  --color-on-secondary-container: 212 227 255;
 
   --color-surface: 23 26 32;
   --color-surface-card: 34 40 49;
@@ -197,4 +197,356 @@ body {
 .urjasathi-map-pin {
   background: transparent;
   border: 0;
+}
+
+/* Glassmorphic Warm-Lamp Login Theme (from Stitch export) */
+.urjasathi-login-bg {
+  background-color: #061b33;
+}
+
+.urjasathi-login-lamp-cone {
+  background:
+    radial-gradient(
+      ellipse 240px 150px at 50% 18%,
+      rgba(255, 224, 138, 0.24) 0%,
+      rgba(255, 183, 77, 0.1) 55%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 460px 320px at 50% 24%,
+      rgba(255, 183, 77, 0.14) 0%,
+      rgba(230, 138, 0, 0.06) 50%,
+      transparent 80%
+    );
+}
+
+.urjasathi-glass-card {
+  background: linear-gradient(
+    180deg,
+    rgba(38, 32, 24, 0.48) 0%,
+    rgba(14, 38, 70, 0.52) 38%,
+    rgba(8, 28, 54, 0.5) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 227, 255, 0.3);
+  border-top-color: rgba(255, 224, 138, 0.55);
+  box-shadow:
+    0 24px 64px rgba(2, 11, 24, 0.58),
+    inset 0 1.5px 0 rgba(255, 224, 138, 0.55);
+}
+
+.urjasathi-glass-top-beam {
+  background: radial-gradient(
+    ellipse 82% 100% at 50% 0%,
+    rgba(255, 224, 138, 0.22) 0%,
+    rgba(255, 183, 77, 0.1) 45%,
+    transparent 100%
+  );
+}
+
+.urjasathi-glass-input {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  color: #ffffff !important;
+}
+
+.urjasathi-glass-input::placeholder {
+  color: rgba(212, 227, 255, 0.85) !important;
+}
+
+.urjasathi-glass-input:focus {
+  background-color: rgba(255, 255, 255, 0.13) !important;
+  border-color: rgba(255, 224, 138, 0.8) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(255, 224, 138, 0.18) !important;
+}
+
+.urjasathi-glass-pill {
+  background: rgba(6, 27, 51, 0.48);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 227, 255, 0.28);
+}
+
+.urjasathi-glass-tab-track {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(212, 227, 255, 0.26);
+}
+
+.urjasathi-glass-demo-row {
+  background: rgba(6, 27, 51, 0.34);
+  border: 1px solid rgba(212, 227, 255, 0.18);
+}
+
+/* Consumer Dark Glassmorphic Theme (seamless match with Login warm-lamp palette) */
+.urjasathi-consumer-dark {
+  color-scheme: dark;
+  --color-primary: 74 146 236;
+  --color-on-primary: 255 255 255;
+  --color-primary-container: 19 63 116;
+  --color-on-primary-container: 218 232 255;
+
+  --color-secondary: 96 165 250;
+  --color-on-secondary: 6 27 51;
+  --color-secondary-container: 16 51 94;
+  --color-on-secondary-container: 212 227 255;
+
+  --color-surface: 6 24 46;
+  --color-surface-card: 12 35 64;
+  --color-surface-container: 16 44 79;
+  --color-surface-container-high: 24 58 100;
+  --color-on-surface: 240 245 255;
+  --color-on-surface-variant: 184 202 228;
+  --color-outline: 130 156 190;
+  --color-outline-variant: 54 88 130;
+
+  --color-success: 74 222 128;
+  --color-on-success: 6 40 20;
+  --color-success-container: 12 61 36;
+  --color-on-success-container: 187 247 208;
+
+  --color-warning: 251 191 36;
+  --color-on-warning: 46 26 0;
+  --color-warning-container: 79 48 6;
+  --color-on-warning-container: 254 240 138;
+
+  --color-error: 220 53 47;
+  --color-on-error: 255 255 255;
+  --color-error-container: 88 22 24;
+  --color-on-error-container: 254 215 215;
+
+  --color-info: 96 165 250;
+  --color-on-info: 6 27 51;
+  --color-info-container: 16 54 100;
+  --color-on-info-container: 219 234 254;
+
+  --color-ink-navy: 240 245 255;
+  --color-warm-paper: 6 24 46;
+  --color-pure-white: 12 35 64;
+  --color-hairline-border: 54 88 130;
+  --color-electric-amber: 255 224 138;
+
+  background-color: #061b33;
+  background-image:
+    radial-gradient(
+      ellipse 70% 300px at 50% 0%,
+      rgba(255, 224, 138, 0.16) 0%,
+      rgba(255, 183, 77, 0.06) 42%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 85% 55% at 85% 20%,
+      rgba(0, 95, 175, 0.24) 0%,
+      transparent 65%
+    ),
+    linear-gradient(
+      180deg,
+      #0a2647 0%,
+      #061b33 42%,
+      #041224 100%
+    );
+  background-attachment: fixed;
+}
+
+.urjasathi-consumer-dark .urjasathi-consumer-header {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 30, 32, 0.62) 0%,
+    rgba(9, 31, 58, 0.76) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 224, 138, 0.22);
+  box-shadow: 0 4px 24px rgba(2, 10, 22, 0.35);
+}
+
+.urjasathi-consumer-dark .bg-surface-card,
+.urjasathi-consumer-dark .bg-light-surface-container-lowest {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.01) 100%
+  );
+  border-color: rgba(212, 227, 255, 0.18);
+  box-shadow: 0 10px 30px rgba(2, 11, 24, 0.28);
+}
+
+.urjasathi-consumer-dark .urjasathi-hero-banner {
+  background: linear-gradient(
+    135deg,
+    rgba(38, 34, 26, 0.62) 0%,
+    rgba(0, 74, 140, 0.76) 46%,
+    rgba(8, 34, 68, 0.88) 100%
+  );
+  border: 1px solid rgba(212, 227, 255, 0.26);
+  border-top-color: rgba(255, 224, 138, 0.52);
+  box-shadow:
+    0 18px 42px rgba(2, 11, 24, 0.45),
+    inset 0 1.5px 0 rgba(255, 224, 138, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.urjasathi-consumer-dark input,
+.urjasathi-consumer-dark textarea,
+.urjasathi-consumer-dark select {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(212, 227, 255, 0.26) !important;
+  color: #f0f5ff !important;
+}
+
+.urjasathi-consumer-dark input::placeholder,
+.urjasathi-consumer-dark textarea::placeholder {
+  color: rgba(184, 202, 228, 0.72) !important;
+}
+
+.urjasathi-consumer-dark input:focus,
+.urjasathi-consumer-dark textarea:focus,
+.urjasathi-consumer-dark select:focus {
+  border-color: rgba(255, 224, 138, 0.72) !important;
+  box-shadow: 0 0 0 3px rgba(255, 224, 138, 0.14) !important;
+}
+
+.urjasathi-consumer-dark .urjasathi-notch-bar-bg {
+  filter: drop-shadow(0 -4px 18px rgba(2, 10, 22, 0.55));
+}
+
+.urjasathi-consumer-dark .urjasathi-hero-cta {
+  background-color: #ffffff;
+  color: #005faf;
+  box-shadow: 0 6px 18px rgba(2, 11, 24, 0.35);
+}
+
+.urjasathi-safety-cta {
+  background-color: #ffffff;
+  color: #b91c1c;
+}
+
+.urjasathi-consumer-dark .urjasathi-ops-sidebar {
+  --color-on-secondary: 240 245 255;
+  --color-light-on-secondary: 240 245 255;
+  --color-outline: 158 182 214;
+  background: linear-gradient(
+    180deg,
+    rgba(7, 25, 48, 0.9) 0%,
+    rgba(4, 16, 32, 0.94) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-right: 1px solid rgba(212, 227, 255, 0.16);
+  color: #f0f5ff;
+}
+
+.urjasathi-consumer-dark .urjasathi-ops-sidebar .border-white\/10 {
+  border-color: rgba(212, 227, 255, 0.14);
+}
+
+.urjasathi-consumer-dark .urjasathi-ops-sidebar [aria-current="page"] {
+  color: #eaf2ff;
+  border-left-color: #ffe08a;
+}
+
+/* Warm-Lamp Glassmorphic Welcome Landing Page (/) */
+.urjasathi-welcome-scrim {
+  background:
+    radial-gradient(
+      ellipse 72% 40% at 50% 0%,
+      rgba(255, 224, 138, 0.16) 0%,
+      rgba(255, 183, 77, 0.06) 44%,
+      transparent 78%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(4, 16, 32, 0.24) 0%,
+      rgba(6, 24, 46, 0.56) 46%,
+      rgba(4, 16, 32, 0.88) 100%
+    );
+}
+
+.urjasathi-welcome-header {
+  background: rgba(6, 24, 46, 0.52);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(212, 227, 255, 0.16);
+}
+
+.urjasathi-welcome-cta {
+  background-color: #ffffff;
+  color: #061b33;
+  box-shadow: 0 6px 20px rgba(2, 11, 24, 0.38);
+}
+
+.urjasathi-welcome-cta:hover {
+  background-color: #eaf2ff;
+}
+
+.urjasathi-welcome-badge {
+  background: rgba(255, 224, 138, 0.12);
+  border: 1px solid rgba(255, 224, 138, 0.38);
+  color: #ffe7a3;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.urjasathi-welcome-dot {
+  background-color: #4ade80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.75);
+}
+
+.urjasathi-portal-card {
+  background: linear-gradient(
+    180deg,
+    rgba(28, 42, 62, 0.54) 0%,
+    rgba(10, 31, 58, 0.62) 48%,
+    rgba(6, 22, 44, 0.72) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 227, 255, 0.2);
+  border-top-color: rgba(255, 224, 138, 0.34);
+  box-shadow:
+    0 18px 42px rgba(2, 10, 22, 0.42),
+    inset 0 1px 0 rgba(255, 224, 138, 0.22);
+  transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease, background 200ms ease;
+}
+
+.urjasathi-portal-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 227, 255, 0.42);
+  border-top-color: rgba(255, 224, 138, 0.75);
+  box-shadow:
+    0 26px 56px rgba(2, 10, 22, 0.58),
+    inset 0 1.5px 0 rgba(255, 224, 138, 0.55);
+}
+
+.urjasathi-portal-icon-consumer {
+  background: rgba(74, 146, 236, 0.2);
+  border: 1px solid rgba(130, 186, 255, 0.38);
+  color: #9ac6ff;
+}
+
+.urjasathi-portal-icon-operator {
+  background: rgba(255, 224, 138, 0.16);
+  border: 1px solid rgba(255, 224, 138, 0.42);
+  color: #ffe08a;
+}
+
+.urjasathi-portal-icon-technician {
+  background: rgba(74, 222, 128, 0.15);
+  border: 1px solid rgba(74, 222, 128, 0.36);
+  color: #86efac;
+}
+
+.urjasathi-portal-chip {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(212, 227, 255, 0.2);
+  color: rgba(218, 232, 255, 0.9);
+}
+
+.urjasathi-welcome-footer {
+  border-top: 1px solid rgba(212, 227, 255, 0.16);
+  background: rgba(4, 16, 32, 0.46);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }

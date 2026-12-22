@@ -208,32 +208,33 @@ export function LocationMap({
         </div>
 
         {/* Footer bar with address, coords, and Google Maps link */}
-        <div className="px-gutter-md py-gutter-sm bg-light-surface-container-lowest border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
-          <div className="flex items-start gap-1.5 min-w-0 flex-1">
+        <div className="px-gutter-md py-gutter-sm bg-light-surface-container-lowest border-t border-light-outline-variant flex flex-col gap-2">
+          <div className="flex items-start gap-1.5 min-w-0">
             <MapPin
               className="w-[15px] h-[15px] text-light-error shrink-0 mt-0.5"
               aria-hidden="true"
             />
-            <div className="min-w-0 flex flex-col">
-              <span className="font-body text-body-sm text-light-on-surface truncate">
-                {resolvingAddress ? "Resolving address..." : label}
-              </span>
-              <span className="font-mono text-[11px] text-light-on-surface-variant tabular-nums">
-                {coordsText}
-                {interactive ? " • Tap or drag pin to adjust" : ""}
-              </span>
-            </div>
+            <span className="font-body text-body-sm text-light-on-surface truncate">
+              {resolvingAddress ? "Resolving address..." : label}
+            </span>
           </div>
 
-          <a
-            href={googleMapsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 min-h-8 px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-label-sm shrink-0 whitespace-nowrap"
-          >
-            <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Open in Google Maps</span>
-          </a>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[11px] text-light-on-surface-variant tabular-nums">
+              {coordsText}
+              {interactive ? " • Tap or drag pin" : ""}
+            </span>
+
+            <a
+              href={googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 min-h-7 px-2.5 py-0.5 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container font-label text-[11px] shrink-0 whitespace-nowrap"
+            >
+              <ExternalLink className="w-3 h-3" aria-hidden="true" />
+              <span>Open in Google Maps</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -243,7 +244,7 @@ export function LocationMap({
           role="dialog"
           aria-modal="true"
           aria-label="Expanded location map"
-          className="fixed inset-0 z-50 flex items-center justify-center p-gutter-md sm:p-gutter-xl bg-light-secondary/60"
+          className="fixed inset-0 z-50 flex items-center justify-center p-gutter-md sm:p-gutter-xl bg-black/65 backdrop-blur-[2px]"
           onClick={(e) => {
             if (e.target === e.currentTarget) setExpanded(false);
           }}

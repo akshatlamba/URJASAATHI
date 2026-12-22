@@ -29,9 +29,9 @@ export default function TechnicianTasksPage() {
 
   return (
     <TechnicianShell>
-      <main className="px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+      <main className="px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
         {/* Crew Header Card */}
-        <section className="rounded-md bg-secondary text-on-secondary p-gutter-lg flex flex-col gap-3">
+        <section className="urjasathi-hero-banner rounded-md bg-primary text-on-primary p-gutter-lg flex flex-col gap-3">
           <div className="flex items-start justify-between gap-2">
             <div>
               <span className="font-mono text-[11px] uppercase tracking-wider opacity-85">
@@ -48,7 +48,7 @@ export default function TechnicianTasksPage() {
               </span>
             ) : null}
           </div>
-          <div className="grid grid-cols-3 gap-2 pt-2 border-t border-on-secondary/20 font-mono text-[11px]">
+          <div className="grid grid-cols-3 gap-2 pt-2 border-t border-on-primary/20 font-mono text-[11px]">
             <div>
               <span className="block opacity-80">Assigned</span>
               <span className="text-title-md font-bold tabular-nums">{activeTasks.length}</span>
@@ -94,7 +94,7 @@ export default function TechnicianTasksPage() {
         {loading ? (
           <CardSkeleton lines={4} />
         ) : (
-          <div className="flex flex-col gap-gutter-sm">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-sm">
             {shown.map((task) => (
               <Link
                 key={task.id}

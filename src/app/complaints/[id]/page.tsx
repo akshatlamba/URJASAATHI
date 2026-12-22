@@ -78,7 +78,7 @@ function PoleEvidencePreview({
             role="dialog"
             aria-modal="true"
             aria-label="Evidence photo preview"
-            className="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-light-secondary/80"
+            className="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-black/75 backdrop-blur-[2px]"
             onClick={(e) => {
               if (e.target === e.currentTarget) setZoomed(false);
             }}
@@ -88,7 +88,7 @@ function PoleEvidencePreview({
                 type="button"
                 onClick={() => setZoomed(false)}
                 aria-label="Close evidence photo preview"
-                className="absolute top-2 right-2 w-9 h-9 rounded-full bg-light-secondary/90 text-light-on-secondary flex items-center justify-center hover:bg-light-error"
+                className="absolute top-2 right-2 w-9 h-9 rounded-full bg-black/75 text-white flex items-center justify-center hover:bg-light-error"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -395,7 +395,7 @@ export default function ComplaintDetailPage() {
                   AI RECOMMENDATION
                 </h2>
                 <span className="px-2 py-0.5 rounded bg-light-surface-container-low border border-light-outline-variant font-mono text-label-sm text-light-on-surface-variant">
-                  Model v2.4
+                  Model v2.5
                 </span>
               </div>
 

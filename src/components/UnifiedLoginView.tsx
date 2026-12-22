@@ -7,13 +7,11 @@ import {
   AlertCircle,
   ArrowLeft,
   CheckCircle2,
+  ChevronDown,
   Eye,
   EyeOff,
-  Headphones,
   Loader2,
-  Shield,
-  UserCheck,
-  Wrench,
+  User as UserIcon,
   Zap,
 } from "lucide-react";
 import { USE_MOCKS } from "@/lib/api";
@@ -26,51 +24,67 @@ import type { Role } from "@/lib/types";
 const SHOW_DEMO_ACCOUNTS =
   USE_MOCKS || process.env.NEXT_PUBLIC_SHOW_DEMO_ACCOUNTS === "true";
 
+type Lang = "en" | "hi";
+
 const ROLE_META: Record<
   Role,
-  { label: string; helper: string; placeholder: string; accent: string; Icon: typeof UserCheck }
+  {
+    label: string;
+    labelHi: string;
+    mobileLabel: string;
+    helper: string;
+    helperHi: string;
+    placeholder: string;
+  }
 > = {
   CONSUMER: {
     label: "Consumer",
+    labelHi: "उपभोक्ता",
+    mobileLabel: "Consumer",
     helper: "Track outages, file complaints, and verify updates.",
+    helperHi: "शिकायत दर्ज करें, स्थिति देखें और अलर्ट पाएं।",
     placeholder: "consumer@demo.urjasathi.in",
-    accent: "bg-primary text-on-primary",
-    Icon: UserCheck,
   },
   OPERATOR: {
     label: "Operator",
+    labelHi: "ऑपरेटर",
+    mobileLabel: "Operator",
     helper: "Command center triage, SLA monitoring, and safety alerts.",
+    helperHi: "शिकायत समीक्षा, SLA निगरानी और सुरक्षा अलर्ट।",
     placeholder: "operator@demo.urjasathi.in",
-    accent: "bg-dark-charcoal text-on-primary",
-    Icon: Headphones,
   },
   TECHNICIAN: {
     label: "Technician",
+    labelHi: "तकनीशियन",
+    mobileLabel: "Tech",
     helper: "Field task dispatch, GPS navigation, and proof of work.",
+    helperHi: "फ़ील्ड कार्य, नेविगेशन और कार्य प्रमाण अपलोड।",
     placeholder: "technician@demo.urjasathi.in",
-    accent: "bg-secondary text-on-secondary",
-    Icon: Wrench,
   },
   ADMIN: {
     label: "Admin",
+    labelHi: "एडमिन",
+    mobileLabel: "Admin",
     helper: "Model calibration, audit logs, and role permissions.",
+    helperHi: "मॉडल, ऑडिट लॉग और उपयोगकर्ता अनुमतियाँ।",
     placeholder: "admin@demo.urjasathi.in",
-    accent: "bg-primary text-on-primary",
-    Icon: Shield,
   },
 };
 
 const ROLE_ORDER: Role[] = ["CONSUMER", "OPERATOR", "TECHNICIAN", "ADMIN"];
 
-function UnifiedLoginInner({ initialRole = "OPERATOR" }: { initialRole?: Role }) {
+function UnifiedLoginInner({ initialRole = "CONSUMER" }: { initialRole?: Role }) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const setSessionUser = useSession((s) => s.setSessionUser);
 
+  const [lang, setLang] = useState<Lang>("en");
   const [role, setRole] = useState<Role>(initialRole);
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
+  const [rememberMe, setRememberMe] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
+  const [demoOpen, setDemoOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [infoMsg, setInfoMsg] = useState<string | null>(null);
@@ -87,8 +101,13 @@ function UnifiedLoginInner({ initialRole = "OPERATOR" }: { initialRole?: Role })
     }
   }, [searchParams]);
 
+  useEffect(() => {
+    if (!infoMsg) return;
+    const t = window.setTimeout(() => setInfoMsg(null), 3500);
+    return () => window.clearTimeout(t);
+  }, [infoMsg]);
+
   const meta = ROLE_META[role];
-  const RoleIcon = meta.Icon;
 
   const handleUseDemo = (demoRole: Role, email: string) => {
     setRole(demoRole);
@@ -133,49 +152,109 @@ function UnifiedLoginInner({ initialRole = "OPERATOR" }: { initialRole?: Role })
   };
 
   return (
-    <div className="min-h-screen bg-surface bg-grid-paper text-on-surface flex flex-col items-center justify-center p-gutter-md sm:p-gutter-lg">
-      <div className="w-full max-w-[460px] flex flex-col gap-gutter-md">
-        <div className="flex items-center justify-between">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 font-label text-label-sm text-on-surface-variant hover:text-on-surface"
+    <div className="urjasathi-login-bg relative min-h-screen w-full overflow-x-hidden flex flex-col justify-between text-on-primary">
+      {/* Desktop & Mobile Warm-Lamp Brick Wall Background */}
+      <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none">
+        {/* Desktop wallpaper */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/login-wall-desktop.png"
+          alt=""
+          className="hidden sm:block w-full h-full object-cover object-top"
+        />
+        {/* Mobile wallpaper */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/login-wall-mobile.png"
+          alt=""
+          className="block sm:hidden w-full h-full object-cover object-top"
+        />
+        {/* Warm tungsten downward lamp cone overlay */}
+        <div className="urjasathi-login-lamp-cone absolute inset-0" />
+      </div>
+
+      {/* Floating Minimal Top Bar */}
+      <header className="relative z-10 w-full px-4 sm:px-6 pt-4 sm:pt-5 flex items-center justify-between gap-3">
+        <Link
+          href="/"
+          className="urjasathi-glass-pill inline-flex items-center gap-1.5 min-h-9 px-3.5 rounded-full text-on-primary font-label text-label-sm hover:opacity-90 transition-opacity whitespace-nowrap"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+          <span className="hidden sm:inline">{lang === "hi" ? "सभी पोर्टल" : "All portals"}</span>
+          <span className="sm:hidden">{lang === "hi" ? "पोर्टल" : "Portals"}</span>
+        </Link>
+
+        <div
+          role="group"
+          aria-label="Language toggle"
+          className="urjasathi-glass-pill inline-flex items-center p-0.5 rounded-full"
+        >
+          <button
+            type="button"
+            aria-pressed={lang === "en"}
+            onClick={() => setLang("en")}
+            className={`px-2.5 py-1 rounded-full font-label text-[11px] font-semibold transition-colors ${
+              lang === "en"
+                ? "bg-surface-card text-primary"
+                : "text-on-primary/80 hover:text-on-primary"
+            }`}
           >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-            <span>All portals</span>
-          </Link>
-          <div className="flex items-center gap-2">
-            <span className="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center">
-              <Zap className="w-4 h-4" aria-hidden="true" />
-            </span>
-            <span className="font-headline text-label-lg font-bold">URJASATHI</span>
-          </div>
+            EN
+          </button>
+          <button
+            type="button"
+            aria-pressed={lang === "hi"}
+            onClick={() => setLang("hi")}
+            className={`px-2.5 py-1 rounded-full font-label text-[11px] font-semibold transition-colors ${
+              lang === "hi"
+                ? "bg-surface-card text-primary"
+                : "text-on-primary/80 hover:text-on-primary"
+            }`}
+          >
+            हिं
+          </button>
         </div>
+      </header>
 
-        <section className="rounded-md border border-outline-variant bg-surface-card p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex flex-col gap-1">
-              <span className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">
-                {meta.label} Sign In
+      {/* Main Centered Frosted Glass Login Card positioned cleanly BELOW Overhead Lamp */}
+      <main className="relative z-10 flex-1 w-full flex flex-col items-center justify-start sm:justify-center px-4 pt-[170px] sm:pt-36 pb-8">
+        <section
+          aria-label="URJASATHI sign in"
+          className="urjasathi-glass-card relative w-full max-w-[358px] sm:max-w-[440px] rounded-[20px] p-5 sm:p-7 overflow-hidden flex flex-col gap-4 sm:gap-5"
+        >
+          {/* Warm lamp reflection sweeping into top 35% of glass */}
+          <div
+            aria-hidden="true"
+            className="urjasathi-glass-top-beam absolute inset-x-0 top-0 h-36 pointer-events-none"
+          />
+
+          {/* Brand Wordmark */}
+          <div className="relative z-10 flex flex-col items-center text-center gap-1.5">
+            <div className="flex items-center gap-2.5">
+              <span className="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shadow-sm">
+                <Zap className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
               </span>
-              <h1 className="font-headline text-headline-lg text-on-surface">
-                Welcome back
+              <h1 className="font-headline text-[22px] sm:text-[24px] font-bold tracking-wide text-on-primary leading-none">
+                URJASATHI
               </h1>
-              <p className="font-body text-body-md text-on-surface-variant">
-                {meta.helper}
-              </p>
             </div>
-            <span className={`w-10 h-10 rounded-md flex items-center justify-center shrink-0 ${meta.accent}`}>
-              <RoleIcon className="w-5 h-5" aria-hidden="true" />
-            </span>
+            <p className="font-body text-[12px] sm:text-[13px] text-on-primary/85">
+              {lang === "hi"
+                ? "आपका बुद्धिमान बिजली शिकायत साथी"
+                : "Your Intelligent Electricity Grievance Companion"}
+            </p>
           </div>
 
+          {/* 4-Role Glass Segmented Pill Tabs */}
           <div
             role="tablist"
             aria-label="Account role"
-            className="grid grid-cols-4 gap-1 p-1 rounded bg-surface-container border border-outline-variant"
+            className="urjasathi-glass-tab-track relative z-10 grid grid-cols-4 gap-0.5 p-1 rounded-full"
           >
             {ROLE_ORDER.map((r) => {
               const active = role === r;
+              const tabText =
+                lang === "hi" ? ROLE_META[r].labelHi : ROLE_META[r].label;
               return (
                 <button
                   key={r}
@@ -186,41 +265,37 @@ function UnifiedLoginInner({ initialRole = "OPERATOR" }: { initialRole?: Role })
                     setRole(r);
                     setErrorMsg(null);
                   }}
-                  className={`min-h-8 px-1 rounded-sm font-label text-[12px] transition-colors ${
+                  className={`min-h-8 px-1 rounded-full font-label text-[11px] sm:text-[12px] whitespace-nowrap transition-colors ${
                     active
-                      ? "bg-surface-card text-primary font-semibold border border-outline-variant"
-                      : "text-on-surface-variant hover:text-on-surface"
+                      ? "bg-surface-card text-primary font-semibold shadow-sm"
+                      : "text-on-primary/85 hover:text-on-primary font-medium"
                   }`}
                 >
-                  {ROLE_META[r].label}
+                  {tabText}
                 </button>
               );
             })}
           </div>
 
+          {/* Error Alert (only shown on real auth errors) */}
           {errorMsg ? (
             <div
               role="alert"
-              className="rounded border border-error bg-error-container px-gutter-md py-gutter-sm flex items-center gap-2 text-on-error-container"
+              className="relative z-10 rounded-xl border border-error bg-error-container px-3.5 py-2.5 flex items-center gap-2 text-on-error-container"
             >
               <AlertCircle className="w-4 h-4 text-error shrink-0" aria-hidden="true" />
-              <span className="font-label text-label-sm">{errorMsg}</span>
+              <span className="font-label text-[12px]">{errorMsg}</span>
             </div>
           ) : null}
 
-          {infoMsg ? (
-            <div
-              role="status"
-              className="rounded border border-success bg-success-container px-gutter-md py-gutter-sm flex items-center gap-2 text-on-success-container"
-            >
-              <CheckCircle2 className="w-4 h-4 text-success shrink-0" aria-hidden="true" />
-              <span className="font-label text-label-sm">{infoMsg}</span>
-            </div>
-          ) : null}
-
-          <form onSubmit={(e) => void handleSubmit(e)} className="flex flex-col gap-gutter-md" noValidate>
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="login-identifier" className="font-label text-label-sm text-on-surface">
+          {/* Form */}
+          <form
+            onSubmit={(e) => void handleSubmit(e)}
+            className="relative z-10 flex flex-col gap-3.5"
+            noValidate
+          >
+            <div className="relative">
+              <label htmlFor="login-identifier" className="sr-only">
                 Email or Consumer Number
               </label>
               <input
@@ -229,86 +304,142 @@ function UnifiedLoginInner({ initialRole = "OPERATOR" }: { initialRole?: Role })
                 autoComplete="username"
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
-                placeholder={meta.placeholder}
-                className="w-full min-h-11 px-3 py-2 rounded border border-outline-variant bg-surface-card text-on-surface font-mono text-mono-md placeholder:text-outline focus:border-primary"
+                placeholder={
+                  lang === "hi"
+                    ? "ईमेल या उपभोक्ता संख्या"
+                    : "Email or Consumer Number"
+                }
+                className="urjasathi-glass-input w-full h-11 sm:h-12 pl-4 pr-11 rounded-full font-body text-[13px] sm:text-[14px]"
+              />
+              <UserIcon
+                className="w-4 h-4 text-on-primary/85 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"
+                aria-hidden="true"
               />
             </div>
 
-            <div className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-between">
-                <label htmlFor="login-password" className="font-label text-label-sm text-on-surface">
-                  Password
-                </label>
-                <Link
-                  href="/account-recovery"
-                  className="font-label text-label-sm text-primary hover:underline"
-                >
-                  Forgot password?
-                </Link>
-              </div>
-              <div className="relative">
+            <div className="relative">
+              <label htmlFor="login-password" className="sr-only">
+                Password
+              </label>
+              <input
+                id="login-password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder={lang === "hi" ? "पासवर्ड" : "Password"}
+                className="urjasathi-glass-input w-full h-11 sm:h-12 pl-4 pr-11 rounded-full font-body text-[13px] sm:text-[14px]"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center text-on-primary/85 hover:text-on-primary"
+              >
+                {showPassword ? (
+                  <EyeOff className="w-4 h-4" aria-hidden="true" />
+                ) : (
+                  <Eye className="w-4 h-4" aria-hidden="true" />
+                )}
+              </button>
+            </div>
+
+            <div className="flex items-center justify-between px-1 text-[12px]">
+              <label className="inline-flex items-center gap-2 cursor-pointer text-on-primary/90">
                 <input
-                  id="login-password"
-                  type={showPassword ? "text" : "password"}
-                  autoComplete="current-password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter password"
-                  className="w-full min-h-11 pl-3 pr-11 py-2 rounded border border-outline-variant bg-surface-card text-on-surface font-mono text-mono-md placeholder:text-outline focus:border-primary"
+                  type="checkbox"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                  className="w-3.5 h-3.5 rounded-sm border-on-primary/50 bg-transparent text-primary focus:ring-primary"
                 />
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((v) => !v)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface"
-                >
-                  {showPassword ? (
-                    <EyeOff className="w-4 h-4" aria-hidden="true" />
-                  ) : (
-                    <Eye className="w-4 h-4" aria-hidden="true" />
-                  )}
-                </button>
-              </div>
+                <span>{lang === "hi" ? "याद रखें" : "Remember me"}</span>
+              </label>
+              <Link
+                href="/account-recovery"
+                className="underline text-on-primary/90 hover:text-on-primary"
+              >
+                {lang === "hi" ? "पासवर्ड भूल गए?" : "Forgot password?"}
+              </Link>
             </div>
 
             <button
               type="submit"
               disabled={submitting}
-              className="w-full min-h-11 rounded bg-primary text-on-primary font-label text-label-lg font-semibold hover:opacity-90 disabled:opacity-60 inline-flex items-center justify-center gap-2"
+              className="w-full h-11 sm:h-12 rounded-full bg-surface-card text-primary font-label text-[14px] sm:text-[15px] font-semibold shadow-md hover:opacity-95 active:scale-[0.99] disabled:opacity-60 inline-flex items-center justify-center gap-2 transition-all"
             >
-              {submitting ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : null}
-              <span>{submitting ? "Signing in..." : `Sign in as ${meta.label}`}</span>
+              {submitting ? (
+                <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+              ) : null}
+              <span>
+                {submitting
+                  ? lang === "hi"
+                    ? "साइन इन हो रहा है..."
+                    : "Signing in..."
+                  : lang === "hi"
+                    ? `${meta.labelHi} के रूप में साइन इन करें`
+                    : `Sign in as ${meta.label}`}
+              </span>
             </button>
           </form>
 
+          {/* Demo Accounts (expanded on Desktop sm+, collapsible pill on Mobile) */}
           {SHOW_DEMO_ACCOUNTS ? (
-            <div className="flex flex-col gap-2 pt-2 border-t border-outline-variant">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-on-surface-variant">
-                  Demo Accounts
+            <div className="relative z-10 pt-2 border-t border-on-primary/15 flex flex-col gap-2">
+              {/* Mobile toggle */}
+              <button
+                type="button"
+                aria-expanded={demoOpen}
+                onClick={() => setDemoOpen((v) => !v)}
+                className="sm:hidden urjasathi-glass-demo-row w-full h-10 px-4 rounded-full inline-flex items-center justify-center gap-1.5 font-label text-[12px] text-on-primary/90"
+              >
+                <span>
+                  {demoOpen ? "Hide demo accounts" : "Show demo accounts"}
                 </span>
-                <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-primary-container text-on-primary-container">
-                  password: demo123
+                <ChevronDown
+                  className={`w-3.5 h-3.5 transition-transform ${
+                    demoOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {/* Desktop label */}
+              <div className="hidden sm:flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="font-label text-[12px] font-medium text-on-primary">
+                    Demo accounts
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-on-primary/15 font-mono text-[10px] uppercase tracking-wider text-on-primary">
+                    DEMO ONLY
+                  </span>
+                </div>
+                <span className="font-mono text-[10px] text-on-primary/75">
+                  pass: demo123
                 </span>
               </div>
-              <div className="flex flex-col gap-1.5">
+
+              <div
+                className={`${
+                  demoOpen ? "flex" : "hidden"
+                } sm:flex flex-col gap-1.5`}
+              >
                 {DEMO_USERS.map((demo) => (
                   <div
                     key={demo.id}
-                    className="flex items-center justify-between gap-2 px-3 py-2 rounded border border-outline-variant bg-surface"
+                    className="urjasathi-glass-demo-row flex items-center justify-between gap-2 px-3 py-1.5 rounded-full"
                   >
-                    <div className="min-w-0">
-                      <span className="font-label text-label-sm text-on-surface block truncate">
-                        {ROLE_META[demo.role].label} • {demo.name}
+                    <div className="min-w-0 flex items-center gap-2">
+                      <span className="font-label text-[11px] font-semibold text-on-primary w-[66px] shrink-0">
+                        {ROLE_META[demo.role].mobileLabel}
                       </span>
-                      <span className="font-mono text-[11px] text-on-surface-variant block truncate">
+                      <span className="font-mono text-[10px] sm:text-[11px] text-on-primary/80 truncate">
                         {demo.email}
                       </span>
                     </div>
                     <button
                       type="button"
                       onClick={() => handleUseDemo(demo.role, demo.email)}
-                      className="min-h-8 px-3 rounded border border-outline-variant bg-surface-card text-on-surface hover:bg-primary hover:text-on-primary hover:border-primary font-label text-label-sm shrink-0"
+                      className="min-h-6 px-2.5 rounded-full bg-on-primary/20 hover:bg-surface-card hover:text-primary text-on-primary font-label text-[11px] font-semibold shrink-0 transition-colors"
                     >
                       Use
                     </button>
@@ -318,7 +449,25 @@ function UnifiedLoginInner({ initialRole = "OPERATOR" }: { initialRole?: Role })
             </div>
           ) : null}
         </section>
-      </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="relative z-10 w-full px-4 pb-5 pt-2 text-center">
+        <p className="font-mono text-[10px] sm:text-[11px] text-on-primary/70 tracking-wide">
+          URJASATHI · Unified Power Operations · Illustrative prototype
+        </p>
+      </footer>
+
+      {/* Subtle Floating Signed-Out Toast (never pushes the card over the lamp) */}
+      {infoMsg ? (
+        <div
+          role="status"
+          className="urjasathi-glass-pill fixed bottom-5 right-5 z-40 px-4 py-2 rounded-full inline-flex items-center gap-2 text-on-primary shadow-lg"
+        >
+          <CheckCircle2 className="w-4 h-4 text-success shrink-0" aria-hidden="true" />
+          <span className="font-label text-[12px] font-medium">{infoMsg}</span>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -327,7 +476,7 @@ export function UnifiedLoginView({ initialRole }: { initialRole?: Role }) {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen flex items-center justify-center font-mono text-label-sm text-on-surface-variant">
+        <div className="urjasathi-login-bg min-h-screen flex items-center justify-center font-mono text-label-sm text-on-primary/80">
           Loading sign-in desk...
         </div>
       }

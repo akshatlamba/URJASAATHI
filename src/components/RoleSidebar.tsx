@@ -86,7 +86,7 @@ export function RoleSidebar({
     <aside
       aria-label="Sidebar navigation"
       data-expanded={expanded ? "true" : "false"}
-      className={`hidden md:flex shrink-0 bg-light-secondary text-light-on-secondary flex-col justify-between border-r border-light-secondary sticky top-0 h-screen ${
+      className={`urjasathi-ops-sidebar hidden md:flex shrink-0 bg-light-secondary text-light-on-secondary flex-col justify-between border-r border-light-secondary sticky top-0 h-screen ${
         expanded ? "w-[240px]" : "w-[56px]"
       } ${
         sidebarReady

@@ -20,7 +20,7 @@ export default function ConsumerInterruptionsPage() {
 
   return (
     <ConsumerShell title="Interruption Calendar">
-      <main className="px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+      <main className="px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
         <div className="flex items-center justify-between gap-2">
           <div>
             <h1 className="font-headline text-headline-lg text-on-surface">December 2026</h1>
@@ -40,7 +40,7 @@ export default function ConsumerInterruptionsPage() {
         {loading ? (
           <CardSkeleton lines={4} />
         ) : (
-          <div className="flex flex-col gap-gutter-sm">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
             {items.map((item) => {
               const done = item.status === "COMPLETED";
               return (

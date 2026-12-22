@@ -81,7 +81,7 @@ export default function MyComplaintsPage() {
 
   return (
     <ConsumerShell lang={lang} onLangChange={setLang}>
-      <main className="flex-1 px-gutter-lg py-gutter-xl flex flex-col gap-gutter-lg">
+      <main className="flex-1 px-gutter-md lg:px-gutter-lg py-gutter-lg lg:py-gutter-xl flex flex-col gap-gutter-lg">
         <div className="flex items-start justify-between gap-gutter-sm">
           <div className="flex flex-col gap-gutter-xs">
             <span className="font-label text-label-sm uppercase text-light-on-surface-variant">
@@ -116,7 +116,7 @@ export default function MyComplaintsPage() {
             description={t.emptyDesc}
           />
         ) : (
-          <div className="flex flex-col gap-gutter-md">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
             {myComplaints.map((c) => (
               <article
                 key={c.id}

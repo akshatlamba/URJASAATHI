@@ -28,18 +28,20 @@ export function SafetyBanner({
     return (
       <div
         role="alert"
-        className={`sticky top-0 z-40 bg-light-error text-light-on-error px-gutter-xl py-gutter-sm border-b border-light-on-error-container ${pulseClass}`}
+        className={`relative lg:sticky lg:top-0 z-40 bg-light-error text-light-on-error px-gutter-md lg:px-gutter-xl py-2 lg:py-gutter-sm border-b border-light-on-error-container ${pulseClass}`}
       >
-        <div className="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
-          <div className="flex items-center gap-gutter-sm">
-            <AlertTriangle className="w-4 h-4 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-            <span className="font-label text-label-sm uppercase">{title}</span>
-            <span className="font-body text-body-sm">{message}</span>
+        <div className="max-w-[1600px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-gutter-md">
+          <div className="flex items-start sm:items-center gap-2 min-w-0">
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 sm:mt-0" strokeWidth={1.75} aria-hidden="true" />
+            <p className="font-body text-body-sm leading-snug">
+              <span className="font-label text-label-sm uppercase mr-1.5">{title}</span>
+              <span>{message}</span>
+            </p>
           </div>
           {actionLabel && actionHref ? (
             <Link
               href={actionHref}
-              className="inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded bg-light-surface-container-lowest text-light-error font-label text-label-sm uppercase hover:opacity-90 whitespace-nowrap"
+              className="urjasathi-safety-cta self-start sm:self-auto inline-flex items-center gap-gutter-xs px-gutter-md py-1 rounded font-label text-label-sm uppercase hover:opacity-90 whitespace-nowrap shrink-0"
             >
               <span>{actionLabel}</span>
             </Link>
@@ -71,7 +73,7 @@ export function SafetyBanner({
           actionHref ? (
             <Link
               href={actionHref}
-              className="inline-flex items-center justify-center gap-gutter-sm min-h-9 px-gutter-md py-1.5 rounded bg-light-surface-container-lowest text-light-error hover:opacity-90 font-label text-label-sm uppercase whitespace-nowrap"
+              className="urjasathi-safety-cta inline-flex items-center justify-center gap-gutter-sm min-h-9 px-gutter-md py-1.5 rounded hover:opacity-90 font-label text-label-sm uppercase whitespace-nowrap"
             >
               <span>{actionLabel}</span>
             </Link>
@@ -79,7 +81,7 @@ export function SafetyBanner({
             <button
               type="button"
               onClick={onAction}
-              className="inline-flex items-center justify-center gap-gutter-sm min-h-9 px-gutter-md py-1.5 rounded bg-light-surface-container-lowest text-light-error hover:opacity-90 font-label text-label-sm uppercase whitespace-nowrap"
+              className="urjasathi-safety-cta inline-flex items-center justify-center gap-gutter-sm min-h-9 px-gutter-md py-1.5 rounded hover:opacity-90 font-label text-label-sm uppercase whitespace-nowrap"
             >
               <span>{actionLabel}</span>
             </button>

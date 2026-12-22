@@ -12,7 +12,7 @@ export default function TechnicianProfilePage() {
 
   return (
     <TechnicianShell title="Technician Profile">
-      <main className="px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+      <main className="px-gutter-md lg:px-gutter-lg py-gutter-lg max-w-4xl w-full mx-auto flex flex-col gap-gutter-lg">
         <section className="rounded-md border border-outline-variant bg-surface-card p-gutter-lg flex items-center gap-4">
           <div className="w-14 h-14 rounded-full bg-secondary text-on-secondary font-headline text-headline-md font-bold flex items-center justify-center shrink-0">
             RK

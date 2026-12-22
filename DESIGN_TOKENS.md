@@ -1,34 +1,35 @@
 # URJASATHI Unified Design Tokens
 
-Source of truth: `stitch_urjasathi_unified_design_system.zip` (27 screens across Auth, Consumer, Operator, and Field Technician).
+**Single Color System (Consumer Electric Blue Light)** applied consistently across **Auth, Consumer Portal, Operator Command Center, Field Technician App, and Admin Governance**.
 
-## Color System (CSS Variables in `src/app/globals.css` as RGB triplets)
+## Color System (`src/app/globals.css` CSS Variables as RGB triplets)
 
-### Brand & Semantic Accents
-| Token | Light | Dark | Usage |
+### Brand & Surface Palette (Light Default)
+| Token | Hex | RGB Triplet | Usage |
 | --- | --- | --- | --- |
-| Primary (`electric-blue`) | `#005FAF` (`0 95 175`) | `#4A92EC` (`74 146 236`) | Primary actions, active links, focus, links |
-| Primary Container | `#D4E3FF` (`212 227 255`) | `#004786` (`0 71 134`) | Active pills, selected states |
-| Secondary (`deep-burgundy`) | `#7C193F` (`124 25 63`) | `#E1698E` (`225 105 142`) | Brand accent, badges, technician/secondary highlights |
-| Secondary Container | `#FFECEF` (`255 236 239`) | `#65022E` (`101 2 46`) | Secondary tinted containers |
-| Success | `#006D30` (`0 109 48`) | `#006D30` | Normal / Resolved / Verified |
-| Success Container | `#C5FFCA` (`197 255 202`) | — | Resolved banner background |
-| Warning | `#904D00` (`144 77 0`) | `#904D00` | SLA warning / Needs review |
-| Warning Container | `#FFDCC3` (`255 220 195`) | — | Warning chip background |
-| Error / Safety | `#BA1A1A` (`186 26 26`) | `#BA1A1A` | Safety alerts, urgent hazards, SLA breach |
-| Error Container | `#FFDAD6` (`255 218 214`) | — | Error banner background |
+| Primary (`electric-blue`) | `#005FAF` | `0 95 175` | Primary buttons, active navigation, key links, focus rings |
+| Primary Container | `#D4E3FF` | `212 227 255` | Active pill highlights, soft blue chips |
+| On Primary Container | `#001C3A` | `0 28 58` | Text/icons inside soft blue containers |
+| Secondary (Deep Utility Blue) | `#123E72` | `18 62 114` | Supporting brand accents, technician/action headers (no burgundy/red!) |
+| Secondary Container (Ice Blue) | `#E3EEFC` | `227 238 252` | Supporting tinted containers |
+| On Secondary Container | `#0C294D` | `12 41 77` | Text/icons inside ice blue containers |
+| Surface | `#FDFBFF` | `253 251 255` | Page background |
+| Surface Card | `#FFFFFF` | `255 255 255` | Cards, panels, modals, bars |
+| Surface Container | `#EFF0F9` | `239 240 249` | Subtle inputs, headers, muted fills |
+| Surface Container High | `#E1E2EB` | `225 226 235` | Hover states, chart tracks |
+| On Surface | `#191C22` | `25 28 34` | Primary text |
+| On Surface Variant | `#44474E` | `68 71 78` | Secondary labels and captions |
+| Outline | `#74777E` | `116 119 126` | Strong dividers/icons |
+| Outline Variant | `#C4C6CE` | `196 198 206` | Hairline borders |
 
-### Surfaces & Typography
-| Token | Light (Consumer, Tech, Auth) | Dark (Operator & Admin) |
+### Semantic Status Colors (Reserved Strictly for Meaning)
+| Token | Hex | Usage |
 | --- | --- | --- |
-| Surface | `#FDFBFF` (`253 251 255`) | `#171A20` (`23 26 32`) |
-| Surface Container Lowest | `#FFFFFF` (`255 255 255`) | `#222831` (`34 40 49`) |
-| Surface Container Low | `#EFF0F9` (`239 240 249`) | `#222831` (`34 40 49`) |
-| Surface Container High | `#E1E2EB` (`225 226 235`) | `#2D3037` (`45 48 55`) |
-| On Surface | `#191C22` (`25 28 34`) | `#EFF0F9` (`239 240 249`) |
-| On Surface Variant | `#44474E` (`68 71 78`) | `#C4C6CE` (`196 198 206`) |
-| Outline | `#74777E` (`116 119 126`) | `#8E9098` (`142 144 152`) |
-| Outline Variant | `#C4C6CE` (`196 198 206`) | `#44474E` (`68 71 78`) |
+| Success | `#006D30` | Normal / Resolved / Verified states only |
+| Warning | `#904D00` | SLA risk warnings & Needs Review chips only |
+| Error | `#BA1A1A` | Safety hazard alerts, urgent breaches & destructive Sign Out / Remove actions only |
+
+*(An optional dark mode toggle in the Operator/Admin header switches to cool charcoal/blue tokens — zero pink/burgundy.)*
 
 ## Typography (`next/font/google`)
 - **Display / Headline / Title / Body / Label:** `Inter` (`--font-inter`) + `Noto Sans Devanagari` fallback

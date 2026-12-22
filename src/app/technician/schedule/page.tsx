@@ -19,7 +19,7 @@ export default function TechnicianSchedulePage() {
 
   return (
     <TechnicianShell title="Shift Schedule">
-      <main className="px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+      <main className="px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md">
         <div>
           <h1 className="font-headline text-headline-lg text-on-surface">
             Maintenance Schedule
@@ -32,7 +32,7 @@ export default function TechnicianSchedulePage() {
         {loading ? (
           <CardSkeleton lines={4} />
         ) : (
-          <div className="flex flex-col gap-2">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-sm">
             {items.map((item) => (
               <article
                 key={item.id}

@@ -77,7 +77,7 @@ export function RoleNavDrawer({
   return (
     <div className="fixed inset-0 z-50 md:hidden flex">
       <div
-        className="fixed inset-0 bg-light-secondary/50"
+        className="fixed inset-0 bg-black/60 backdrop-blur-[2px]"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -86,7 +86,7 @@ export function RoleNavDrawer({
         role="dialog"
         aria-modal="true"
         aria-label="Mobile navigation"
-        className="relative w-72 max-w-[82vw] bg-light-secondary text-light-on-secondary flex flex-col justify-between p-gutter-md shadow-lg"
+        className="urjasathi-ops-sidebar relative w-72 max-w-[82vw] bg-light-secondary text-light-on-secondary flex flex-col justify-between p-gutter-md shadow-lg"
       >
         <div className="flex flex-col gap-gutter-lg overflow-y-auto">
           <div className="flex items-center justify-between">

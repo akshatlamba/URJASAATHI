@@ -29,15 +29,15 @@ export interface ThemeTokens {
 
 export function useResolvedChartTokens(): ThemeTokens {
   const [tokens, setTokens] = useState<ThemeTokens>({
-    inkNavy: "rgb(239, 240, 249)",
-    electricAmber: "rgb(74, 146, 236)",
+    inkNavy: "rgb(25, 28, 34)",
+    electricAmber: "rgb(0, 95, 175)",
     safetyRed: "rgb(186, 26, 26)",
     normalGreen: "rgb(0, 109, 48)",
-    outline: "rgb(142, 144, 152)",
-    hairline: "rgb(68, 71, 78)",
-    surface: "rgb(34, 40, 49)",
-    mutedInk: "rgb(196, 198, 206)",
-    track: "rgb(45, 48, 55)",
+    outline: "rgb(116, 119, 126)",
+    hairline: "rgb(196, 198, 206)",
+    surface: "rgb(255, 255, 255)",
+    mutedInk: "rgb(68, 71, 78)",
+    track: "rgb(239, 240, 249)",
   });
 
   useEffect(() => {
@@ -51,15 +51,15 @@ export function useResolvedChartTokens(): ThemeTokens {
       };
 
       setTokens({
-        inkNavy: readRgb("--color-ink-navy", "rgb(239, 240, 249)"),
-        electricAmber: readRgb("--color-electric-amber", "rgb(74, 146, 236)"),
+        inkNavy: readRgb("--color-ink-navy", "rgb(25, 28, 34)"),
+        electricAmber: readRgb("--color-electric-amber", "rgb(0, 95, 175)"),
         safetyRed: readRgb("--color-safety-red", "rgb(186, 26, 26)"),
         normalGreen: readRgb("--color-normal-green", "rgb(0, 109, 48)"),
-        outline: readRgb("--color-outline", "rgb(142, 144, 152)"),
-        hairline: readRgb("--color-hairline-border", "rgb(68, 71, 78)"),
-        surface: readRgb("--color-surface-card", "rgb(34, 40, 49)"),
-        mutedInk: readRgb("--color-on-surface-variant", "rgb(196, 198, 206)"),
-        track: readRgb("--color-chart-track", "rgb(45, 48, 55)"),
+        outline: readRgb("--color-outline", "rgb(116, 119, 126)"),
+        hairline: readRgb("--color-hairline-border", "rgb(196, 198, 206)"),
+        surface: readRgb("--color-surface-card", "rgb(255, 255, 255)"),
+        mutedInk: readRgb("--color-on-surface-variant", "rgb(68, 71, 78)"),
+        track: readRgb("--color-chart-track", "rgb(239, 240, 249)"),
       });
     };
 

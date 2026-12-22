@@ -44,11 +44,12 @@ export function AppShell({
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [signOutConfirmOpen, setSignOutConfirmOpen] = useState(false);
   const [pulseSafety, setPulseSafety] = useState(false);
+  // Default to warm-lamp dark glassmorphic theme matching /login and Consumer
   const [darkTheme, setDarkTheme] = useState(true);
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem("urjasathi_ops_theme");
+      const saved = window.localStorage.getItem("urjasathi_ops_theme_v3");
       if (saved === "light") setDarkTheme(false);
     } catch {
       // ignore storage errors
@@ -59,7 +60,7 @@ export function AppShell({
     setDarkTheme((prev) => {
       const next = !prev;
       try {
-        window.localStorage.setItem("urjasathi_ops_theme", next ? "dark" : "light");
+        window.localStorage.setItem("urjasathi_ops_theme_v3", next ? "dark" : "light");
       } catch {
         // ignore storage errors
       }
@@ -102,8 +103,8 @@ export function AppShell({
 
   return (
     <div
-      className={`min-h-screen flex flex-col bg-surface text-on-surface ${
-        darkTheme ? "dark" : ""
+      className={`min-h-screen flex flex-col text-on-surface transition-colors duration-200 ${
+        darkTheme ? "dark urjasathi-consumer-dark" : "bg-surface"
       }`}
     >
       {topStrip}
@@ -129,22 +130,22 @@ export function AppShell({
 
         <div className="flex-1 flex flex-col min-w-0">
           <header
-            className={`bg-light-surface/85 backdrop-blur-md border-b border-light-outline-variant px-gutter-lg lg:px-gutter-xl ${
-              headerBottom ? "pt-gutter-md pb-0" : "py-gutter-md"
-            } sticky ${topStrip ? "top-[37px]" : "top-0"} z-30 flex flex-col gap-gutter-md`}
+            className={`urjasathi-consumer-header bg-light-surface/85 backdrop-blur-md border-b border-light-outline-variant px-gutter-md lg:px-gutter-xl ${
+              headerBottom ? "pt-gutter-sm lg:pt-gutter-md pb-0" : "py-gutter-sm lg:py-gutter-md"
+            } sticky ${topStrip ? "top-0 lg:top-[37px]" : "top-0"} z-30 flex flex-col gap-gutter-sm lg:gap-gutter-md`}
           >
-            <div className="flex flex-wrap items-center justify-between gap-gutter-md">
-              <div className="flex flex-wrap items-center gap-gutter-md">
+            <div className="flex flex-wrap items-center justify-between gap-gutter-sm lg:gap-gutter-md">
+              <div className="flex flex-wrap items-center gap-gutter-sm lg:gap-gutter-md min-w-0">
                 <button
                   type="button"
                   aria-label="Open navigation menu"
                   onClick={() => setMobileMenuOpen(true)}
-                  className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface"
+                  className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface shrink-0"
                 >
                   <Menu className="w-4 h-4" aria-hidden="true" />
                 </button>
                 {headerLeft}
-                <h1 className="font-headline text-headline-lg uppercase text-light-on-surface">
+                <h1 className="font-headline text-title-md sm:text-headline-md lg:text-headline-lg uppercase text-light-on-surface truncate">
                   {title}
                 </h1>
                 {titleBadge}
@@ -224,7 +225,7 @@ export function AppShell({
           </header>
 
           <main
-            className={`flex-1 p-gutter-lg lg:p-gutter-xl ${contentMaxWidthClass} w-full mx-auto flex flex-col gap-gutter-xl`}
+            className={`flex-1 p-gutter-md lg:p-gutter-xl ${contentMaxWidthClass} w-full mx-auto flex flex-col gap-gutter-lg lg:gap-gutter-xl min-w-0`}
           >
             {children}
           </main>

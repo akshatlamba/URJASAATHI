@@ -21,7 +21,7 @@ export default function ConsumerOutageMapPage() {
 
   return (
     <ConsumerShell title="Live Outage Map">
-      <main className="px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+      <main className="px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
         <div className="flex items-center justify-between gap-2">
           <div>
             <h1 className="font-headline text-headline-lg text-on-surface">
@@ -43,16 +43,18 @@ export default function ConsumerOutageMapPage() {
         {loading ? (
           <CardSkeleton lines={5} />
         ) : (
-          <>
-            <OutageZoneMap zones={zones} heightClass="h-80" />
-            <div className="flex flex-col gap-2">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <div className="lg:col-span-8">
+              <OutageZoneMap zones={zones} heightClass="h-80 lg:h-[520px]" />
+            </div>
+            <div className="lg:col-span-4 flex flex-col gap-2.5">
               {zones.map((z) => (
                 <article
                   key={z.id}
                   className="rounded-md border border-outline-variant bg-surface-card p-gutter-md flex items-start justify-between gap-3"
                 >
                   <div className="min-w-0">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 flex-wrap">
                       <span
                         className={`px-2 py-0.5 rounded-full font-mono text-[10px] uppercase font-semibold ${
                           z.status === "SAFETY_ALERT"
@@ -88,7 +90,7 @@ export default function ConsumerOutageMapPage() {
                 </article>
               ))}
             </div>
-          </>
+          </div>
         )}
       </main>
     </ConsumerShell>

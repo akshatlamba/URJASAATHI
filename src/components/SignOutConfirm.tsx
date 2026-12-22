@@ -49,7 +49,7 @@ export function SignOutConfirmModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg">
       <div
-        className="fixed inset-0 bg-light-secondary/50"
+        className="fixed inset-0 bg-black/60 backdrop-blur-[2px]"
         onClick={onClose}
         aria-hidden="true"
       />
@@ -87,7 +87,7 @@ export function SignOutConfirmModal({
             type="button"
             disabled={busy}
             onClick={() => void handleConfirm()}
-            className="min-h-9 px-gutter-md py-1.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm hover:opacity-95 disabled:opacity-60"
+            className="min-h-9 px-gutter-md py-1.5 rounded bg-primary text-on-primary font-label text-label-sm hover:opacity-90 disabled:opacity-60"
           >
             {busy ? "Signing out..." : "Sign out"}
           </button>

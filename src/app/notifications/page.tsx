@@ -19,7 +19,7 @@ export default function ConsumerNotificationsPage() {
 
   return (
     <ConsumerShell title="Notifications">
-      <main className="px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+      <main className="px-gutter-md lg:px-gutter-lg py-gutter-lg max-w-3xl flex flex-col gap-gutter-md">
         <div>
           <h1 className="font-headline text-headline-lg text-on-surface">
             Outage &amp; Service Alerts

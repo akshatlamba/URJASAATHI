@@ -608,19 +608,22 @@ export default function FileComplaintPage() {
         onSubmit={(e) => void handleSubmit(e)}
         className="flex-1 flex flex-col"
       >
-        <main className="flex-1 px-gutter-lg py-gutter-xl pb-28 flex flex-col gap-gutter-xl">
-          {/* Editorial Serif Heading */}
+        <main className="flex-1 px-gutter-md lg:px-gutter-lg py-gutter-lg lg:py-gutter-xl pb-28 lg:pb-12 flex flex-col gap-gutter-lg">
+          {/* Editorial Heading */}
           <section className="flex flex-col gap-gutter-xs">
             <span className="font-label text-label-sm uppercase text-light-on-surface-variant">
               {t.eyebrow}
             </span>
-            <h1 className="font-serif-editorial text-[30px] leading-tight font-medium text-light-on-surface text-balance">
+            <h1 className="font-serif-editorial text-[28px] lg:text-[32px] leading-tight font-medium text-light-on-surface text-balance">
               {t.title}
             </h1>
-            <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
+            <p className="font-body text-body-md text-light-on-surface-variant text-pretty max-w-2xl">
               {t.subtitle}
             </p>
           </section>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
 
           {/* Consumer Account Number */}
           <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
@@ -815,7 +818,7 @@ export default function FileComplaintPage() {
                   </button>
 
                   {photo.uploading ? (
-                    <div className="absolute inset-0 bg-light-secondary/50 flex items-center justify-center">
+                    <div className="absolute inset-0 bg-black/55 flex items-center justify-center">
                       <Loader2 className="w-5 h-5 text-light-on-secondary animate-spin" aria-label="Uploading" />
                     </div>
                   ) : null}
@@ -824,7 +827,7 @@ export default function FileComplaintPage() {
                     type="button"
                     onClick={() => handleRemovePhoto(photo.id)}
                     aria-label={`Remove ${photo.name}`}
-                    className="absolute top-1 right-1 w-6 h-6 rounded-full bg-light-secondary/90 text-light-on-secondary flex items-center justify-center hover:bg-light-error transition-colors"
+                    className="absolute top-1 right-1 w-6 h-6 rounded-full bg-black/75 text-white flex items-center justify-center hover:bg-light-error transition-colors"
                   >
                     <X className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
@@ -868,7 +871,9 @@ export default function FileComplaintPage() {
               </p>
             ) : null}
           </section>
+          </div>
 
+          <div className="lg:col-span-5 flex flex-col gap-gutter-lg lg:sticky lg:top-20">
           {/* Current Location + High-Resolution Interactive Map */}
           <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
             <div className="flex items-center justify-between gap-gutter-sm flex-wrap">
@@ -1090,10 +1095,24 @@ export default function FileComplaintPage() {
               </Link>
             </div>
           ) : null}
+
+          {/* Laptop/Desktop inline Submit CTA */}
+          <button
+            type="submit"
+            disabled={submitting}
+            className="hidden lg:inline-flex w-full items-center justify-center gap-gutter-sm min-h-12 px-gutter-xl py-gutter-md rounded bg-light-primary text-light-on-primary hover:opacity-90 disabled:opacity-60 transition-opacity duration-state-change font-semibold"
+          >
+            <Send className="w-[18px] h-[18px]" aria-hidden="true" />
+            <span className="font-label text-label-lg">
+              {submitting ? t.submitting : t.submitCta}
+            </span>
+          </button>
+          </div>
+          </div>
         </main>
 
-        {/* Sticky Bottom Primary CTA */}
-        <footer className="sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-lg py-gutter-md">
+        {/* Sticky Bottom Primary CTA (mobile & tablet) */}
+        <footer className="lg:hidden sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-lg py-gutter-md">
           <button
             type="submit"
             disabled={submitting}
@@ -1113,7 +1132,7 @@ export default function FileComplaintPage() {
           role="dialog"
           aria-modal="true"
           aria-label="Site photo preview"
-          className="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-light-secondary/80"
+          className="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-black/75 backdrop-blur-[2px]"
           onClick={(e) => {
             if (e.target === e.currentTarget) setLightboxUrl(null);
           }}
@@ -1123,7 +1142,7 @@ export default function FileComplaintPage() {
               type="button"
               onClick={() => setLightboxUrl(null)}
               aria-label="Close photo preview"
-              className="absolute top-2 right-2 w-9 h-9 rounded-full bg-light-secondary/90 text-light-on-secondary flex items-center justify-center hover:bg-light-error"
+              className="absolute top-2 right-2 w-9 h-9 rounded-full bg-black/75 text-white flex items-center justify-center hover:bg-light-error"
             >
               <X className="w-4 h-4" aria-hidden="true" />
             </button>
