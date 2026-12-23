@@ -1,250 +1,285 @@
-# URJASAATHI
+# ⚡ URJASATHI
+### From Complaint Registration to Verified Resolution
 
-**Your Intelligent Electricity Grievance Companion** — *Team Code Storm*
+**An AI-powered electricity consumer grievance intelligence and resolution platform.**
 
-> **Project Status:** Full-stack prototype implemented — Next.js frontend (App Router, strict TypeScript, Tailwind CSS, Zustand, Plotly, Playwright) + FastAPI backend in [`backend/`](backend/) (SQLAlchemy 2.x, PostgreSQL / SQLite local fallback, scrypt + HS256 JWT auth, explicit SOP safety rules, local filing-time ML triage, and audit logging). Switch `NEXT_PUBLIC_USE_MOCKS=false` to connect the UI directly to FastAPI.
+URJASATHI aims to transform how electricity-related consumer grievances are registered, classified, prioritised, assigned and tracked. It connects consumers, authorised utility officers and field teams through a structured complaint-resolution workflow.
+
+<p align="center">
+
+  **Built by Team Code Storm**
+
+  *Odisha Energy Innovation Hackathon 2027 — Problem Statement 6*
+
+</p>
 
 ---
 
-## Running the Frontend Locally
+## 🌐 Overview
+
+Electricity consumers often face challenges beyond simply reporting a complaint. Getting it routed to the correct department, tracking its progress, identifying delays and ensuring that the issue has actually been addressed are equally important.
+
+URJASATHI addresses this challenge through an integrated platform combining AI-assisted grievance intelligence with role-based coordination and a structured resolution process.
+
+**Our vision:** Move from complaint registration to transparent, accountable and verifiable grievance resolution.
+
+## 🚨 Problem Statement
+
+Traditional grievance-handling processes can face several challenges:
+
+- Incorrect classification and routing of consumer complaints.
+- Delays in assigning complaints to the appropriate department.
+- Limited visibility into complaint progress.
+- Difficulty identifying complaints at risk of missing resolution deadlines.
+- Gaps between field-level completion and final verification.
+- Limited coordination between consumers, officers and field teams.
+
+## 💡 Our Solution
+
+URJASATHI provides a unified grievance intelligence platform with three interconnected user experiences.
+
+| User | Purpose |
+|---|---|
+| Consumer | Register complaints and follow their progress. |
+| Admin / Officer | Review complaints, AI recommendations and manage workflows. |
+| Field Team | Access assigned complaints and update field-level progress. |
+
+## 🤖 AI-Powered Grievance Intelligence
+
+The platform is designed around four core AI capabilities:
+
+1. **Complaint Classification** — Identifies the relevant category of an electricity grievance.
+2. **Department Recommendation** — Recommends the appropriate resolving office.
+3. **Resolution-Time Prediction** — Estimates the time required for complaint resolution.
+4. **Deadline-Risk Detection** — Identifies complaints that may be at risk of missing their expected deadlines.
+
+AI provides decision support; authorised officers retain responsibility for official decisions.
+
+## 🔄 How URJASATHI Works
+
+```text
+Consumer Registers Complaint
+             |
+             v
+     Complaint Assessment
+             |
+             v
+     AI Grievance Intelligence
+             |
+      +------+------+
+      |             |
+ Classification  Predictions
+      |             |
+      +------+------+
+             |
+             v
+     Officer Review & Routing
+             |
+             v
+       Field Assignment
+             |
+             v
+      Field-Level Action
+             |
+             v
+   Evidence & Completion Update
+             |
+             v
+    Department Verification
+             |
+             v
+    Consumer Confirmation
+             |
+       +-----+------+
+       |            |
+    Resolved     Reopening
+                    |
+                    v
+              Officer Review
+```
+
+The intended workflow maintains a structured history of complaint progress and supports reopening when an issue remains unresolved.
+
+## ✨ Key Features
+
+- **Consumer Grievance Portal:** A structured interface for electricity complaint registration.
+- **AI-Assisted Classification:** Intelligent categorisation of incoming grievances.
+- **Smart Department Routing:** Recommendations for the appropriate resolving office.
+- **Resolution-Time Prediction:** Estimated complaint resolution timelines.
+- **Deadline-Risk Identification:** Early identification of potentially delayed complaints.
+- **Officer Dashboard:** A centralised view for complaint review and workflow management.
+- **Field-Team Dashboard:** A dedicated interface for field assignments and progress updates.
+- **Evidence-Based Workflow:** Support for documenting field-level completion.
+- **Verification and Accountability:** A structured approach to departmental verification and consumer confirmation.
+- **Complaint Reopening:** A mechanism to bring unresolved issues back for review.
+
+## 🏛️ What Makes URJASATHI Different?
+
+Most grievance platforms focus primarily on registering and tracking complaints.
+
+URJASATHI focuses on the broader grievance lifecycle:
+
+| Traditional Approach | URJASATHI Approach |
+|---|---|
+| Complaint registration | Structured grievance intelligence |
+| Manual categorisation | AI-assisted classification |
+| Manual department identification | Department recommendations |
+| Reactive delay monitoring | Predicted resolution time and deadline risk |
+| Separate stakeholder processes | Consumer, officer and field-team coordination |
+| Basic closure | Verification-oriented resolution workflow |
+
+**Our core principle:**
+
+> AI predicts. Authorised officers decide. Every resolution follows an auditable process.
+
+## 🛠️ Technology Stack
+
+The project uses a web-based application architecture with AI-assisted backend capabilities.
+
+Update this section to match the exact technologies in the final repository.
+
+| Layer | Technology |
+|---|---|
+| Frontend | [Add actual frontend framework] |
+| Backend | [Add actual backend framework] |
+| Database | [Add actual database] |
+| AI / ML | [Add actual AI models and libraries] |
+| Deployment | [Add actual deployment platforms] |
+| Version Control | Git & GitHub |
+
+## 🖥️ Application Preview
+
+Add screenshots of the actual application here.
+
+| Consumer Portal | Officer Dashboard |
+|---|---|
+| [Add consumer screenshot](screenshots/consumer.png) | [Add officer screenshot](screenshots/officer.png) |
+
+| Field Team Dashboard |
+|---|
+| [Add field team screenshot](screenshots/field-team.png) |
+
+## 🎬 Project Demonstration
+
+**URJASATHI — Product Demonstration**
+
+[Watch the URJASATHI Demo Video](ADD_GOOGLE_DRIVE_VIDEO_LINK_HERE)
+
+The demonstration covers the consumer experience, administrative workflow, field-team coordination and core platform capabilities.
+
+## 🚀 Getting Started
+
+Follow these instructions to run the project locally after configuring its dependencies.
 
 ### Prerequisites
-- Node.js 20+ and npm 10+
-- Google Chrome (used by Playwright E2E tests via `channel: "chrome"`)
 
-### 1. Install & Configure
+- Git
+- Python (if using the Python backend)
+- Node.js and npm (if using the JavaScript frontend)
+- Database configuration
+- Required environment variables
+
+### 1. Clone the repository
+
 ```bash
-npm install
-```
-Environment variables live in `.env.local` (see `.env.example`):
-```env
-NEXT_PUBLIC_USE_MOCKS=true
-NEXT_PUBLIC_API_URL=http://localhost:8000
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd YOUR_REPOSITORY_NAME
 ```
 
-### 2. Development & Production Commands
+### 2. Backend Setup
+
+Use the following commands if the repository contains a Python backend:
+
 ```bash
-# Start development server (http://localhost:3000)
-npm run dev
+cd backend
 
-# Type-check & lint
-npm run typecheck
-npm run lint
-
-# Build & run production server
-npm run build
-npm run start
-
-# Run Playwright E2E + responsive checks (375 / 768 / 1280 px)
-npm run test:e2e
+python -m venv .venv
 ```
 
-### 3. Demo Credentials & Role Access (`NEXT_PUBLIC_USE_MOCKS=true`)
-When mock mode is active, `/login` exposes one-click `"Use"` autofill buttons for these demo accounts (defined in [`src/lib/mocks/users.ts`](src/lib/mocks/users.ts)):
+Activate the environment:
 
-| Role | Email | Password | Details | Landing Route | Allowed Routes |
-| --- | --- | --- | --- | --- | --- |
-| **Consumer** | `consumer@demo.urjasathi.in` | `demo123` | Ravi Kumar (`4821 7730 15`) | `/file-complaint` | `/file-complaint`, `/track/[id]`, `/my-complaints` |
-| **Operator** | `operator@demo.urjasathi.in` | `demo123` | Neha Sharma (`Sector 14 Sub-Division`) | `/dashboard` | `/dashboard`, `/queue`, `/complaints/[id]`, `/safety`, `/analytics` |
-| **Admin** | `admin@demo.urjasathi.in` | `demo123` | Arjun Mehta (`System Admin`) | `/admin/model` | All Operator routes + `/admin/model`, `/admin/audit`, `/admin/users` |
-
-Sessions are stored in an `httpOnly` cookie (`urjasathi_session`) via `/api/auth/login` and `/api/auth/logout` (8-hour expiry in mock mode; never stored in `localStorage`) and enforced by [`src/middleware.ts`](src/middleware.ts).
-
-### 4. Switching from Mock Data & Demo Auth to the Real FastAPI Backend
-All data calls go through [`src/lib/api.ts`](src/lib/api.ts) and all auth calls go through [`src/lib/auth.ts`](src/lib/auth.ts) + the Next.js `/api/auth/*` cookie handlers. Zero component changes are required to switch:
-1. Update `.env.local`:
-   ```env
-   NEXT_PUBLIC_USE_MOCKS=false
-   NEXT_PUBLIC_API_URL=http://localhost:8000
-   ```
-2. Restart Next.js (`npm run dev` or `npm run build && npm run start`).
-3. When `NEXT_PUBLIC_USE_MOCKS=false`, the `"Illustrative data"` badge and demo credentials panel automatically hide, `/api/auth/login` forwards `POST /auth/login` (`{ email, password, role }` → `{ user, token, expires_at }`) to `NEXT_PUBLIC_API_URL`, and data requests call:
-   - `POST /api/complaints` (`submitComplaint`)
-   - `GET /api/complaints` (`listComplaints`)
-   - `GET /api/complaints/:id` (`getComplaint`)
-   - `POST /api/complaints/:id/review` (`submitReview`)
-   - `POST /api/complaints/:id/false-alarm` (`dismissSafetyAlert`)
-   - `GET /api/dashboard/stats` (`getDashboardStats`)
-   - `GET /api/model/metrics` (`getModelMetrics`)
-   - `PATCH /api/model/threshold` (`updateConfidenceThreshold`)
-   - `GET /api/audit-log` (`getAuditLog`)
-   - `GET /api/users` (`listUsers`)
-
-   In the browser, non-mock API calls go through the Next.js server proxy [`src/app/api/proxy/[...path]/route.ts`](src/app/api/proxy/%5B...path%5D/route.ts), which reads the `httpOnly` `urjasathi_session` cookie and forwards `Authorization: Bearer <token>` to FastAPI without ever exposing tokens to `localStorage`.
-
-### 5. All-in-One Full-Stack Workspace (5 Team Tracks)
-| Track | Key Files |
-| --- | --- |
-| **Frontend (Next.js + TS + Tailwind + Plotly + Playwright)** | [`src/`](src/), [`tests/e2e/`](tests/e2e/), [`DESIGN_TOKENS.md`](DESIGN_TOKENS.md) |
-| **Backend API (FastAPI + SQLAlchemy + JWT Auth)** | [`backend/app/`](backend/app/), [`backend/tests/test_api.py`](backend/tests/test_api.py), [`backend/docker-compose.yml`](backend/docker-compose.yml) |
-| **Database & Data Pipeline (PostgreSQL DDL + Validation)** | [`backend/sql/schema.sql`](backend/sql/schema.sql), [`backend/data_pipeline/`](backend/data_pipeline/) |
-| **ML Training, Calibration & Serving** | [`backend/ml/train.py`](backend/ml/train.py), [`backend/ml/artifacts/EVALUATION_REPORT.md`](backend/ml/artifacts/EVALUATION_REPORT.md), [`backend/app/ml/predictor.py`](backend/app/ml/predictor.py) |
-| **Product, Safety SOP, API Contract & Risk Docs** | [`docs/API_CONTRACT.md`](docs/API_CONTRACT.md), [`docs/SAFETY_SOP.md`](docs/SAFETY_SOP.md), [`docs/RISKS_AND_AUDIT.md`](docs/RISKS_AND_AUDIT.md) |
-
-To launch both FastAPI (`:8000`) and Next.js (`:3000`) together on Windows PowerShell:
+**Windows PowerShell**
 ```powershell
-.\scripts\start-dev.ps1
-```
-Pass `-UseRealBackend:$false` to run Next.js in standalone mock mode instead.
-
-### Implemented Routes
-- **Auth:** `/login`, `/unauthorized`
-- **Consumer (mobile-first, English / हिन्दी toggle):** `/file-complaint`, `/track/[id]`, `/my-complaints`
-- **Operator (desktop-first):** `/dashboard`, `/queue`, `/complaints/[id]`, `/safety`, `/analytics`
-- **Admin:** `/admin/model`, `/admin/audit`, `/admin/users`
-- **Component Gallery:** `/dev/components` (all shared components in loaded, loading, empty, and error states)
-
----
-
-## Overview
-
-Electricity distribution utilities receive complaints across outages, billing disputes, meter issues, and electrical hazards. **URJASAATHI** is a proposed human-in-the-loop grievance triage and resolution-tracking system designed to help operators classify complaints faster, route them to the right resolving office, spot SLA deadline risks early, and escalate safety hazards immediately.
-
-The assisted workflow does **not** replace human operators—it prepares structured predictions, explanations, and confidence scores so operators can confirm, correct, or escalate cases consistently.
-
-### Problems Addressed (Assumptions to Validate)
-- **Unclear category:** Determining what a complaint is actually about from raw consumer input.
-- **Wrong desk:** Reducing costly inter-office transfers caused by misrouting.
-- **Hidden urgency:** Preventing safety hazards (e.g., *"Wire hanging low"*, *"Pole near the school is sparking"*) from sitting in ordinary queues.
-- **Late warning:** Detecting likely Service Level Agreement (SLA) deadline misses before deadlines pass.
-
----
-
-## Proposed Capabilities
-
-### MVP Scope (`★`)
-1. **Classification (`★`)** — Suggest the complaint category.
-2. **Office Routing (`★`)** — Recommend the resolving office/field unit.
-3. **Resolution Time (`★`)** — Estimate expected resolution duration (in hours).
-4. **SLA Risk (`★`)** — Flag likely SLA deadline misses (initially by comparing predicted resolution time against remaining SLA time; a dedicated classifier can be evaluated later).
-5. **Human Review (`★`)** — Confidence-aware review panel allowing operators to **Accept**, **Correct**, or **Escalate** recommendations.
-
-### Extended Capabilities
-6. **Safety Priority** — Explicit written safety rules that trigger immediate urgent escalation regardless of model confidence (*"Safety never waits for confidence"*).
-7. **Duplicate Detection** — Identify duplicate complaints (only if permitted data supports it).
-8. **Explainability** — Surface SHAP-style feature contributions (e.g., influential words/fields) alongside predictions so recommendations always carry a reason.
-
----
-
-## End-to-End Processing & Operator Workflow
-
-```text
-Consumer files complaint
-        │
-        ▼
-Input validation & preprocessing (filing-time features only)
-        │
-        ▼
-ML service: Category + Resolving Office + Resolution Time
-        │
-        ▼
-SLA risk & written Safety Priority rules
-        │
-        ▼
-Explanation (SHAP) + Calibrated Confidence
-        │
-        ▼
-Operator Dashboard & Review Flow
-  ├── Safety rule triggered? ──(Yes)──► Urgent: immediate human attention
-  └── (No) ──► Confidence above tested threshold?
-                 ├── (Yes) ──► Operator confirms / corrects / escalates
-                 └── (No)  ──► Full manual review
+.venv\Scripts\Activate.ps1
 ```
 
-- **Queue Ordering:** Safety alerts first, then SLA deadline risk, then complaint age.
-- **Analytics:** Interactive views across category mix, backlog status (`Open`, `In progress`, `Resolved`), and priority load (`Urgent`, `High`, `Normal`).
-
----
-
-## Planned Technology Stack
-
-| Layer | Technology | Purpose |
-| --- | --- | --- |
-| **Interface** | Next.js, React, TypeScript, Tailwind CSS | Consumer pages, operator dashboard, type safety, styling |
-| **API** | Python, FastAPI | Business logic, endpoints, integration |
-| **Data** | PostgreSQL, Pandas, NumPy | Storage, validation, cleaning, numeric processing |
-| **ML** | Scikit-learn, CatBoost / LightGBM | Baselines and boosted-tree models |
-| **Explainability** | SHAP | Feature contribution explanations |
-| **Charts** | Plotly | Interactive analytics visualizations |
-| **Testing** | Pytest, Playwright | Backend/API tests and browser end-to-end tests |
-
----
-
-## Architecture & Integration Approach
-
-```text
-┌───────────────────────────┐      HTTPS / JSON      ┌───────────────────────────┐
-│   Frontend (Akshat)       │ ◄────────────────────► │   Backend (Piyush)        │
-│   Next.js UI & Dashboard  │                        │   FastAPI & Integration   │
-└─────────────▲─────────────┘                        └──────▲─────────────▲──────┘
-              │ screen designs                              │             │ features / output
-┌─────────────┴─────────────┐                        ┌──────┴──────┐ ┌────┴────────────────┐
-│ Product Experience        │                        │ Database    │ │ ML Service          │
-│ (Ashutosh)                │                        │ (Anugrah)   │ │ (Divyansh)          │
-│ Workflows & safety rules  │                        │ PostgreSQL  │ │ Classify/route/time │
-└───────────────────────────┘                        └─────────────┘ └─────────────────────┘
+**Linux / macOS**
+```bash
+source .venv/bin/activate
 ```
 
-**Integration principle:** *Contracts first, parallel work second.*
-1. Agree upfront on data fields, API request/response contracts, and confidence/priority rules.
-2. Serve hypothetical sample responses from the FastAPI backend so frontend development can proceed before trained models are wired in.
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Configure the required environment variables and start the backend using the entry point documented in the backend directory.
+
+### 3. Frontend Setup
+
+If the repository contains a Node.js frontend:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL displayed in the terminal.
+
+> Note: Update these instructions to match the actual repository folder structure, scripts and configuration before publishing.
+
+## 🔐 Environment Variables
+
+Never commit API keys, database passwords, authentication secrets or private credentials.
+
+Create a local `.env` file using the variable names required by your application.
+
+Example:
+
+```env
+DATABASE_URL=
+AI_API_KEY=
+```
+
+Add `.env` to `.gitignore`.
+
+## 👥 Team Code Storm
+
+Built by a student team working on technology-driven solutions for real-world challenges.
+
+| Team Member | Role |
+|---|---|
+| Piyush Kumar | Team Lead |
+| Akshat Lamba | Development Team |
+| Anugrah Singh Rajput | Development Team |
+| Ashutosh Singh | AI / ML |
+| Divyansh | Backend Development |
+
+## 🎯 Project Objective
+
+Our objective is to explore how AI-assisted intelligence and structured digital workflows can improve electricity grievance management, support timely intervention and strengthen accountability between consumers and utility departments.
+
+URJASATHI is being developed as a hackathon-stage prototype, with further validation and integration needed before production deployment.
+
+## 📌 Project Information
+
+- **Project:** URJASATHI
+- **Team:** Code Storm
+- **Event:** Odisha Energy Innovation Hackathon 2027
+- **Problem Statement:** PS 6 — Consumer Grievance Intelligence
+- **Category:** AI / Machine Learning / Digital Governance
+- **Project Type:** Student Innovation Prototype
 
 ---
 
-## ML Methodology, Evaluation & Safeguards
+<p align="center">
 
-### Modeling & Validation Rules
-- **No Data Leakage:** Use **time-aware splits** (train on older complaints, validate/test on newer ones where suitable) and **only filing-time features** (never post-filing fields such as `closed by`).
-- **Baseline First:** Train and benchmark a simple baseline before moving to CatBoost or LightGBM.
-- **Class Imbalance & Calibration:** Use class weights/per-class evaluation for rare categories, and calibrate probabilities on validation data before choosing review thresholds.
-- **Metrics Tracked:**
-  - Classification & Routing: Accuracy, Macro F1, Per-class Precision/Recall, Confusion Matrix
-  - Safety & Rare SLA Breaches: Recall, Precision, Precision-Recall curve
-  - Resolution Time: Mean Absolute Error (MAE in hours)
-  - Human Review: Override rate, review time, missed urgent cases
+  **URJASATHI**
 
-### Responsible AI, Security & Audit Safeguards
-- **Hazard escalation:** Written safety rules override low model confidence; operators can escalate any complaint.
-- **Accountability:** Log predictions, model version, reviewer identity, corrections, and final decisions.
-- **Privacy & Confidentiality:** Keep permitted data local—never send complaint data to external AI tools; enforce role-based access.
-- **Security:** Authentication, encryption, input validation, and no secrets committed in code.
-- **Honest Reporting:** Label all data and outputs clearly as **real** or **illustrative**; do not claim safeguards or metrics without verification.
+  *Turning Complaints into Accountable Resolutions.*
 
----
+  Built with purpose by **Team Code Storm**.
 
-## Team Structure & Responsibilities
-
-| Member | Role | Core Deliverables |
-| --- | --- | --- |
-| **Piyush Kumar** | Team Lead, Backend & AI/ML Architect | Architecture, FastAPI backend, API contract, overall integration |
-| **Akshat** | Frontend & Application Engineer | Next.js consumer interface and operator dashboard |
-| **Anugrah** | Data Engineering & Database Engineer | PostgreSQL schema, data validation, preprocessing pipeline |
-| **Divyansh** | ML Engineering & Model Evaluation | Baseline & boosted models, calibration, evaluation report |
-| **Ashutosh** | Product Experience & Workflow Engineer | Wireframes, operator review flows, safety rules |
-
----
-
-## Roadmap & Pre-Build Checklist
-
-### Phases
-1. **Requirements** *(All, led by Piyush)* — Agreed scope
-2. **Data validation** *(Anugrah)* — Clean local data pipeline
-3. **Baseline ML** *(Divyansh)* — Reference benchmark scores
-4. **Improvement** *(Divyansh, Piyush)* — Tuned & calibrated model
-5. **Backend + database** *(Piyush, Anugrah)* — Working FastAPI & PostgreSQL schema
-6. **Frontend** *(Akshat, Ashutosh)* — Usable consumer & operator screens
-7. **Integration** *(Piyush)* — End-to-end flow
-8. **Testing** *(All)* — Pytest & Playwright test report
-9. **Prototype** *(All)* — Working demo
-
-### Before We Build
-- [ ] Confirm hackathon rules and permitted local data use *(Piyush)*
-- [ ] Agree on data fields and database schema *(Anugrah)*
-- [ ] Agree on evaluation metrics and baseline *(Divyansh)*
-- [ ] Sketch operator, safety, and human-review flows *(Ashutosh)*
-- [ ] Set up the Next.js frontend project *(Akshat)*
-- [ ] Freeze the FastAPI request/response contract *(Piyush)*
-
----
-
-**Definition of Done:** Tested, documented, integrated, and clearly labelled as real or illustrative.
+</p>
