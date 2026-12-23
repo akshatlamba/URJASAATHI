@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Calendar, MapPin, Moon, Sun, UserCircle, Wrench, Zap } from "lucide-react";
+import { Calendar, MapPin, Moon, Sun, UserCircle, Wrench } from "lucide-react";
+import { UrjasathiLogo } from "./UrjasathiLogo";
 import { useSession } from "@/lib/session-store";
 
 const TECH_TABS = [
@@ -67,9 +68,7 @@ export function TechnicianShell({
       <header className="urjasathi-consumer-header sticky top-0 z-30 bg-surface-card/90 backdrop-blur-md border-b border-outline-variant">
         <div className="max-w-lg md:max-w-3xl lg:max-w-6xl xl:max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-3">
           <Link href="/technician" className="flex items-center gap-2 min-w-0 shrink-0">
-            <span className="w-8 h-8 rounded bg-secondary text-on-secondary flex items-center justify-center shrink-0">
-              <Zap className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-            </span>
+            <UrjasathiLogo size={38} variant="auto" />
             <div className="min-w-0 leading-tight">
               <span className="font-headline text-label-lg font-bold text-on-surface block truncate">
                 {title ?? "URJASATHI Field"}

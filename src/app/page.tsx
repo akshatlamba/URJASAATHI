@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Headphones, Shield, UserCheck, Wrench, Zap } from "lucide-react";
+import { ArrowRight, Headphones, Shield, UserCheck, Wrench } from "lucide-react";
+import { UrjasathiLogo } from "@/components/UrjasathiLogo";
 
 const ROLE_CARDS = [
   {
@@ -69,9 +70,7 @@ export default function WelcomePage() {
       <header className="relative z-20 sticky top-0 urjasathi-welcome-header">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-2.5 min-w-0 group">
-            <span className="w-9 h-9 rounded-lg bg-primary text-white flex items-center justify-center shrink-0 shadow-lg">
-              <Zap className="w-5 h-5" strokeWidth={2.2} aria-hidden="true" />
-            </span>
+            <UrjasathiLogo size={42} variant="dark" />
             <div className="min-w-0">
               <span className="font-headline text-title-md font-bold tracking-tight block leading-none text-white">
                 URJASATHI

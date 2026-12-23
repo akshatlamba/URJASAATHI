@@ -13,8 +13,8 @@ import {
   Plus,
   Sun,
   UserCircle,
-  Zap,
 } from "lucide-react";
+import { UrjasathiLogo } from "./UrjasathiLogo";
 import { useSession } from "@/lib/session-store";
 import type { ConsumerLang } from "./ConsumerHeader";
 import { SignOutConfirmModal } from "./SignOutConfirm";
@@ -116,9 +116,7 @@ export function ConsumerShell({
       <header className="urjasathi-consumer-header sticky top-0 z-30 bg-surface-card/90 backdrop-blur-md border-b border-outline-variant">
         <div className="max-w-lg md:max-w-3xl lg:max-w-6xl mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
           <Link href="/home" className="flex items-center gap-2.5 min-w-0 shrink-0">
-            <span className="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
-              <Zap className="w-4 h-4" strokeWidth={2} aria-hidden="true" />
-            </span>
+            <UrjasathiLogo size={38} variant="auto" />
             <div className="min-w-0 leading-tight">
               <span className="font-headline text-label-lg font-bold tracking-wide text-on-surface block truncate">
                 {title ?? "URJASATHI"}

@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight, LogOut, Zap } from "lucide-react";
+import { ChevronLeft, ChevronRight, LogOut } from "lucide-react";
+import { UrjasathiLogo } from "./UrjasathiLogo";
 import { isNavItemActive, ROLE_NAV_CONFIG } from "@/lib/nav";
 import type { Role, User } from "@/lib/types";
 import { getUserInitials } from "./RoleNavDrawer";
@@ -101,9 +102,7 @@ export function RoleSidebar({
             href={sections[0]?.items[0]?.href ?? "/dashboard"}
             className="flex items-center gap-gutter-sm min-w-0 rounded focus-visible:outline-white"
           >
-            <div className="w-8 h-8 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
-              <Zap className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-            </div>
+            <UrjasathiLogo size={38} variant="dark" />
             {expanded ? (
               <div className="flex flex-col min-w-0 whitespace-nowrap">
                 <span className="font-headline text-headline-md tracking-wider uppercase text-light-on-secondary">

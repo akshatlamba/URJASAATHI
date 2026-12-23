@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { HelpCircle, LogOut, Menu, Phone, X, Zap } from "lucide-react";
+import { HelpCircle, LogOut, Menu, Phone, X } from "lucide-react";
+import { UrjasathiLogo } from "./UrjasathiLogo";
 import { useSession } from "@/lib/session-store";
 import { useGrievanceStore } from "@/lib/store";
 import { IllustrativeTag } from "./IllustrativeTag";
@@ -54,9 +55,7 @@ export function ConsumerHeader({ lang, onLangChange }: ConsumerHeaderProps) {
             </button>
 
             <Link href="/file-complaint" className="flex items-center gap-gutter-xs sm:gap-gutter-sm min-w-0">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded bg-light-secondary text-light-primary flex items-center justify-center shrink-0">
-                <Zap className="w-4 h-4 sm:w-[18px] sm:h-[18px]" strokeWidth={1.6} aria-hidden="true" />
-              </div>
+              <UrjasathiLogo size={38} variant="auto" />
               <div className="flex flex-col min-w-0">
                 <span className="font-headline text-body-md sm:text-title-md tracking-wide uppercase text-light-on-surface truncate">
                   URJASATHI

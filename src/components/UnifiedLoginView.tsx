@@ -12,8 +12,8 @@ import {
   EyeOff,
   Loader2,
   User as UserIcon,
-  Zap,
 } from "lucide-react";
+import { UrjasathiLogo } from "./UrjasathiLogo";
 import { USE_MOCKS } from "@/lib/api";
 import { AuthError, login } from "@/lib/auth";
 import { DEMO_USERS } from "@/lib/mocks/users";
@@ -231,9 +231,7 @@ function UnifiedLoginInner({ initialRole = "CONSUMER" }: { initialRole?: Role })
           {/* Brand Wordmark */}
           <div className="relative z-10 flex flex-col items-center text-center gap-1.5">
             <div className="flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded bg-primary text-on-primary flex items-center justify-center shadow-sm">
-                <Zap className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
-              </span>
+              <UrjasathiLogo size={44} variant="dark" />
               <h1 className="font-headline text-[22px] sm:text-[24px] font-bold tracking-wide text-on-primary leading-none">
                 URJASATHI
               </h1>
