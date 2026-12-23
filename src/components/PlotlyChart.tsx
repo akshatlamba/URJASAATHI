@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import type { Config, Data, Layout } from "plotly.js";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 const Plot = dynamic(() => import("react-plotly.js"), {
   ssr: false,
@@ -27,50 +27,86 @@ export interface ThemeTokens {
   track: string;
 }
 
+const DEFAULT_TOKENS: ThemeTokens = {
+  inkNavy: "rgb(25, 28, 34)",
+  electricAmber: "rgb(0, 95, 175)",
+  safetyRed: "rgb(186, 26, 26)",
+  normalGreen: "rgb(0, 109, 48)",
+  outline: "rgb(116, 119, 126)",
+  hairline: "rgb(196, 198, 206)",
+  surface: "rgb(255, 255, 255)",
+  mutedInk: "rgb(68, 71, 78)",
+  track: "rgb(239, 240, 249)",
+};
+
+function readCurrentTokens(): ThemeTokens {
+  const target = document.querySelector(".dark") ?? document.documentElement;
+  const styles = getComputedStyle(target);
+  const readRgb = (varName: string, fallback: string) => {
+    const v = styles.getPropertyValue(varName).trim();
+    return v ? `rgb(${v.split(/\s+/).join(", ")})` : fallback;
+  };
+  return {
+    inkNavy: readRgb("--color-ink-navy", DEFAULT_TOKENS.inkNavy),
+    electricAmber: readRgb("--color-electric-amber", DEFAULT_TOKENS.electricAmber),
+    safetyRed: readRgb("--color-safety-red", DEFAULT_TOKENS.safetyRed),
+    normalGreen: readRgb("--color-normal-green", DEFAULT_TOKENS.normalGreen),
+    outline: readRgb("--color-outline", DEFAULT_TOKENS.outline),
+    hairline: readRgb("--color-hairline-border", DEFAULT_TOKENS.hairline),
+    surface: readRgb("--color-surface-card", DEFAULT_TOKENS.surface),
+    mutedInk: readRgb("--color-on-surface-variant", DEFAULT_TOKENS.mutedInk),
+    track: readRgb("--color-chart-track", DEFAULT_TOKENS.track),
+  };
+}
+
+function tokensEqual(a: ThemeTokens, b: ThemeTokens): boolean {
+  return (
+    a.inkNavy === b.inkNavy &&
+    a.electricAmber === b.electricAmber &&
+    a.safetyRed === b.safetyRed &&
+    a.normalGreen === b.normalGreen &&
+    a.outline === b.outline &&
+    a.hairline === b.hairline &&
+    a.surface === b.surface &&
+    a.mutedInk === b.mutedInk &&
+    a.track === b.track
+  );
+}
+
 export function useResolvedChartTokens(): ThemeTokens {
-  const [tokens, setTokens] = useState<ThemeTokens>({
-    inkNavy: "rgb(25, 28, 34)",
-    electricAmber: "rgb(0, 95, 175)",
-    safetyRed: "rgb(186, 26, 26)",
-    normalGreen: "rgb(0, 109, 48)",
-    outline: "rgb(116, 119, 126)",
-    hairline: "rgb(196, 198, 206)",
-    surface: "rgb(255, 255, 255)",
-    mutedInk: "rgb(68, 71, 78)",
-    track: "rgb(239, 240, 249)",
-  });
+  const [tokens, setTokens] = useState<ThemeTokens>(DEFAULT_TOKENS);
 
   useEffect(() => {
-    const read = () => {
-      const target =
-        document.querySelector(".dark") ?? document.documentElement;
-      const styles = getComputedStyle(target);
-      const readRgb = (varName: string, fallback: string) => {
-        const v = styles.getPropertyValue(varName).trim();
-        return v ? `rgb(${v.split(/\s+/).join(", ")})` : fallback;
-      };
-
-      setTokens({
-        inkNavy: readRgb("--color-ink-navy", "rgb(25, 28, 34)"),
-        electricAmber: readRgb("--color-electric-amber", "rgb(0, 95, 175)"),
-        safetyRed: readRgb("--color-safety-red", "rgb(186, 26, 26)"),
-        normalGreen: readRgb("--color-normal-green", "rgb(0, 109, 48)"),
-        outline: readRgb("--color-outline", "rgb(116, 119, 126)"),
-        hairline: readRgb("--color-hairline-border", "rgb(196, 198, 206)"),
-        surface: readRgb("--color-surface-card", "rgb(255, 255, 255)"),
-        mutedInk: readRgb("--color-on-surface-variant", "rgb(68, 71, 78)"),
-        track: readRgb("--color-chart-track", "rgb(239, 240, 249)"),
-      });
+    const updateIfChanged = () => {
+      const next = readCurrentTokens();
+      setTokens((prev) => (tokensEqual(prev, next) ? prev : next));
     };
 
-    read();
-    const observer = new MutationObserver(read);
-    observer.observe(document.body, {
+    updateIfChanged();
+
+    // Watch ONLY explicit theme toggle events & the root theme container class (never subtree: true!)
+    const onThemeChange = () => {
+      requestAnimationFrame(updateIfChanged);
+    };
+    window.addEventListener("urjasathi-theme-change", onThemeChange);
+
+    const observer = new MutationObserver(updateIfChanged);
+    observer.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ["class"],
-      subtree: true,
     });
-    return () => observer.disconnect();
+    const themeShell = document.querySelector("[data-theme-shell]");
+    if (themeShell) {
+      observer.observe(themeShell, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+    }
+
+    return () => {
+      window.removeEventListener("urjasathi-theme-change", onThemeChange);
+      observer.disconnect();
+    };
   }, []);
 
   return tokens;
@@ -93,27 +129,33 @@ export function PlotlyChart({
 }: PlotlyChartProps) {
   const tokens = useResolvedChartTokens();
 
-  const mergedLayout: Partial<Layout> = {
-    autosize: true,
-    paper_bgcolor: "rgba(0,0,0,0)",
-    plot_bgcolor: "rgba(0,0,0,0)",
-    font: {
-      family: "Inter, sans-serif",
-      size: 12,
-      color: tokens.inkNavy,
-    },
-    margin: { l: 36, r: 16, t: 16, b: 32 },
-    ...layout,
-  };
+  const mergedLayout = useMemo<Partial<Layout>>(
+    () => ({
+      autosize: true,
+      paper_bgcolor: "rgba(0,0,0,0)",
+      plot_bgcolor: "rgba(0,0,0,0)",
+      font: {
+        family: "Inter, sans-serif",
+        size: 12,
+        color: tokens.inkNavy,
+      },
+      margin: { l: 36, r: 16, t: 16, b: 32 },
+      ...layout,
+    }),
+    [layout, tokens.inkNavy]
+  );
 
-  const mergedConfig: Partial<Config> = {
-    displayModeBar: false,
-    responsive: true,
-    ...config,
-  };
+  const mergedConfig = useMemo<Partial<Config>>(
+    () => ({
+      displayModeBar: false,
+      responsive: true,
+      ...config,
+    }),
+    [config]
+  );
 
   return (
-    <div className={className} role="img" aria-label={ariaLabel}>
+    <div className={`min-w-0 overflow-hidden ${className}`} role="img" aria-label={ariaLabel}>
       <Plot
         data={data}
         layout={mergedLayout}

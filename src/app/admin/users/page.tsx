@@ -89,8 +89,8 @@ export default function AdminUsersPage() {
                 <tr>
                   {["User ID", "Name", "Email", "Role", "Office / Account", "Route Access"].map(
                     (h) => (
-                      <th key={h} scope="col" className="px-gutter-md py-3">
-                        <span className="font-label text-label-sm uppercase text-light-on-surface-variant whitespace-nowrap">
+                      <th key={h} scope="col" className="px-3 py-2.5">
+                        <span className="font-label text-[11px] uppercase text-light-on-surface-variant whitespace-nowrap">
                           {h}
                         </span>
                       </th>
@@ -110,12 +110,12 @@ export default function AdminUsersPage() {
                           : "bg-light-surface-container-lowest hover:bg-light-surface-container-low"
                       }
                     >
-                      <td className="px-gutter-md py-3.5 whitespace-nowrap font-mono text-mono-md text-light-on-surface tabular-nums">
+                      <td className="px-3 py-3 whitespace-nowrap font-mono text-[12px] text-light-on-surface tabular-nums">
                         {u.id}
                       </td>
-                      <td className="px-gutter-md py-3.5 whitespace-nowrap">
+                      <td className="px-3 py-3 whitespace-nowrap">
                         <div className="flex items-center gap-gutter-xs">
-                          <span className="font-body text-body-md text-light-on-surface font-medium">
+                          <span className="font-body text-body-sm text-light-on-surface font-medium">
                             {u.name}
                           </span>
                           {isSelf ? (
@@ -126,12 +126,12 @@ export default function AdminUsersPage() {
                           ) : null}
                         </div>
                       </td>
-                      <td className="px-gutter-md py-3.5 whitespace-nowrap font-mono text-label-sm text-light-on-surface-variant">
+                      <td className="px-3 py-3 font-mono text-[11px] text-light-on-surface-variant break-all">
                         {u.email}
                       </td>
-                      <td className="px-gutter-md py-3.5 whitespace-nowrap">
+                      <td className="px-3 py-3 whitespace-nowrap">
                         <span
-                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-label-sm uppercase ${
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-[11px] uppercase ${
                             u.role === "ADMIN"
                               ? "bg-light-secondary text-light-on-secondary"
                               : u.role === "OPERATOR"
@@ -143,10 +143,10 @@ export default function AdminUsersPage() {
                           <span>{u.role}</span>
                         </span>
                       </td>
-                      <td className="px-gutter-md py-3.5 whitespace-nowrap font-mono text-label-sm text-light-on-surface tabular-nums">
+                      <td className="px-3 py-3 font-mono text-[11px] text-light-on-surface tabular-nums">
                         {u.office ?? u.consumer_account ?? "—"}
                       </td>
-                      <td className="px-gutter-md py-3.5 font-mono text-label-sm text-light-on-surface-variant">
+                      <td className="px-3 py-3 max-w-[260px] font-mono text-[11px] leading-snug text-light-on-surface-variant break-words">
                         {ROLE_SCOPE[u.role]}
                       </td>
                     </tr>

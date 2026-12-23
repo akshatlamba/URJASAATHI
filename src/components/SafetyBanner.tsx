@@ -95,9 +95,9 @@ export function SafetyBanner({
     return (
       <div
         role="alert"
-        className={`bg-light-error text-light-on-error rounded p-gutter-md flex items-center gap-gutter-md ${pulseClass}`}
+        className={`bg-light-error-container/80 text-light-on-error-container border border-light-error/40 border-l-[3px] border-l-light-error rounded p-gutter-md flex items-center gap-gutter-md ${pulseClass}`}
       >
-        <AlertTriangle className="w-5 h-5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
+        <AlertTriangle className="w-5 h-5 shrink-0 text-light-error" strokeWidth={1.6} aria-hidden="true" />
         <p className="font-label text-label-sm text-pretty">{message}</p>
       </div>
     );

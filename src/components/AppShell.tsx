@@ -64,6 +64,9 @@ export function AppShell({
       } catch {
         // ignore storage errors
       }
+      requestAnimationFrame(() => {
+        window.dispatchEvent(new Event("urjasathi-theme-change"));
+      });
       return next;
     });
   };
@@ -103,7 +106,8 @@ export function AppShell({
 
   return (
     <div
-      className={`min-h-screen flex flex-col text-on-surface transition-colors duration-200 ${
+      data-theme-shell="ops"
+      className={`min-h-screen flex flex-col text-on-surface transition-colors duration-200 overflow-x-clip ${
         darkTheme ? "dark urjasathi-consumer-dark" : "bg-surface"
       }`}
     >

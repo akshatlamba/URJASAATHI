@@ -223,3 +223,12 @@ def list_supported_languages() -> dict[str, Any]:
             {"code": "hi", "name": "Hindi", "native_name": "हिन्दी", "status": "operational", "script": "Devanagari"},
         ],
     }
+
+
+@router.get("/integrations/status")
+def get_external_integrations_status(
+    _token: dict[str, Any] = Depends(require_roles("ADMIN", "OPERATOR")),
+) -> dict[str, Any]:
+    from ..integrations.discom_adapters import get_integrations_status
+
+    return get_integrations_status()

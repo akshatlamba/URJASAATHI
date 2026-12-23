@@ -360,18 +360,246 @@ export async function listNotifications(): Promise<ServiceNotification[]> {
 export async function completeTechnicianTask(
   complaintId: string,
   payload: CompleteTaskPayload
-): Promise<{ id: string; status: string; photo_url?: string; completed_by?: string }> {
+): Promise<{ id: string; status: string; lifecycle_stage?: string; photo_url?: string; completed_by?: string; verification_required?: boolean }> {
   if (USE_MOCKS) {
     await mockDelay();
     useGrievanceStore.getState().applyReviewDecision({
       complaint_id: complaintId,
       action: "ACCEPT",
-      comment: payload.notes,
+      comment: `Field proof submitted (pending verification): ${payload.notes}`,
     });
-    return { id: complaintId, status: "RESOLVED", photo_url: payload.proof_photo_url };
+    return {
+      id: complaintId,
+      status: "IN_PROGRESS",
+      lifecycle_stage: "FIELD_COMPLETED_PENDING_VERIFICATION",
+      photo_url: payload.proof_photo_url,
+      verification_required: true,
+    };
   }
   return apiFetch(`/api/technician/tasks/${encodeURIComponent(complaintId)}/complete`, {
     method: "POST",
     body: JSON.stringify(payload),
   });
+}
+
+/* Stage 2 Additive Lifecycle, Intelligence, SLA & Feedback API Helpers */
+
+export interface LifecycleHistoryEvent {
+  id: string;
+  complaint_id: string;
+  from_stage: string | null;
+  to_stage: string;
+  actor_name: string;
+  actor_role: string;
+  notes?: string | null;
+  evidence_ref?: string | null;
+  verification_outcome?: string | null;
+  created_at: string;
+}
+
+export interface ComplaintHistoryResponse {
+  complaint_id: string;
+  current_stage: string;
+  coarse_status: string;
+  reopen_count: number;
+  verification_outcome?: string | null;
+  events: LifecycleHistoryEvent[];
+}
+
+export interface DuplicateCandidate {
+  pair_key: string;
+  candidate_id: string;
+  candidate_text: string;
+  category: string;
+  feeder?: string | null;
+  status: string;
+  lifecycle_stage?: string;
+  hours_apart: number;
+  distance_km?: number | null;
+  similarity_score: number;
+  reasons: string[];
+  notice: string;
+}
+
+export interface OutageClusterItem {
+  cluster_id: string;
+  feeder: string;
+  office: string;
+  member_ids: string[];
+  member_count: number;
+  safety_flagged_count: number;
+  center_lat?: number | null;
+  center_lng?: number | null;
+  window_hours: number;
+  radius_km: number;
+  statistical_confidence: number;
+  notice: string;
+  review_status?: { decision: string; reviewer: string; notes?: string | null } | null;
+}
+
+export interface SlaSummaryResponse {
+  disclaimer: string;
+  active_count: number;
+  within_sla_count: number;
+  confirmed_breached_count: number;
+  approaching_deadline_count: number;
+  predicted_high_risk_count: number;
+}
+
+export interface OfficerFeedbackItem {
+  id: string;
+  complaint_id: string;
+  original_category: string;
+  original_office: string;
+  original_priority: string;
+  original_confidence: number;
+  decision: string;
+  corrected_category?: string | null;
+  corrected_office?: string | null;
+  corrected_priority?: string | null;
+  override_reason?: string | null;
+  reviewer_name: string;
+  reviewer_role: string;
+  model_version: string;
+  approved_for_retraining: boolean;
+  created_at: string;
+}
+
+export async function getComplaintHistory(id: string): Promise<ComplaintHistoryResponse> {
+  if (USE_MOCKS) {
+    await mockDelay();
+    const found = useGrievanceStore.getState().complaints.find((c) => c.id.toUpperCase() === id.toUpperCase());
+    return {
+      complaint_id: id,
+      current_stage: found?.status === "RESOLVED" ? "RESOLVED" : found?.status === "IN_PROGRESS" ? "IN_PROGRESS" : "AI_ANALYSED",
+      coarse_status: found?.status ?? "OPEN",
+      reopen_count: 0,
+      events: [],
+    };
+  }
+  return apiFetch<ComplaintHistoryResponse>(`/api/complaints/${encodeURIComponent(id)}/history`);
+}
+
+export async function assignComplaint(
+  id: string,
+  assignedTo: string,
+  notes?: string
+): Promise<{ lifecycle_stage: string; assigned_to: string }> {
+  if (USE_MOCKS) {
+    await mockDelay();
+    return { lifecycle_stage: "ASSIGNED", assigned_to: assignedTo };
+  }
+  return apiFetch(`/api/complaints/${encodeURIComponent(id)}/assign`, {
+    method: "POST",
+    body: JSON.stringify({ assigned_to: assignedTo, notes }),
+  });
+}
+
+export async function verifyComplaint(
+  id: string,
+  payload: { outcome: "VERIFIED" | "REJECTED_NEEDS_REWORK"; notes: string; clear_safety_flag?: boolean }
+): Promise<{ lifecycle_stage: string; status: string; verification_outcome?: string }> {
+  if (USE_MOCKS) {
+    await mockDelay();
+    return {
+      lifecycle_stage: payload.outcome === "VERIFIED" ? "DEPARTMENT_VERIFIED" : "IN_PROGRESS",
+      status: "IN_PROGRESS",
+      verification_outcome: payload.outcome,
+    };
+  }
+  return apiFetch(`/api/complaints/${encodeURIComponent(id)}/verify`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function confirmComplaintResolution(
+  id: string,
+  payload: { outcome: "CONFIRMED" | "UNRESOLVED" | "UNABLE_TO_CONFIRM"; notes?: string }
+): Promise<{ lifecycle_stage: string; status: string; verification_outcome?: string }> {
+  if (USE_MOCKS) {
+    await mockDelay();
+    return {
+      lifecycle_stage: payload.outcome === "CONFIRMED" ? "RESOLVED" : payload.outcome,
+      status: payload.outcome === "CONFIRMED" ? "RESOLVED" : "IN_PROGRESS",
+      verification_outcome: payload.outcome,
+    };
+  }
+  return apiFetch(`/api/complaints/${encodeURIComponent(id)}/confirm`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function reopenComplaint(
+  id: string,
+  reason: string
+): Promise<{ lifecycle_stage: string; status: string; reopen_count: number }> {
+  if (USE_MOCKS) {
+    await mockDelay();
+    return { lifecycle_stage: "REOPENED", status: "OPEN", reopen_count: 1 };
+  }
+  return apiFetch(`/api/complaints/${encodeURIComponent(id)}/reopen`, {
+    method: "POST",
+    body: JSON.stringify({ reason }),
+  });
+}
+
+export async function getComplaintDuplicates(id: string): Promise<{ count: number; candidates: DuplicateCandidate[] }> {
+  if (USE_MOCKS) {
+    await mockDelay();
+    return { count: 0, candidates: [] };
+  }
+  return apiFetch(`/api/complaints/${encodeURIComponent(id)}/duplicates`);
+}
+
+export async function getOutageClusters(): Promise<{ count: number; clusters: OutageClusterItem[] }> {
+  if (USE_MOCKS) {
+    await mockDelay();
+    return { count: 0, clusters: [] };
+  }
+  return apiFetch("/api/intelligence/clusters");
+}
+
+export async function reviewOutageCluster(payload: {
+  item_key: string;
+  decision: "CONFIRMED" | "DISMISSED" | "NEEDS_FIELD_CHECK";
+  notes?: string;
+}): Promise<{ id: string; decision: string }> {
+  if (USE_MOCKS) {
+    await mockDelay();
+    return { id: "MOCK-REV", decision: payload.decision };
+  }
+  return apiFetch("/api/intelligence/clusters/review", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function getSlaSummary(): Promise<SlaSummaryResponse> {
+  if (USE_MOCKS) {
+    await mockDelay();
+    const active = useGrievanceStore.getState().complaints.filter((c) => c.status !== "RESOLVED");
+    return {
+      disclaimer: "Illustrative mock SLA summary. Not an official commitment.",
+      active_count: active.length,
+      within_sla_count: active.filter((c) => c.sla_risk !== "HIGH").length,
+      confirmed_breached_count: 0,
+      approaching_deadline_count: active.filter((c) => c.sla_risk === "MEDIUM").length,
+      predicted_high_risk_count: active.filter((c) => c.sla_risk === "HIGH").length,
+    };
+  }
+  return apiFetch("/api/sla/summary");
+}
+
+export async function getOfficerFeedback(): Promise<{ notice: string; count: number; items: OfficerFeedbackItem[] }> {
+  if (USE_MOCKS) {
+    await mockDelay();
+    return {
+      notice: "Mock mode: switch to FastAPI backend to inspect persisted officer feedback.",
+      count: 0,
+      items: [],
+    };
+  }
+  return apiFetch("/api/feedback");
 }

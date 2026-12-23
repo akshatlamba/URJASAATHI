@@ -16,6 +16,7 @@
 | `majority_baseline` | 0.1418 | 0.1471 |
 | `tfidf_logistic` | 1.0000 | 1.0000 |
 | `tfidf_random_forest` | 1.0000 | 1.0000 |
+| `tfidf_lightgbm` | 1.0000 | 1.0000 |
 | **Calibrated Logistic + SOP Rules (Active)** | — | **1.0000** |
 
 - **Guarded Test Accuracy:** `1.0000`

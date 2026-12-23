@@ -24,6 +24,7 @@ const ALLOWED_PREFIXES = new Set([
   "sla",
   "feedback",
   "languages",
+  "integrations",
 ]);
 
 function isSafeSegment(segment: string): boolean {

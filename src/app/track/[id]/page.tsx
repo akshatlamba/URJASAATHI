@@ -17,6 +17,7 @@ import { ConsumerShell } from "@/components/ConsumerShell";
 import { PriorityBadge } from "@/components/PriorityBadge";
 import { CardSkeleton, EmptyState, ErrorState } from "@/components/StateViews";
 import { StatusTimeline } from "@/components/StatusTimeline";
+import { ConsumerVerificationPanel } from "@/components/stage2/ConsumerVerificationPanel";
 import { getComplaint } from "@/lib/api";
 import { CATEGORY_LABELS, formatIstTimestamp } from "@/lib/sorting";
 import { useGrievanceStore } from "@/lib/store";
@@ -408,6 +409,11 @@ export default function TrackComplaintPage() {
                 </span>
               </Link>
             </section>
+
+            <ConsumerVerificationPanel
+              complaintId={complaint.id}
+              onUpdated={() => void loadComplaint()}
+            />
           </>
         )}
       </main>

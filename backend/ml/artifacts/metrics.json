@@ -115,6 +115,10 @@
       "tfidf_random_forest": {
         "val_macro_f1": 1.0,
         "test_macro_f1": 1.0
+      },
+      "tfidf_lightgbm": {
+        "val_macro_f1": 1.0,
+        "test_macro_f1": 1.0
       }
     },
     "subtype_accuracy": 1.0,

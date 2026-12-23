@@ -6,6 +6,7 @@ import { AppShell } from "@/components/AppShell";
 import { KpiTile } from "@/components/KpiTile";
 import { OutageZoneMap } from "@/components/OutageZoneMap";
 import { CardSkeleton } from "@/components/StateViews";
+import { OutageClustersPanel } from "@/components/stage2/OutageClustersPanel";
 import { listOutages } from "@/lib/api";
 import type { OutageZone } from "@/lib/types";
 
@@ -91,6 +92,8 @@ export default function OperatorOutageMonitoringPage() {
           </aside>
         </div>
       )}
+
+      <OutageClustersPanel />
     </AppShell>
   );
 }

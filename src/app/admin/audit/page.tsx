@@ -5,7 +5,7 @@ import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { AlertTriangle, Check, Edit3, Search } from "lucide-react";
 import { AdminGovernanceShell } from "@/components/AdminGovernanceShell";
 import { EmptyState, ErrorState, TableSkeleton } from "@/components/StateViews";
-import { getAuditLog } from "@/lib/api";
+import { getAuditLog, USE_MOCKS } from "@/lib/api";
 import { useGrievanceStore } from "@/lib/store";
 import type { AuditLogEntry } from "@/lib/types";
 
@@ -66,7 +66,7 @@ export default function AdminAuditPage() {
   }, [loadAudit]);
 
   useEffect(() => {
-    if (!loading) {
+    if (USE_MOCKS && !loading) {
       setEntries(storeAuditLog);
     }
   }, [storeAuditLog, loading]);
@@ -164,8 +164,8 @@ export default function AdminAuditPage() {
                       "Changed?",
                       "Diff",
                     ].map((hdr) => (
-                      <th key={hdr} scope="col" className="px-gutter-md py-3">
-                        <span className="font-label text-label-sm uppercase text-light-on-surface-variant whitespace-nowrap">
+                      <th key={hdr} scope="col" className="px-2.5 py-2.5">
+                        <span className="font-label text-[11px] uppercase text-light-on-surface-variant whitespace-nowrap">
                           {hdr}
                         </span>
                       </th>
@@ -178,40 +178,40 @@ export default function AdminAuditPage() {
                     return (
                       <Fragment key={r.id}>
                         <tr className="bg-light-surface-container-lowest hover:bg-light-surface-container-low transition-colors duration-state-change">
-                          <td className="px-gutter-md py-3.5 whitespace-nowrap">
-                            <span className="font-mono text-label-sm text-light-on-surface-variant tabular-nums">
+                          <td className="px-2.5 py-2.5 whitespace-nowrap">
+                            <span className="font-mono text-[11px] text-light-on-surface-variant tabular-nums">
                               {r.timestamp}
                             </span>
                           </td>
-                          <td className="px-gutter-md py-3.5 whitespace-nowrap">
+                          <td className="px-2.5 py-2.5 whitespace-nowrap">
                             <Link
                               href={`/complaints/${encodeURIComponent(r.complaint_id)}`}
-                              className="font-mono text-mono-md text-light-on-surface tabular-nums hover:underline"
+                              className="font-mono text-[12px] text-light-on-surface tabular-nums hover:underline"
                             >
                               {r.complaint_id}
                             </Link>
                           </td>
-                          <td className="px-gutter-md py-3.5">
-                            <span className="font-body text-body-sm text-light-on-surface">
+                          <td className="px-2.5 py-2.5 min-w-[130px] max-w-[180px]">
+                            <span className="font-body text-[12px] leading-snug text-light-on-surface">
                               {r.ai_prediction}
                             </span>
                           </td>
-                          <td className="px-gutter-md py-3.5 whitespace-nowrap">
-                            <span className="font-mono text-label-sm text-light-on-surface-variant">
+                          <td className="px-2.5 py-2.5 whitespace-nowrap">
+                            <span className="font-mono text-[11px] text-light-on-surface-variant">
                               {r.model_version}
                             </span>
                           </td>
-                          <td className="px-gutter-md py-3.5 whitespace-nowrap">
-                            <span className="font-body text-body-sm text-light-on-surface">
+                          <td className="px-2.5 py-2.5 whitespace-nowrap">
+                            <span className="font-body text-[12px] text-light-on-surface">
                               {r.reviewer}
                             </span>
                           </td>
-                          <td className="px-gutter-md py-3.5 whitespace-nowrap">
+                          <td className="px-2.5 py-2.5 whitespace-nowrap">
                             <DecisionPill decision={r.final_decision} />
                           </td>
-                          <td className="px-gutter-md py-3.5 whitespace-nowrap">
+                          <td className="px-2.5 py-2.5 whitespace-nowrap">
                             <span
-                              className={`font-mono text-label-sm ${
+                              className={`font-mono text-[11px] ${
                                 r.changed
                                   ? "text-light-on-warning-container"
                                   : "text-light-on-surface-variant"
@@ -220,7 +220,7 @@ export default function AdminAuditPage() {
                               {r.changed ? "Yes" : "No"}
                             </span>
                           </td>
-                          <td className="px-gutter-md py-3.5 whitespace-nowrap">
+                          <td className="px-2.5 py-2.5 whitespace-nowrap">
                             <button
                               type="button"
                               aria-expanded={isExpanded}
@@ -229,9 +229,9 @@ export default function AdminAuditPage() {
                                   prev === r.id ? null : r.id
                                 )
                               }
-                              className="inline-flex items-center gap-gutter-xs min-h-8 px-gutter-sm py-1 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm hover:bg-light-surface-container-low"
+                              className="inline-flex items-center gap-gutter-xs min-h-8 px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-[11px] hover:bg-light-surface-container-low whitespace-nowrap"
                             >
-                              {isExpanded ? "Hide" : "Before / After"}
+                              {isExpanded ? "Hide" : "Diff"}
                             </button>
                           </td>
                         </tr>

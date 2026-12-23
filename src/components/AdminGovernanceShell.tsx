@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { getModelMetrics } from "@/lib/api";
 import { AppShell } from "./AppShell";
 
 export function AdminGovernanceShell({
@@ -14,14 +16,37 @@ export function AdminGovernanceShell({
   const isAudit = pathname === "/admin/audit";
   const isUsers = pathname === "/admin/users";
 
+  const [meta, setMeta] = useState({
+    modelVersion: "v2.5-calibrated",
+    datasetVersion: "—",
+    lastTrained: "—",
+  });
+
+  useEffect(() => {
+    let active = true;
+    getModelMetrics()
+      .then((m) => {
+        if (!active) return;
+        setMeta({
+          modelVersion: m.model_version,
+          datasetVersion: m.dataset_version,
+          lastTrained: m.last_trained,
+        });
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <AppShell
       title="MODEL GOVERNANCE & AUDIT"
       headerRight={
-        <div className="flex flex-wrap items-center gap-gutter-md font-mono text-label-sm text-light-on-surface-variant tabular-nums">
-          <span>Model: v2.4</span>
-          <span>Dataset: ds-2026-12-demo</span>
-          <span>Last trained: 10 Dec 2026</span>
+        <div className="flex flex-wrap items-center gap-x-gutter-md gap-y-1 font-mono text-[11px] sm:text-label-sm text-light-on-surface-variant tabular-nums">
+          <span>Model: {meta.modelVersion}</span>
+          <span>Dataset: {meta.datasetVersion}</span>
+          <span>Last trained: {meta.lastTrained}</span>
         </div>
       }
       headerBottom={

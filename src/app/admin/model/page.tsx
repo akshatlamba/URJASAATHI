@@ -5,6 +5,7 @@ import { AdminGovernanceShell } from "@/components/AdminGovernanceShell";
 import { KpiTile } from "@/components/KpiTile";
 import { PlotlyChart, useResolvedChartTokens } from "@/components/PlotlyChart";
 import { CardSkeleton, ErrorState, KpiSkeleton } from "@/components/StateViews";
+import { OfficerFeedbackPanel } from "@/components/stage2/OfficerFeedbackPanel";
 import { getModelMetrics, updateConfidenceThreshold } from "@/lib/api";
 import { useGrievanceStore } from "@/lib/store";
 import type { ModelMetrics } from "@/lib/types";
@@ -85,10 +86,10 @@ export default function AdminModelPage() {
           aria-label="Model performance"
           className="flex flex-col gap-gutter-xl"
         >
-          {/* Asymmetric 5 KPI Tiles */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-gutter-md items-stretch">
+          {/* Responsive 5 KPI Tiles (equal breathing room at 1280px+) */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-gutter-md items-stretch">
             <KpiTile
-              className="lg:col-span-3"
+              className="min-w-0"
               label="Macro F1"
               value={metrics.macro_f1}
               decimals={2}
@@ -96,7 +97,7 @@ export default function AdminModelPage() {
               subtext="Across 4 categories"
             />
             <KpiTile
-              className="lg:col-span-3"
+              className="min-w-0"
               label="Safety Recall"
               value={metrics.safety_recall}
               decimals={2}
@@ -105,7 +106,7 @@ export default function AdminModelPage() {
               subtext="With SOP-01 guardrails"
             />
             <KpiTile
-              className="lg:col-span-2"
+              className="min-w-0"
               label="Time MAE"
               value={metrics.time_mae_hours}
               decimals={2}
@@ -114,7 +115,7 @@ export default function AdminModelPage() {
               subtext="ETA error"
             />
             <KpiTile
-              className="lg:col-span-2"
+              className="min-w-0"
               label="Override Rate"
               value={metrics.override_rate_pct}
               decimals={1}
@@ -124,7 +125,7 @@ export default function AdminModelPage() {
               subtext="Human edits"
             />
             <KpiTile
-              className="lg:col-span-2"
+              className="min-w-0"
               label="Missed Urgent"
               value={metrics.missed_urgent_count}
               numberFont="mono"
@@ -135,7 +136,7 @@ export default function AdminModelPage() {
 
           {/* Row 2: Macro F1 Comparison (5 cols) + Predicted vs Actual Hours (7 cols) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-            <article className="lg:col-span-5 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <article className="lg:col-span-5 min-w-0 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg xl:p-gutter-xl flex flex-col justify-between gap-gutter-md">
               <div className="flex items-center justify-between gap-gutter-sm">
                 <h2 className="font-headline text-headline-md uppercase text-light-on-surface">
                   MACRO F1 COMPARISON
@@ -174,7 +175,7 @@ export default function AdminModelPage() {
               </div>
             </article>
 
-            <article className="lg:col-span-7 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <article className="lg:col-span-7 min-w-0 overflow-hidden h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg xl:p-gutter-xl flex flex-col justify-between gap-gutter-md">
               <div className="flex items-center justify-between gap-gutter-sm flex-wrap">
                 <h2 className="font-headline text-headline-md uppercase text-light-on-surface">
                   PREDICTED VS ACTUAL HOURS
@@ -233,7 +234,7 @@ export default function AdminModelPage() {
 
           {/* Row 3: Confusion Matrix Heatmap (6 cols) + Calibration Curve & Threshold Slider (6 cols) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-            <article className="lg:col-span-6 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col gap-gutter-md">
+            <article className="lg:col-span-6 min-w-0 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg xl:p-gutter-xl flex flex-col gap-gutter-md">
               <div className="flex items-center justify-between gap-gutter-sm">
                 <h2 className="font-headline text-headline-md uppercase text-light-on-surface">
                   CATEGORY CONFUSION MATRIX
@@ -270,9 +271,9 @@ export default function AdminModelPage() {
                           const isDiag = rIdx === cIdx;
                           const isSafetyDiag = isDiag && rIdx === 3;
                           const cellClass = isSafetyDiag
-                            ? "bg-light-primary text-light-on-primary border border-light-surface-container-lowest"
+                            ? "bg-light-primary text-light-on-primary font-semibold border border-light-outline-variant"
                             : isDiag
-                              ? "bg-light-secondary text-light-on-secondary border border-light-surface-container-lowest"
+                              ? "bg-light-primary-container text-light-on-primary-container font-semibold border border-light-primary/40"
                               : val >= 3
                                 ? "bg-light-surface-container-low text-light-on-surface border border-light-outline-variant"
                                 : "bg-light-surface text-light-on-surface border border-light-outline-variant";
@@ -289,12 +290,12 @@ export default function AdminModelPage() {
               </div>
             </article>
 
-            <article className="lg:col-span-6 h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col justify-between gap-gutter-md">
-              <div className="flex items-center justify-between gap-gutter-sm">
+            <article className="lg:col-span-6 min-w-0 overflow-hidden h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg xl:p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
                 <h2 className="font-headline text-headline-md uppercase text-light-on-surface">
                   CALIBRATION &amp; REVIEW THRESHOLD
                 </h2>
-                <span className="px-gutter-sm py-0.5 rounded bg-light-warning-container text-light-on-warning-container border border-light-warning font-mono text-label-sm tabular-nums">
+                <span className="px-gutter-sm py-0.5 rounded bg-light-warning-container text-light-on-warning-container border border-light-warning font-mono text-label-sm tabular-nums whitespace-nowrap shrink-0">
                   Threshold: {threshold.toFixed(2)}
                 </span>
               </div>
@@ -396,6 +397,8 @@ export default function AdminModelPage() {
               </div>
             </article>
           </div>
+
+          <OfficerFeedbackPanel />
         </section>
       )}
     </AdminGovernanceShell>

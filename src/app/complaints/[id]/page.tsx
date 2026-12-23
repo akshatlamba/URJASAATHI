@@ -14,6 +14,7 @@ import { SafetyBanner } from "@/components/SafetyBanner";
 import { SlaRiskIndicator } from "@/components/SlaRiskIndicator";
 import { CardSkeleton, EmptyState, ErrorState } from "@/components/StateViews";
 import { StatusTimeline } from "@/components/StatusTimeline";
+import { ComplaintLifecyclePanel } from "@/components/stage2/ComplaintLifecyclePanel";
 import { getComplaint, resolveUploadedAssetUrl, submitReview } from "@/lib/api";
 import { CATEGORY_LABELS, formatIstTimestamp } from "@/lib/sorting";
 import { useGrievanceStore } from "@/lib/store";
@@ -460,6 +461,14 @@ export default function ComplaintDetailPage() {
           </aside>
         </div>
       )}
+
+      {!loading && !error && complaint ? (
+        <ComplaintLifecyclePanel
+          complaintId={complaint.id}
+          hasSafetyFlag={complaint.safety_flag}
+          onUpdated={() => void loadComplaint()}
+        />
+      ) : null}
     </AppShell>
   );
 }
