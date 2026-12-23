@@ -2,49 +2,43 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Headphones, Shield, UserCheck, Wrench } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Headphones, UserCheck, Wrench } from "lucide-react";
 import { UrjasathiLogo } from "@/components/UrjasathiLogo";
 
 const ROLE_CARDS = [
   {
+    index: "01",
     id: "consumer",
     href: "/login/consumer",
-    title: "Consumer Portal",
-    subtitle:
-      "File grievances with voice and photos, verify via OTP, and track outages live.",
-    badge: "CITIZEN APP",
-    highlights: ["OTP", "Photos", "Voice"],
+    title: "Consumer",
+    scope: "CITIZEN",
+    subtitle: "File grievances with OTP and photos, confirm repairs, and track supply live.",
     Icon: UserCheck,
-    iconClass: "urjasathi-portal-icon-consumer",
   },
   {
+    index: "02",
     id: "operator",
     href: "/login/operator",
-    title: "Operator Portal",
-    subtitle:
-      "Command desk with AI triage, safety escalation, SLA risk, and outage zones.",
-    badge: "CONTROL ROOM",
-    highlights: ["AI Triage", "SLA", "SOP-01"],
+    title: "Operator",
+    scope: "CONTROL DESK",
+    subtitle: "Review AI triage, enforce safety priority, monitor SLA risk, and dispatch crews.",
     Icon: Headphones,
-    iconClass: "urjasathi-portal-icon-operator",
   },
   {
+    index: "03",
     id: "technician",
     href: "/login/technician",
-    title: "Field Technician Portal",
-    subtitle:
-      "View assigned jobs, navigate with street and satellite maps, run checklists, and upload proof.",
-    badge: "FIELD CREW",
-    highlights: ["Maps", "Checklist", "Proof"],
+    title: "Field Technician",
+    scope: "FIELD CREW",
+    subtitle: "Follow jobs, navigate feeder sites, run checklists, and upload proof.",
     Icon: Wrench,
-    iconClass: "urjasathi-portal-icon-technician",
   },
 ] as const;
 
 export default function WelcomePage() {
   return (
-    <div className="urjasathi-login-bg relative min-h-screen text-white flex flex-col overflow-x-clip">
-      {/* Warm-lamp brick wall background (matches /login & portals) */}
+    <div className="urjasathi-login-bg urjasathi-welcome-root relative min-h-screen text-white flex flex-col overflow-x-clip">
+      {/* Subtle architectural brick backdrop with refined ambient glow */}
       <div className="fixed inset-0 pointer-events-none select-none z-0" aria-hidden="true">
         <Image
           src="/images/login-wall-desktop.png"
@@ -52,7 +46,7 @@ export default function WelcomePage() {
           fill
           priority
           sizes="100vw"
-          className="hidden sm:block object-cover object-top"
+          className="hidden sm:block object-cover object-center opacity-70"
         />
         <Image
           src="/images/login-wall-mobile.png"
@@ -60,36 +54,36 @@ export default function WelcomePage() {
           fill
           priority
           sizes="100vw"
-          className="sm:hidden object-cover object-top"
+          className="sm:hidden object-cover object-top opacity-75"
         />
-        <div className="absolute inset-0 urjasathi-login-lamp-cone" />
         <div className="absolute inset-0 urjasathi-welcome-scrim" />
       </div>
 
-      {/* Floating Glass Header */}
+      {/* Minimal Header */}
       <header className="relative z-20 sticky top-0 urjasathi-welcome-header">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-center gap-2.5 min-w-0 group">
-            <UrjasathiLogo size={42} variant="dark" />
-            <div className="min-w-0">
-              <span className="font-headline text-title-md font-bold tracking-tight block leading-none text-white">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-3 min-w-0">
+            <UrjasathiLogo size={38} variant="dark" />
+            <div className="min-w-0 leading-none">
+              <span className="font-headline text-[15px] font-semibold tracking-[0.06em] text-white block">
                 URJASATHI
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-widest text-white/65 block mt-0.5 truncate">
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/55 block mt-1 truncate">
                 Unified Power Operations
               </span>
             </div>
           </Link>
 
-          <div className="flex items-center gap-3 shrink-0">
-            <span className="hidden md:inline-flex items-center gap-2 px-3 py-1 rounded-full urjasathi-glass-pill font-mono text-[10px] uppercase tracking-wider text-white/80">
-              <span className="w-1.5 h-1.5 rounded-full urjasathi-welcome-dot" aria-hidden="true" />
-              SOP-01 Active
-            </span>
-
+          <div className="flex items-center gap-5 shrink-0">
+            <Link
+              href="/login/admin"
+              className="hidden md:inline-flex items-center gap-1 font-label text-[13px] text-white/70 hover:text-white transition-colors"
+            >
+              <span>Admin Governance</span>
+            </Link>
             <Link
               href="/login"
-              className="urjasathi-welcome-cta inline-flex items-center gap-1.5 min-h-9 px-4 rounded-full font-label text-label-sm font-semibold transition-colors whitespace-nowrap"
+              className="urjasathi-welcome-cta inline-flex items-center gap-1.5 h-9 px-4 rounded-lg font-label text-[13px] font-semibold transition-colors whitespace-nowrap"
             >
               <span>Sign in</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -98,106 +92,82 @@ export default function WelcomePage() {
         </div>
       </header>
 
-      {/* Hero + Portal Picker */}
-      <main className="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-36 sm:pt-24 lg:pt-20 pb-12 lg:pb-16 flex flex-col justify-center gap-9 sm:gap-10 lg:gap-12">
-        <section className="max-w-3xl mx-auto text-center flex flex-col items-center gap-4">
-          <span className="urjasathi-welcome-badge inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full font-mono text-[10px] sm:text-[11px] uppercase tracking-wider font-medium">
-            <Shield className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            AI-Assisted Electricity Grievance Platform
-          </span>
+      {/* Main Content: balanced hero w/ large emblem + 3 equal cards (no footer) */}
+      <main className="relative z-10 flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 pt-28 sm:pt-12 lg:py-8 pb-10 flex flex-col justify-center gap-9 lg:gap-12">
+        <section className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
+          <div className="max-w-2xl flex flex-col gap-4">
+            <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] text-electric-amber/90">
+              <span className="w-6 h-px bg-electric-amber/70 shrink-0" aria-hidden="true" />
+              <span>Electricity Grievance Intelligence</span>
+            </div>
 
-          <h1 className="font-display text-3xl sm:text-5xl lg:text-[54px] font-bold tracking-tight leading-[1.08] text-white text-balance">
-            Your Intelligent Electricity Grievance Companion
-          </h1>
+            <h1 className="font-display text-[32px] sm:text-[46px] lg:text-[52px] font-semibold tracking-[-0.03em] leading-[1.06] text-white text-balance">
+              From complaint to verified resolution.
+            </h1>
 
-          <p className="font-body text-sm sm:text-base lg:text-lg text-white/75 max-w-2xl leading-relaxed text-pretty">
-            One unified platform connecting consumers, distribution control room
-            operators, and field technicians — with safety-first escalation and
-            real-time outage visibility.
-          </p>
+            <p className="font-body text-[15px] sm:text-[16px] text-white/68 max-w-xl leading-relaxed text-pretty">
+              One platform connecting consumers, control-room operators, and field
+              crews with safety-first triage, SLA visibility, and auditable closure.
+            </p>
+          </div>
+
+          {/* Right-side hero brand emblem illuminated under the overhead lamp */}
+          <div className="hidden md:flex items-center justify-center shrink-0 pr-2 lg:pr-8 relative">
+            <div
+              aria-hidden="true"
+              className="absolute w-52 h-52 rounded-full urjasathi-hero-emblem-glow pointer-events-none"
+            />
+            <UrjasathiLogo
+              size={208}
+              variant="dark"
+              className="relative drop-shadow-[0_16px_38px_rgba(2,10,24,0.55)]"
+            />
+          </div>
         </section>
 
         <section
-          aria-label="Choose your portal"
-          className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 lg:gap-6"
+          aria-label="Choose your workspace"
+          className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5"
         >
-          {ROLE_CARDS.map(({ id, href, title, subtitle, badge, highlights, Icon, iconClass }) => (
+          {ROLE_CARDS.map(({ index, id, href, title, scope, subtitle, Icon }) => (
             <Link
               key={id}
               href={href}
-              className="group urjasathi-portal-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-amber"
+              className="group urjasathi-portal-card rounded-xl p-6 flex flex-col justify-between gap-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-amber"
             >
-              <div className="flex flex-col gap-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${iconClass}`}
-                  >
-                    <Icon className="w-5 h-5" strokeWidth={1.9} aria-hidden="true" />
+              <div className="flex flex-col gap-5">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="urjasathi-portal-icon w-10 h-10 rounded-lg flex items-center justify-center shrink-0">
+                    <Icon className="w-[18px] h-[18px]" strokeWidth={1.75} aria-hidden="true" />
                   </span>
-                  <span className="urjasathi-portal-chip font-mono text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full">
-                    {badge}
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/45">
+                    {index} / {scope}
                   </span>
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <h2 className="font-headline text-lg sm:text-xl font-semibold text-white tracking-tight">
+                  <h2 className="font-headline text-[19px] font-semibold tracking-[-0.015em] text-white">
                     {title}
                   </h2>
-                  <p className="font-body text-sm text-white/70 leading-relaxed">
+                  <p className="font-body text-[13.5px] text-white/65 leading-relaxed">
                     {subtitle}
                   </p>
                 </div>
               </div>
 
-              <div className="flex flex-col gap-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {highlights.map((item) => (
-                    <span
-                      key={item}
-                      className="font-mono text-[10px] tracking-wide px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-white/70"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex items-center justify-between pt-3 border-t border-white/10">
-                  <span className="inline-flex items-center gap-1.5 font-label text-label-lg font-semibold text-white group-hover:text-electric-amber transition-colors">
-                    <span>Continue</span>
-                    <ArrowRight
-                      className="w-4 h-4 transition-transform group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-white/45 group-hover:text-white/70 transition-colors">
-                    Portal
-                  </span>
-                </div>
+              <div className="pt-4 border-t border-white/10 flex items-center justify-between">
+                <span className="font-label text-[13px] font-medium text-white/90 group-hover:text-white transition-colors">
+                  Open workspace
+                </span>
+                <ArrowUpRight
+                  className="w-4 h-4 text-white/45 group-hover:text-electric-amber group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
+                  aria-hidden="true"
+                />
               </div>
             </Link>
           ))}
         </section>
       </main>
-
-      {/* Subtle Glass Footer */}
-      <footer className="relative z-10 urjasathi-welcome-footer">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 font-mono text-[11px] text-white/65">
-          <div className="flex items-center gap-2">
-            <span
-              className="w-1.5 h-1.5 rounded-full urjasathi-welcome-dot shrink-0"
-              aria-hidden="true"
-            />
-            <span>Safety rule SOP-01 active · 11 kV &amp; 33 kV feeder monitoring</span>
-          </div>
-          <Link
-            href="/login/admin"
-            className="inline-flex items-center gap-1.5 self-start sm:self-auto px-3 py-1 rounded-full urjasathi-glass-pill text-white/90 hover:text-white hover:border-white/45 transition-colors"
-          >
-            <span>Admin governance sign in</span>
-            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </Link>
-        </div>
-      </footer>
     </div>
   );
 }
