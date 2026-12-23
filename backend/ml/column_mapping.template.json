@@ -1,0 +1,54 @@
+{
+  "_comment": "Configurable column mapping template for authorised LOCAL team training. Replace the right-hand strings with the actual column names from your approved local dataset. NEVER commit confidential datasets or share real values with external AI services.",
+  "required_columns": {
+    "id": "complaint_id",
+    "submitted_at": "created_timestamp",
+    "text": "complaint_description",
+    "category": "complaint_category",
+    "office": "resolving_office"
+  },
+  "optional_columns": {
+    "subtype": "complaint_subtype",
+    "feeder": "feeder_name",
+    "area": "area_or_locality",
+    "sla_limit_hours": "applicable_sla_hours",
+    "actual_hours": "resolution_duration_hours",
+    "sla_breached": "deadline_breached_flag",
+    "latitude": "latitude",
+    "longitude": "longitude"
+  },
+  "leakage_columns_to_drop": [
+    "closed_by",
+    "resolved_at",
+    "resolution_notes",
+    "final_office",
+    "final_category",
+    "final_subtype",
+    "operator_action",
+    "officer_override_reason",
+    "closure_remarks",
+    "actual_cost",
+    "consumer_feedback",
+    "consumer_account"
+  ],
+  "category_value_map": {
+    "_comment": "Map raw dataset category labels to URJASATHI core categories (SUPPLY, BILLING, METER, SAFETY). Leave unmapped labels to default to 'OTHER' or extend ALLOWED_CATEGORIES locally.",
+    "voltage": "SUPPLY",
+    "power interruption": "SUPPLY",
+    "load shedding": "SUPPLY",
+    "supply": "SUPPLY",
+    "billing": "BILLING",
+    "disconnection": "BILLING",
+    "reconnection": "BILLING",
+    "new connection": "BILLING",
+    "meter": "METER",
+    "metering": "METER",
+    "safety": "SAFETY",
+    "hazard": "SAFETY"
+  },
+  "hidden_test_cutoff_iso": "2026-02-01T00:00:00+05:30",
+  "outlier_clip_hours": {
+    "min": 0.1,
+    "max": 168.0
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "_notice": "CONFIGURABLE PROTOTYPE OFFICE/FEEDER ROUTING MAP. Uses illustrative feeder names for synthetic demo execution only. Replace locally with approved official utility unit mappings.",
+  "keyword_routes": [
+    { "needle": "rai", "office": "Sector 14 Sub-Division", "feeder": "11 kV Rai Feeder" },
+    { "needle": "sector 14", "office": "Sector 14 Sub-Division", "feeder": "11 kV Rai Feeder" },
+    { "needle": "indiranagar", "office": "Indiranagar O&M", "feeder": "11 kV Indiranagar Feeder" },
+    { "needle": "koramangala", "office": "Koramangala O&M", "feeder": "33/11 kV Koramangala" },
+    { "needle": "hsr", "office": "HSR Sub-Division", "feeder": "11 kV HSR Feeder-04" },
+    { "needle": "malleswaram", "office": "Malleswaram Wing", "feeder": "11 kV Malleswaram Feeder-02" },
+    { "needle": "jayanagar", "office": "Jayanagar Central", "feeder": "11 kV Jayanagar Feeder-07" },
+    { "needle": "whitefield", "office": "Whitefield Feeder-4", "feeder": "Whitefield Feeder-4" },
+    { "needle": "itpl", "office": "Whitefield Feeder-4", "feeder": "Whitefield Feeder-4" }
+  ],
+  "default_office_by_category": {
+    "BILLING": { "office": "HSR Billing Cell", "feeder": "HSR Billing Cell" },
+    "METER": { "office": "Malleswaram Wing", "feeder": "11 kV Malleswaram Feeder-02" },
+    "SAFETY": { "office": "Sector 14 Sub-Division", "feeder": "11 kV Rai Feeder" },
+    "SUPPLY": { "office": "Koramangala O&M", "feeder": "33/11 kV Koramangala" }
+  }
+}

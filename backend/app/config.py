@@ -47,6 +47,11 @@ class Settings:
     default_confidence_threshold: float = float(
         os.getenv("DEFAULT_CONFIDENCE_THRESHOLD", "0.75")
     )
+    app_env: str = os.getenv("APP_ENV", "development").strip().lower()
+    allow_demo_otp: bool = _parse_bool(
+        os.getenv("ALLOW_DEMO_OTP"),
+        os.getenv("APP_ENV", "development").strip().lower() != "production",
+    )
     model_version: str = os.getenv("MODEL_VERSION", "v2.5-calibrated")
     dataset_version: str = os.getenv("DATASET_VERSION", "ds-2026-12-demo")
 

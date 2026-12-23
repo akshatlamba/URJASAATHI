@@ -9,8 +9,16 @@ from sqlalchemy.orm import Session
 
 from ..config import settings
 from ..database import get_db
-from ..ml.predictor import predict_complaint
-from ..models import AuditLogModel, ComplaintModel, SystemSettingModel
+from ..lifecycle import record_lifecycle_event
+from ..ml.predictor import load_sla_config, predict_complaint
+from ..models import (
+    AuditLogModel,
+    ComplaintEvidenceModel,
+    ComplaintModel,
+    OfficerFeedbackModel,
+    SystemSettingModel,
+)
+import uuid
 from ..schemas import (
     Category,
     ComplaintLocationSchema,
@@ -93,6 +101,22 @@ def _to_schema(c: ComplaintModel) -> ComplaintSchema:
         nearest_unit=c.nearest_unit,
         distance_km=c.distance_km,
         eta_mins=c.eta_mins,
+        lifecycle_stage=c.lifecycle_stage,
+        original_text=c.original_text or c.text,
+        original_language=c.original_language or "en",
+        ai_original_category=c.ai_original_category or c.category,
+        ai_original_office=c.ai_original_office or c.recommended_office,
+        ai_original_priority=c.ai_original_priority or c.priority,
+        ai_original_confidence=c.ai_original_confidence if c.ai_original_confidence is not None else c.confidence,
+        ai_original_hours=c.ai_original_hours if c.ai_original_hours is not None else c.predicted_hours,
+        ai_subtype=c.ai_subtype,
+        breach_probability=c.breach_probability,
+        auto_route_eligible=c.auto_route_eligible,
+        assigned_to=c.assigned_to,
+        assigned_by=c.assigned_by,
+        reopen_count=c.reopen_count,
+        verification_outcome=c.verification_outcome,
+        estimate_disclaimer=str(load_sla_config().get("disclaimer", "")),
     )
 
 
@@ -182,8 +206,49 @@ def create_complaint(
         distance_km=prediction.distance_km,
         eta_mins=prediction.eta_mins,
         model_version=settings.model_version,
+        lifecycle_stage="OPEN",
+        original_text=payload.text.strip(),
+        original_language=(payload.original_language or "en").strip().lower()[:16],
+        ai_original_category=prediction.category,
+        ai_original_office=prediction.recommended_office,
+        ai_original_priority=prediction.priority,
+        ai_original_confidence=prediction.confidence,
+        ai_original_hours=prediction.predicted_hours,
+        ai_subtype=prediction.subtype,
+        breach_probability=prediction.breach_probability,
+        auto_route_eligible=prediction.auto_route_eligible,
     )
     db.add(record)
+    db.flush()
+
+    record_lifecycle_event(
+        db=db,
+        complaint=record,
+        to_stage="AI_ANALYSED",
+        actor_name="URJASATHI AI Engine",
+        actor_role="SYSTEM",
+        notes=(
+            f"Category={prediction.category} ({prediction.confidence:.2f}), "
+            f"Office={prediction.recommended_office}, "
+            f"Forecast={prediction.predicted_hours:.1f}h (estimate only), "
+            f"BreachProb={prediction.breach_probability:.2f}"
+        ),
+        sync_status=False,
+    )
+    if payload.photo_url:
+        db.add(
+            ComplaintEvidenceModel(
+                id=f"EVD-{uuid.uuid4().hex[:12].upper()}",
+                complaint_id=record.id,
+                url=payload.photo_url,
+                evidence_kind="CONSUMER_FILING",
+                lifecycle_stage="AI_ANALYSED",
+                uploaded_by=payload.consumer_account.strip(),
+                uploaded_role="CONSUMER",
+                notes="Initial complaint attachment",
+                created_at=now,
+            )
+        )
     db.commit()
     db.refresh(record)
     return _to_schema(record)
@@ -320,6 +385,42 @@ def submit_review(
             ),
             comment=decision.comment,
         )
+    )
+
+    # Preserve original AI prediction separately in structured officer feedback table
+    # NEVER auto-retrains production models.
+    db.add(
+        OfficerFeedbackModel(
+            id=f"FBK-{uuid.uuid4().hex[:12].upper()}",
+            complaint_id=record.id,
+            original_category=record.ai_original_category or before_cat,
+            original_office=record.ai_original_office or before_office,
+            original_priority=record.ai_original_priority or before_priority,
+            original_confidence=record.ai_original_confidence if record.ai_original_confidence is not None else before_conf,
+            decision=decision.action,
+            corrected_category=next_cat if next_cat != before_cat else None,
+            corrected_office=next_office if next_office != before_office else None,
+            corrected_priority=next_priority if next_priority != before_priority else None,
+            override_reason=decision.comment,
+            reviewer_id=str(token_payload.get("sub")) if token_payload else None,
+            reviewer_name=reviewer,
+            reviewer_role=str(token_payload.get("role", "OPERATOR")) if token_payload else "OPERATOR",
+            model_version=record.model_version,
+            approved_for_retraining=False,
+            created_at=now,
+        )
+    )
+
+    target_stage = "ESCALATED" if decision.action == "ESCALATE" else "OFFICER_REVIEW"
+    record_lifecycle_event(
+        db=db,
+        complaint=record,
+        to_stage=target_stage,
+        actor_id=str(token_payload.get("sub")) if token_payload else None,
+        actor_name=reviewer,
+        actor_role=str(token_payload.get("role", "OPERATOR")) if token_payload else "OPERATOR",
+        notes=decision.comment or f"Officer decision: {final_decision}",
+        sync_status=False,
     )
 
     db.commit()

@@ -38,7 +38,29 @@ next-env.d.ts
 __pycache__/
 *.py[cod]
 backend/*.db
+backend/*.sqlite*
 backend/.env
-backend/ml/artifacts/*.joblib
-backend/data/raw/*.csv
 backend/uploads/
+
+# confidential challenge datasets, extracts, derived results, and trained models
+# NEVER commit challenge data or challenge-trained artifacts
+backend/data/raw/
+backend/data/local_*/
+backend/data/confidential/
+backend/ml/local_artifacts/
+backend/ml/artifacts/*.joblib
+backend/ml/artifacts/*.pkl
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.joblib
+*.pkl
+*.log
+*.tmp
+secrets/
+credentials*.json
+.env
+.env.*
+!.env.example
+!backend/.env.example

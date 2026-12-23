@@ -93,6 +93,11 @@ def send_otp(payload: SendOtpRequest) -> SendOtpResponse:
     )
 
     formatted = f"+91 {phone[:5]} {phone[5:]}"
+    if not settings.allow_demo_otp:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Live SMS gateway is not configured in this environment.",
+        )
     # No live SMS gateway is configured in local prototype mode; return demo_code
     # explicitly labelled demo_mode=True so local testing can complete verification.
     return SendOtpResponse(

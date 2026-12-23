@@ -1,0 +1,14 @@
+{
+  "_notice": "ILLUSTRATIVE PROTOTYPE SLA CONFIGURATION. These values are configurable defaults for local testing and are NOT official utility regulatory commitments. Replace locally with approved DISCOM/OERC SLA norms before operational deployment.",
+  "default_sla_hours_by_category": {
+    "SAFETY": 4.0,
+    "SUPPLY": 4.0,
+    "METER": 24.0,
+    "BILLING": 24.0
+  },
+  "approaching_deadline_ratio": 0.75,
+  "transit_safety_override_hours": 2.0,
+  "breach_risk_threshold": 0.50,
+  "auto_route_min_confidence": 0.75,
+  "disclaimer": "Estimated resolution duration is an AI-assisted operational forecast, not an official utility service-level commitment."
+}

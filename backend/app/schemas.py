@@ -71,6 +71,23 @@ class ComplaintSchema(BaseModel):
     nearest_unit: str | None = None
     distance_km: float | None = None
     eta_mins: int | None = None
+    # Additive Stage 2 metadata (optional for full backward compatibility)
+    lifecycle_stage: str | None = None
+    original_text: str | None = None
+    original_language: str | None = None
+    ai_original_category: str | None = None
+    ai_original_office: str | None = None
+    ai_original_priority: str | None = None
+    ai_original_confidence: float | None = None
+    ai_original_hours: float | None = None
+    ai_subtype: str | None = None
+    breach_probability: float | None = None
+    auto_route_eligible: bool | None = None
+    assigned_to: str | None = None
+    assigned_by: str | None = None
+    reopen_count: int | None = None
+    verification_outcome: str | None = None
+    estimate_disclaimer: str | None = None
 
 
 class SubmitComplaintRequest(BaseModel):
@@ -81,6 +98,7 @@ class SubmitComplaintRequest(BaseModel):
     location: ComplaintLocationSchema | None = None
     photo_count: int = Field(default=0, ge=0, le=3)
     photo_url: str | None = Field(default=None, max_length=512)
+    original_language: str | None = Field(default="en", max_length=16)
 
 
 class ReviewDecisionRequest(BaseModel):

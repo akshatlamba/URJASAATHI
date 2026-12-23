@@ -193,6 +193,18 @@ def complete_technician_task(
     token_payload: dict = Depends(require_roles("TECHNICIAN", "ADMIN")),
     db: Session = Depends(get_db),
 ) -> dict:
+    """
+    Field technician completion step.
+    CRITICAL ACCOUNTABILITY RULE:
+    Submitting field completion notes/proof NEVER auto-closes a complaint to RESOLVED
+    and NEVER silently clears a safety flag. It moves the record to
+    FIELD_COMPLETED_PENDING_VERIFICATION for separate department verification and
+    subsequent consumer confirmation.
+    """
+    import uuid
+    from ..lifecycle import record_lifecycle_event
+    from ..models import ComplaintEvidenceModel
+
     record = db.get(ComplaintModel, complaint_id)
     if record is None:
         raise HTTPException(
@@ -200,27 +212,52 @@ def complete_technician_task(
             detail=f"Task {complaint_id} not found",
         )
 
-    before_summary = f"{record.category} / {record.priority} / {record.status}"
-    record.status = "RESOLVED"
-    record.safety_flag = False
-    record.needs_review = False
-    if payload.proof_photo_url:
-        record.photo_url = payload.proof_photo_url
-        record.photo_count = max(record.photo_count, 1)
-
-    max_seq = db.scalar(select(func.max(AuditLogModel.seq_number)))
-    next_seq = (int(max_seq) if max_seq is not None else 900) + 1
+    before_summary = f"{record.category} / {record.priority} / {record.lifecycle_stage}"
     now_ist = datetime.now(_IST)
     tech_name = (
         str(token_payload["name"])
         if token_payload and token_payload.get("name")
         else "Rajesh Kumar"
     )
+    tech_role = str(token_payload.get("role", "TECHNICIAN")) if token_payload else "TECHNICIAN"
+
+    # Keep safety_flag intact and coarse status as IN_PROGRESS until department verification
+    if payload.proof_photo_url:
+        record.photo_url = payload.proof_photo_url
+        record.photo_count = max(record.photo_count, 1)
+        db.add(
+            ComplaintEvidenceModel(
+                id=f"EVD-{uuid.uuid4().hex[:12].upper()}",
+                complaint_id=record.id,
+                url=payload.proof_photo_url,
+                evidence_kind="FIELD_COMPLETION",
+                lifecycle_stage="FIELD_COMPLETED_PENDING_VERIFICATION",
+                uploaded_by=tech_name,
+                uploaded_role=tech_role,
+                notes=payload.notes.strip(),
+                created_at=now_ist,
+            )
+        )
+
     checklist_note = (
         f" Checklist items: {len(payload.checklist_completed)} completed."
         if payload.checklist_completed
         else ""
     )
+    record_lifecycle_event(
+        db=db,
+        complaint=record,
+        to_stage="FIELD_COMPLETED_PENDING_VERIFICATION",
+        actor_id=str(token_payload.get("sub")) if token_payload else None,
+        actor_name=tech_name,
+        actor_role=tech_role,
+        notes=f"Field work submitted (pending verification): {payload.notes.strip()}{checklist_note}",
+        evidence_ref=payload.proof_photo_url,
+        verification_outcome="PENDING_DEPARTMENT_VERIFICATION",
+    )
+
+    max_seq = db.scalar(select(func.max(AuditLogModel.seq_number)))
+    next_seq = (int(max_seq) if max_seq is not None else 900) + 1
 
     db.add(
         AuditLogModel(
@@ -234,14 +271,17 @@ def complete_technician_task(
             final_decision="Accepted",
             changed=True,
             before=before_summary,
-            after=f"{record.category} / {record.priority} / RESOLVED",
-            comment=f"Proof of work submitted: {payload.notes.strip()}{checklist_note}",
+            after=f"{record.category} / {record.priority} / FIELD_COMPLETED_PENDING_VERIFICATION",
+            comment=f"Field proof submitted (awaiting dept verification): {payload.notes.strip()}{checklist_note}",
         )
     )
     db.commit()
     return {
         "id": record.id,
         "status": record.status,
+        "lifecycle_stage": record.lifecycle_stage,
+        "safety_flag": record.safety_flag,
         "photo_url": record.photo_url,
         "completed_by": tech_name,
+        "verification_required": True,
     }

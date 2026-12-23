@@ -47,7 +47,7 @@ def get_dashboard_stats(
 
     office_buckets: dict[str, dict[str, float | int]] = {}
     day_names = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-    day_counts = [2, 3, 2, 4, 3, 0, 0]
+    day_counts = [0, 0, 0, 0, 0, 0, 0]
 
     for c in complaints:
         if c.category in by_category:

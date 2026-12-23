@@ -20,6 +20,10 @@ const ALLOWED_PREFIXES = new Set([
   "outages",
   "notifications",
   "technician",
+  "intelligence",
+  "sla",
+  "feedback",
+  "languages",
 ]);
 
 function isSafeSegment(segment: string): boolean {

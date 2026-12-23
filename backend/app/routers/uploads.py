@@ -118,4 +118,8 @@ def get_uploaded_photo(filename: str) -> FileResponse:
     if not file_path.is_file():
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Image not found")
     media_type = _EXT_TO_MIME.get(file_path.suffix.lower(), "application/octet-stream")
-    return FileResponse(path=file_path, media_type=media_type)
+    return FileResponse(
+        path=file_path,
+        media_type=media_type,
+        headers={"X-Content-Type-Options": "nosniff"},
+    )

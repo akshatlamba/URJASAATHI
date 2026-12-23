@@ -1,0 +1,43 @@
+{
+  "_notice": "Configurable written SOP safety rules. Principle: Safety never waits for model confidence. Final operational decisions remain under authorised human oversight.",
+  "rules": [
+    {
+      "code": "SOP-01",
+      "description": "spark + pole/electrical asset",
+      "terms": ["spark", "sparking", "arcing", "arc fault", "sparks"]
+    },
+    {
+      "code": "SOP-02",
+      "description": "hanging wire + live conductor",
+      "terms": [
+        "hanging wire",
+        "low wire",
+        "fallen wire",
+        "snapped wire",
+        "live wire",
+        "overhead service wire hanging",
+        "wire hanging"
+      ]
+    },
+    {
+      "code": "SOP-03",
+      "description": "fire/smoke/explosion hazard",
+      "terms": ["fire", "smoke", "burning", "burnt", "blast", "explosion", "transformer fire"]
+    },
+    {
+      "code": "SOP-04",
+      "description": "electric shock / electrocution risk",
+      "terms": ["shock", "electrocution", "current in pole", "current leaking", "shocked"]
+    }
+  ],
+  "public_place_terms": [
+    "school",
+    "hospital",
+    "bus stop",
+    "bus shelter",
+    "market",
+    "park",
+    "kids",
+    "children"
+  ]
+}

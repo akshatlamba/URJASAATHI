@@ -1,11 +1,11 @@
 {
   "model_version": "v2.5-calibrated",
   "dataset_version": "synthetic-v1-1600",
-  "last_trained": "21 Dec 2026",
+  "last_trained": "23 Dec 2026",
   "confidence_threshold": 0.75,
   "macro_f1": 1.0,
   "safety_recall": 1.0,
-  "time_mae_hours": 1.42,
+  "time_mae_hours": 1.43,
   "override_rate_pct": 0.0,
   "missed_urgent_count": 0,
   "model_comparison": [
@@ -28,32 +28,32 @@
   "predicted_vs_actual": [
     {
       "period": "Batch 1",
-      "predicted_hours": 10.3,
+      "predicted_hours": 10.25,
       "actual_hours": 9.82
     },
     {
       "period": "Batch 2",
-      "predicted_hours": 8.5,
+      "predicted_hours": 8.51,
       "actual_hours": 8.19
     },
     {
       "period": "Batch 3",
-      "predicted_hours": 7.43,
+      "predicted_hours": 7.41,
       "actual_hours": 7.68
     },
     {
       "period": "Batch 4",
-      "predicted_hours": 8.86,
+      "predicted_hours": 8.83,
       "actual_hours": 8.87
     },
     {
       "period": "Batch 5",
-      "predicted_hours": 9.43,
+      "predicted_hours": 9.38,
       "actual_hours": 9.7
     },
     {
       "period": "Batch 6",
-      "predicted_hours": 8.56,
+      "predicted_hours": 8.41,
       "actual_hours": 8.77
     }
   ],
@@ -93,24 +93,161 @@
   },
   "calibration_curve": [
     {
-      "mean_predicted": 0.98,
-      "fraction_positive": 1.0
-    },
-    {
       "mean_predicted": 0.99,
-      "fraction_positive": 1.0
-    },
-    {
-      "mean_predicted": 0.99,
-      "fraction_positive": 1.0
-    },
-    {
-      "mean_predicted": 0.99,
-      "fraction_positive": 1.0
-    },
-    {
-      "mean_predicted": 1.0,
       "fraction_positive": 1.0
     }
-  ]
+  ],
+  "stage2_tasks": {
+    "is_synthetic_data": true,
+    "category_classification": {
+      "keyword_rules": {
+        "val_macro_f1": 0.9043,
+        "test_macro_f1": 0.8479
+      },
+      "majority_baseline": {
+        "val_macro_f1": 0.1418,
+        "test_macro_f1": 0.1471
+      },
+      "tfidf_logistic": {
+        "val_macro_f1": 1.0,
+        "test_macro_f1": 1.0
+      },
+      "tfidf_random_forest": {
+        "val_macro_f1": 1.0,
+        "test_macro_f1": 1.0
+      }
+    },
+    "subtype_accuracy": 1.0,
+    "office_routing": {
+      "selected_model": "logistic_office",
+      "benchmarks": {
+        "majority_baseline": {
+          "val_accuracy": 0.2667,
+          "test_accuracy": 0.2583
+        },
+        "logistic_office": {
+          "val_accuracy": 1.0,
+          "test_accuracy": 1.0
+        },
+        "random_forest_office": {
+          "val_accuracy": 1.0,
+          "test_accuracy": 1.0
+        }
+      }
+    },
+    "resolution_time": {
+      "selected_model": "hist_gradient_boosting",
+      "benchmarks": {
+        "median_baseline": {
+          "val_mae": 4.809,
+          "test_mae": 4.502,
+          "test_rmse": 5.365,
+          "test_medae": 3.785
+        },
+        "ridge_regression": {
+          "val_mae": 1.674,
+          "test_mae": 1.643,
+          "test_rmse": 2.057,
+          "test_medae": 1.375
+        },
+        "hist_gradient_boosting": {
+          "val_mae": 1.459,
+          "test_mae": 1.426,
+          "test_rmse": 1.768,
+          "test_medae": 1.3
+        }
+      }
+    },
+    "deadline_breach": {
+      "selected_model": "logistic_breach",
+      "benchmarks": {
+        "duration_threshold_heuristic": {
+          "precision": 0.66,
+          "recall": 0.4583,
+          "fp": 17,
+          "fn": 39
+        },
+        "majority_baseline": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "fp": 0,
+          "fn": 72
+        },
+        "logistic_breach": {
+          "precision": 0.5806,
+          "recall": 1.0,
+          "f1": 0.7347,
+          "fp": 52,
+          "fn": 0
+        },
+        "random_forest_breach": {
+          "precision": 0.5738,
+          "recall": 0.9722,
+          "f1": 0.7216,
+          "fp": 52,
+          "fn": 2
+        }
+      }
+    },
+    "safety_rules": {
+      "recall_ml_only": 1.0,
+      "recall_with_sop_rules": 1.0,
+      "missed_urgent_ml_only": 0,
+      "missed_urgent_with_sop_rules": 0,
+      "false_positives_guarded": 0,
+      "false_negatives_guarded": 0,
+      "pr_auc": 1.0
+    },
+    "group_fairness": [
+      {
+        "group": "HSR Billing Cell",
+        "count": 62,
+        "accuracy": 1.0,
+        "safety_recall": null
+      },
+      {
+        "group": "11 kV Indiranagar Feeder",
+        "count": 31,
+        "accuracy": 1.0,
+        "safety_recall": 1.0
+      },
+      {
+        "group": "33/11 kV Koramangala",
+        "count": 31,
+        "accuracy": 1.0,
+        "safety_recall": 1.0
+      },
+      {
+        "group": "11 kV HSR Feeder-04",
+        "count": 29,
+        "accuracy": 1.0,
+        "safety_recall": 1.0
+      },
+      {
+        "group": "11 kV Jayanagar Feeder-07",
+        "count": 23,
+        "accuracy": 1.0,
+        "safety_recall": 1.0
+      },
+      {
+        "group": "11 kV Rai Feeder",
+        "count": 23,
+        "accuracy": 1.0,
+        "safety_recall": 1.0
+      },
+      {
+        "group": "Whitefield Feeder-4",
+        "count": 23,
+        "accuracy": 1.0,
+        "safety_recall": 1.0
+      },
+      {
+        "group": "11 kV Malleswaram Feeder-02",
+        "count": 18,
+        "accuracy": 1.0,
+        "safety_recall": 1.0
+      }
+    ]
+  }
 }
